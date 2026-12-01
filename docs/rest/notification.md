@@ -1,7 +1,4 @@
----
-title: Notification
-url: https://tsoft.bahadirdogru.com/rest/notification/
----
+<!-- Notification · https://tsoft.bahadirdogru.com/rest/notification/ -->
 
 # Notification
 

@@ -1,7 +1,4 @@
----
-title: Uygulama geliştirme
-url: https://tsoft.bahadirdogru.com/developer/uygulama/
----
+<!-- Uygulama geliştirme · https://tsoft.bahadirdogru.com/developer/uygulama/ -->
 
 # Uygulama geliştirme
 

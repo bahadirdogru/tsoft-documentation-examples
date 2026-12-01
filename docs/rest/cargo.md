@@ -1,7 +1,4 @@
----
-title: Cargo
-url: https://tsoft.bahadirdogru.com/rest/cargo/
----
+<!-- Cargo · https://tsoft.bahadirdogru.com/rest/cargo/ -->
 
 # Cargo
 

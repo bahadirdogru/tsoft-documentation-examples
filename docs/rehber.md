@@ -1,7 +1,4 @@
----
-title: Hangi yüzey?
-url: https://tsoft.bahadirdogru.com/rehber/
----
+<!-- Hangi yüzey? · https://tsoft.bahadirdogru.com/rehber/ -->
 
 # Hangi yüzeyi kullanmalı?
 

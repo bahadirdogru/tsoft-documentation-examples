@@ -1,7 +1,4 @@
----
-title: Adapter
-url: https://tsoft.bahadirdogru.com/rest/adapter/
----
+<!-- Adapter · https://tsoft.bahadirdogru.com/rest/adapter/ -->
 
 # Adapter
 

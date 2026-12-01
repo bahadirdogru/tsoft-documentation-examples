@@ -1,7 +1,4 @@
----
-title: Catalog
-url: https://tsoft.bahadirdogru.com/rest/catalog/
----
+<!-- Catalog · https://tsoft.bahadirdogru.com/rest/catalog/ -->
 
 # Catalog
 

@@ -1,7 +1,4 @@
----
-title: Uç listesi
-url: https://tsoft.bahadirdogru.com/admin-api/uclar/
----
+<!-- Uç listesi · https://tsoft.bahadirdogru.com/admin-api/uclar/ -->
 
 # Admin API v3 uç listesi
 

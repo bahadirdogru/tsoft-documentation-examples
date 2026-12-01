@@ -1,0 +1,27 @@
+# tools/theme/ → docs/ (npm run build kopyalar). docs/ içinde elle düzenlemeyin.
+title: T-Soft Dokümantasyonu
+short_title: T-Soft
+description: T-Soft e-ticaret altyapısı için REST1 web servisi, Admin API v3, uygulama platformu, Storefront API ve Twig/Smarty tema kodlama başvuru dokümantasyonu. İnsanlar ve LLM'ler için.
+url: https://tsoft.bahadirdogru.com
+baseurl: ""
+lang: tr
+key: tsoft
+hue: 350
+repo: https://github.com/bahadirdogru/tsoft-documentation-examples
+license_name: AGPL-3.0
+license_url: https://github.com/bahadirdogru/tsoft-documentation-examples/blob/main/LICENSE
+footer_note: Topluluk belgesidir, T-Soft’un resmî yayını değildir.
+llms: true
+search_index: /search-index.json
+extra_js:
+  - /assets/js/legacy.js
+ui:
+  search: "Ara: metot, uç, değişken, sayfa…  ( / )"
+
+# Sayfaları tools/build.js üretir. .md kopyaları ve örnek dosyalar ham kalmalı.
+optional_front_matter: { enabled: false }
+readme_index: { enabled: false }
+titles_from_headings: { enabled: false }
+relative_links: { enabled: false }
+include:
+  - .env.example

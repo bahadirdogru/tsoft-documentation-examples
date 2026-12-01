@@ -3,8 +3,19 @@
   "configurations": [
     {
       "name": "docs",
-      "runtimeExecutable": "node",
-      "runtimeArgs": ["tools/serve.js", "4010"],
+      "runtimeExecutable": "ruby",
+      "runtimeArgs": [
+        "-Eutf-8:utf-8",
+        "-S",
+        "jekyll",
+        "serve",
+        "--source",
+        "docs",
+        "--destination",
+        "_site",
+        "--port",
+        "4010"
+      ],
       "port": 4010
     }
   ]

@@ -1,7 +1,4 @@
----
-title: Personalization
-url: https://tsoft.bahadirdogru.com/rest/personalization/
----
+<!-- Personalization · https://tsoft.bahadirdogru.com/rest/personalization/ -->
 
 # Personalization
 

@@ -1,7 +1,4 @@
----
-title: Filter
-url: https://tsoft.bahadirdogru.com/rest/filter/
----
+<!-- Filter · https://tsoft.bahadirdogru.com/rest/filter/ -->
 
 # Filter
 

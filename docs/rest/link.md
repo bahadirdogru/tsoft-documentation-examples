@@ -1,7 +1,4 @@
----
-title: Link
-url: https://tsoft.bahadirdogru.com/rest/link/
----
+<!-- Link · https://tsoft.bahadirdogru.com/rest/link/ -->
 
 # Link
 

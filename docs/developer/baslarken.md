@@ -1,7 +1,4 @@
----
-title: Başlarken
-url: https://tsoft.bahadirdogru.com/developer/baslarken/
----
+<!-- Başlarken · https://tsoft.bahadirdogru.com/developer/baslarken/ -->
 
 # Başlarken
 

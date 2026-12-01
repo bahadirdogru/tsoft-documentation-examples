@@ -1,7 +1,4 @@
----
-title: Platform haritası
-url: https://tsoft.bahadirdogru.com/developer/
----
+<!-- Platform haritası · https://tsoft.bahadirdogru.com/developer/ -->
 
 # T-SOFT geliştirici platformu
 

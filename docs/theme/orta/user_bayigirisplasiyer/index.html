@@ -1,326 +1,288 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bayi giriş plasiyer · T-Soft Dokümantasyonu</title>
-<meta name="description" content="T-Soft e-ticaret altyapısı için REST1 web servisi, Admin API v3, uygulama platformu, Storefront API ve Twig/Smarty tema kodlama başvuru dokümantasyonu. İnsanlar ve LLM'ler için.">
-<link rel="canonical" href="https://tsoft.bahadirdogru.com/theme/orta/user_bayigirisplasiyer/">
-<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231f6feb%22%2F%3E%3Cpath%20d%3D%22M8%209h16v3.2h-6.4V23h-3.2V12.2H8z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
-<meta property="og:title" content="Bayi giriş plasiyer">
-<meta property="og:description" content="T-Soft e-ticaret altyapısı için REST1 web servisi, Admin API v3, uygulama platformu, Storefront API ve Twig/Smarty tema kodlama başvuru dokümantasyonu. İnsanlar ve LLM'ler için.">
-<meta property="og:url" content="https://tsoft.bahadirdogru.com/theme/orta/user_bayigirisplasiyer/">
-<meta property="og:type" content="website">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)" id="hl-light">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)" id="hl-dark">
-</head>
-<body>
-<a class="skip" href="#main">İçeriğe geç</a>
-<header class="top">
-  <button class="menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="sidebar">☰</button>
-  <a class="brand" href="/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M8 9h16v3.2h-6.4V23h-3.2V12.2H8z" fill="var(--bg)"/></svg><span>T-Soft Dokümantasyonu</span></a>
-  <div class="search">
-    <input id="q" type="search" placeholder="Ara: metot, uç, değişken, sayfa…  ( / )" autocomplete="off" aria-label="Ara">
-    <ul id="results" role="listbox" hidden></ul>
-  </div>
-  <button class="theme-btn" aria-label="Tema değiştir" title="Tema değiştir">◐</button>
-</header>
-<div class="layout">
-<aside id="sidebar" class="sidebar"><details class="nav-sec" open><summary>Başlangıç <span class="count">3</span></summary><ul><li><a href="/">Ana sayfa</a></li><li><a href="/rehber/">Hangi yüzey?</a></li><li><a href="/llm/">LLM ve ajanlar için</a></li></ul></details><details class="nav-sec" open><summary>Platform <span class="count">4</span></summary><ul><li><a href="/developer/">Platform haritası</a></li><li><a href="/developer/baslarken/">Başlarken</a></li><li><a href="/developer/uygulama/">Uygulama geliştirme</a></li><li><a href="/developer/storefront-api/">Storefront API</a></li></ul></details><details class="nav-sec" open><summary>Tema <span class="count">2</span></summary><ul><li><a href="/developer/tema/">Tema motoru (Twig)</a></li><li><a href="/theme/">Eski tema (Smarty)</a></li></ul></details><details class="nav-sec" open><summary>REST1 <span class="count">2</span></summary><ul><li><a href="/rest/">Genel bakış</a></li><li><a href="/rest/hatalar/">Hatalar ve mesaj kodları</a></li></ul></details><details class="nav-sec"><summary>REST1 modülleri <span class="count">38</span></summary><ul><li><a href="/rest/auth/">Auth</a></li><li><a href="/rest/customer/">Customer</a></li><li><a href="/rest/product/">Product</a></li><li><a href="/rest/subproduct/">SubProduct</a></li><li><a href="/rest/category/">Category</a></li><li><a href="/rest/brand/">Brand</a></li><li><a href="/rest/model/">Model</a></li><li><a href="/rest/filter/">Filter</a></li><li><a href="/rest/catalog/">Catalog</a></li><li><a href="/rest/order/">Order</a></li><li><a href="/rest/order2/">Order2</a></li><li><a href="/rest/cart/">Cart</a></li><li><a href="/rest/campaign/">Campaign</a></li><li><a href="/rest/payment/">Payment</a></li><li><a href="/rest/fundmovement/">FundMovement</a></li><li><a href="/rest/point/">Point</a></li><li><a href="/rest/segment/">Segment</a></li><li><a href="/rest/supplier/">Supplier</a></li><li><a href="/rest/branchoffice/">BranchOffice</a></li><li><a href="/rest/content/">Content</a></li><li><a href="/rest/news/">News</a></li><li><a href="/rest/showcase/">Showcase</a></li><li><a href="/rest/htmlblock/">HtmlBlock</a></li><li><a href="/rest/widget/">Widget</a></li><li><a href="/rest/link/">Link</a></li><li><a href="/rest/personalization/">Personalization</a></li><li><a href="/rest/trackingcode/">TrackingCode</a></li><li><a href="/rest/ticket/">Ticket</a></li><li><a href="/rest/user/">User</a></li><li><a href="/rest/setting/">Setting</a></li><li><a href="/rest/notification/">Notification</a></li><li><a href="/rest/mobile/">Mobile</a></li><li><a href="/rest/platform/">Platform</a></li><li><a href="/rest/cargo/">Cargo</a></li><li><a href="/rest/adapter/">Adapter</a></li><li><a href="/rest/hopi/">Hopi</a></li><li><a href="/rest/zubizu/">Zubizu</a></li><li><a href="/rest/routing/">Routing</a></li></ul></details><details class="nav-sec" open><summary>Admin API v3 <span class="count">5</span></summary><ul><li><a href="/admin-api/">Genel bakış</a></li><li><a href="/admin-api/oturum/">Giriş ve iki adımlı doğrulama</a></li><li><a href="/admin-api/uclar/">Uç listesi</a></li><li><a href="/admin-api/ziyaretci-raporlari/">Ziyaretçi raporları</a></li><li><a href="/admin-api/odeme-bildirimi/">Ödeme bildirimi</a></li></ul></details><details class="nav-sec"><summary>Örnek kod <span class="count">6</span></summary><ul><li><a href="/examples/python/tsoft_client/">Python istemci</a></li><li><a href="/examples/python/panel_login/">Panel girişi (SMS)</a></li><li><a href="/examples/python/add_customer/">Üye ekleme</a></li><li><a href="/examples/python/check_group_price/">Grup fiyatı</a></li><li><a href="/examples/python/env/">Ortam değişkenleri</a></li><li><a href="/examples/apps-script/code/">Apps Script</a></li></ul></details><details class="nav-sec"><summary>Eski tema blokları <span class="count">18</span></summary><ul><li><a href="/theme/bloklar/ust/">Üst blok</a></li><li><a href="/theme/bloklar/alt/">Alt blok</a></li><li><a href="/theme/bloklar/yeni-urunler/">Yeni ürünler</a></li><li><a href="/theme/bloklar/kategori-menusu/">Kategori menüsü</a></li><li><a href="/theme/bloklar/kategori-listesi/">Kategori listesi</a></li><li><a href="/theme/bloklar/home-banner/">Ana sayfa banner</a></li><li><a href="/theme/bloklar/home-sale/">Ana sayfa indirim</a></li><li><a href="/theme/bloklar/haberler/">Haberler</a></li><li><a href="/theme/bloklar/benzer-urunler/">Benzer ürünler</a></li><li><a href="/theme/bloklar/model-listesi/">Model listesi</a></li><li><a href="/theme/bloklar/marka-listesi/">Marka listesi</a></li><li><a href="/theme/bloklar/parca-toplama-sihirbazi/">Parça toplama sihirbazı</a></li><li><a href="/theme/bloklar/tedarikci-listesi/">Tedarikçi listesi</a></li><li><a href="/theme/bloklar/firsat-urunleri/">Fırsat ürünleri</a></li><li><a href="/theme/bloklar/ayin-yazari/">Ayın yazarı</a></li><li><a href="/theme/bloklar/gelecek-firsat-urun-listesi/">Gelecek fırsatlar</a></li><li><a href="/theme/bloklar/sss/">SSS</a></li><li><a href="/theme/bloklar/gorsel-vitrin/">Görsel vitrin</a></li></ul></details><details class="nav-sec"><summary>Eski tema değişkenleri <span class="count">5</span></summary><ul><li><a href="/theme/degiskenler/tsoft-product-varriables/">Ürün değişkenleri</a></li><li><a href="/theme/degiskenler/tsoft-header-page-links-varriable/">Sayfa linkleri</a></li><li><a href="/theme/degiskenler/tsoft-header-tabs-varriable/">Üst sekmeler</a></li><li><a href="/theme/degiskenler/tsoft-footer-menu-varriables/">Alt menü</a></li><li><a href="/theme/degiskenler/tsoft-left-right-category-varriables/">Sol ve sağ kategori</a></li></ul></details><details class="nav-sec" open><summary>Eski tema şablonları <span class="count">5</span></summary><ul><li><a href="/theme/snippets/bayi-mi-degil-mi/">Bayi hesabı koşulu</a></li><li><a href="/theme/orta/user_bayipanel/">Bayi paneli</a></li><li><a href="/theme/orta/user_bayigirisplasiyer/" aria-current="page">Bayi giriş plasiyer</a></li><li><a href="/theme/orta/user_v4tpl/">V4 şablon</a></li><li><a href="/theme/UstAlt/user_tasarimyenimenu/">Tasarım yeni menü</a></li></ul></details></aside>
-<main id="main" class="content">
+---
+layout: "docs"
+raw: true
+title: "Bayi giriş plasiyer"
+edit_url: "https://github.com/bahadirdogru/tsoft-documentation-examples/edit/main/content/theme/orta/user_bayigirisplasiyer.tpl"
+---
 <nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> <span>/</span> <a href="/theme/">Eski tema (Smarty)</a></nav>
-<article>
+<article class="prose">
 <h1 id="bayi-giriş-plasiyer"><a class="anchor" href="#bayi-giriş-plasiyer" aria-hidden="true">#</a>Bayi giriş plasiyer</h1>
 <p>Dosya: <code>theme/orta/user_bayigirisplasiyer.tpl</code> · <a href="/theme/orta/user_bayigirisplasiyer.tpl">Ham dosya</a> · Smarty</p>
-<pre><code class="language-xml">{if $GoogleRecaptcha}
-&lt;script src='https://www.google.com/recaptcha/api.js'&gt;&lt;/script&gt;
-&lt;script&gt;
-    window.GoogleRecaptchaClientKey = '{$GoogleRecaptchaClientKey}';
-&lt;/script&gt;
+<pre><code class="hljs language-xml">{if $GoogleRecaptcha}
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&#x27;https://www.google.com/recaptcha/api.js&#x27;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    <span class="hljs-variable language_">window</span>.<span class="hljs-property">GoogleRecaptchaClientKey</span> = <span class="hljs-string">&#x27;{$GoogleRecaptchaClientKey}&#x27;</span>;
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
 {/if}
-&lt;div class=&quot;col col-12&quot; id=&quot;page-login&quot;&gt;
-    &lt;div class=&quot;row mb&quot;&gt;
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;page-login&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row mb&quot;</span>&gt;</span>
         {if $IS_VENDOR_LOGIN==true}
-            &lt;div class=&quot;col col-12 box-border&quot;&gt;
-                &lt;div class=&quot;row&quot; id=&quot;vendor-login&quot;&gt;
-                    &lt;div class=&quot;col col-12 pageTitle&quot;&gt;
-                        &lt;div class=&quot;row mb lightBg member&quot;&gt;{$BLOCK_TITLE}&lt;/div&gt;
-                    &lt;/div&gt;
-                    &lt;div class=&quot;box col-12&quot;&gt;
-                        &lt;div class=&quot;col col-6 col-md-8 col-sm-12 col-ml-3 col-mr-3 col-md-mr-2 col-md-ml-2&quot;&gt;
-                            &lt;div class=&quot;box col-12  form-control xlarge&quot;&gt;
-                                &lt;div class=&quot;row input-icon tooltipWrapper&quot;&gt;
-                                    &lt;span class=&quot;icon icon-mail&quot;&gt;
-                                    &lt;/span&gt;
-                                    &lt;input type=&quot;text&quot; placeholder=&quot;{#email#}&quot; name=&quot;vendor-email&quot; id=&quot;vendor-email&quot; value=&quot;&quot; class=&quot;col col-12&quot; /&gt;
-                                &lt;/div&gt;
-                            &lt;/div&gt;
-                            &lt;div class=&quot;box col-12 form-control xlarge tooltipWrapper&quot;&gt;
-                                &lt;div class=&quot;row input-icon tooltipWrapper&quot;&gt;
-                                    &lt;span class=&quot;icon icon-pass&quot;&gt;
-                                    &lt;/span&gt;
-                                    &lt;input type=&quot;password&quot; placeholder=&quot;{#password#}&quot; name=&quot;vendor-password&quot; id=&quot;vendor-password&quot; value=&quot;&quot; class=&quot;col col-12&quot; /&gt;
-                                &lt;/div&gt;
-                            &lt;/div&gt;
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12 box-border&quot;</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;vendor-login&quot;</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12 pageTitle&quot;</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row mb lightBg member&quot;</span>&gt;</span>{$BLOCK_TITLE}<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-12&quot;</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-6 col-md-8 col-sm-12 col-ml-3 col-mr-3 col-md-mr-2 col-md-ml-2&quot;</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-12  form-control xlarge&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row input-icon tooltipWrapper&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;icon icon-mail&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text&quot;</span> <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;{#email#}&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;vendor-email&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;vendor-email&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12&quot;</span> /&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-12 form-control xlarge tooltipWrapper&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row input-icon tooltipWrapper&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;icon icon-pass&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;password&quot;</span> <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;{#password#}&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;vendor-password&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;vendor-password&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12&quot;</span> /&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
                             {if $GoogleRecaptcha}
-                                &lt;div class=&quot;box col-12 form-control tooltipWrapper&quot;&gt;
-                                     &lt;div id=&quot;seccode&quot; class=&quot;g-recaptcha&quot; data-sitekey=&quot;{$GoogleRecaptchaClientKey}&quot;&gt;&lt;/div&gt;
-                                &lt;/div&gt;
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-12 form-control tooltipWrapper&quot;</span>&gt;</span>
+                                     <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;seccode&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;g-recaptcha&quot;</span> <span class="hljs-attr">data-sitekey</span>=<span class="hljs-string">&quot;{$GoogleRecaptchaClientKey}&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
                             {else}
-                                &lt;div class=&quot;box col-12 form-control tooltipWrapper&quot; {if $CAPTCHA_COUNTER &lt; $CAPTCHA_LIMIT}style=&quot;display:none;&quot;{/if}&gt;
-                                    &lt;div class=&quot;row mb input-icon&quot;&gt;
-                                        &lt;img  id=&quot;vendor-code&quot; data-limit=&quot;{$CAPTCHA_LIMIT}&quot; class=&quot;secCode&quot; src=&quot;/SecCode.php?1509621554748&quot;/&gt;
-                                        &lt;input type=&quot;text&quot; id=&quot;ug-security&quot; name=&quot;ug-security&quot; placeholder=&quot;Güvenlik Kodu&quot; class=&quot;col col-12 withPlace mail required&quot; style=&quot;height: 30px;&quot;/&gt;
-                                    &lt;/div&gt;
-                                &lt;/div&gt;
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-12 form-control tooltipWrapper&quot;</span> {<span class="hljs-attr">if</span> $<span class="hljs-attr">CAPTCHA_COUNTER</span> &lt; $<span class="hljs-attr">CAPTCHA_LIMIT</span>}<span class="hljs-attr">style</span>=<span class="hljs-string">&quot;display:none;&quot;</span>{/<span class="hljs-attr">if</span>}&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row mb input-icon&quot;</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">img</span>  <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;vendor-code&quot;</span> <span class="hljs-attr">data-limit</span>=<span class="hljs-string">&quot;{$CAPTCHA_LIMIT}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;secCode&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;/SecCode.php?1509621554748&quot;</span>/&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;ug-security&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;ug-security&quot;</span> <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;Güvenlik Kodu&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12 withPlace mail required&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;height: 30px;&quot;</span>/&gt;</span>
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
                             {/if}
-                            &lt;div class=&quot;box col-12&quot;&gt;
-                                &lt;div class=&quot;row&quot;&gt;
-                                    &lt;a data-prefix=&quot;vendor-&quot; data-vendor=&quot;1&quot; data-callback=&quot;ugMemberLoginFn&quot; class=&quot;login btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;&gt;
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-12&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">data-prefix</span>=<span class="hljs-string">&quot;vendor-&quot;</span> <span class="hljs-attr">data-vendor</span>=<span class="hljs-string">&quot;1&quot;</span> <span class="hljs-attr">data-callback</span>=<span class="hljs-string">&quot;ugMemberLoginFn&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;login btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;</span>&gt;</span>
                                         {#login#}
-                                    &lt;/a&gt;
-                                &lt;/div&gt;
-                            &lt;/div&gt;
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
                             {if $IS_REMEMBER_ME_ACTIVE}
-                                &lt;div&gt;
-                                    &lt;span class=&quot;Yazi&quot;&gt;
-                                        &amp;nbsp;
-                                    &lt;/span&gt;
-                                    &lt;span class=&quot;textalan&quot;&gt;
-                                        &lt;input type=&quot;checkbox&quot; id=&quot;vendor-remember&quot; value=&quot;1&quot; /&gt;
-                                        &lt;label for=&quot;vendor-remember&quot;&gt;
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;Yazi&quot;</span>&gt;</span>
+                                        <span class="hljs-symbol">&amp;nbsp;</span>
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;textalan&quot;</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;vendor-remember&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;1&quot;</span> /&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;vendor-remember&quot;</span>&gt;</span>
                                             {#remember_me#}
-                                        &lt;/label&gt;
-                                    &lt;/span&gt;
-                                &lt;/div&gt;
+                                        <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
                             {/if}
-                            &lt;div class=&quot;col col-12&quot;&gt;
-                                &lt;div class=&quot;row&quot;&gt;
-                                    &lt;a href=&quot;{$PAGE_LINK.MEMBER_PASSWORD_REMINDER}&quot; class=&quot;fr form-link info&quot; target=&quot;_blank&quot;&gt;{#forgot_password#}&lt;/a&gt;
-                                &lt;/div&gt;
-                            &lt;/div&gt;
-                            &lt;div class=&quot;col col-12&quot;&gt;
-                                &lt;div class=&quot;row&quot;&gt;
-                                    &lt;a href=&quot;{$PAGE_LINK.VENDOR_REGISTER}&quot; class=&quot;fr form-link&quot;&gt;{#be_vendor#}&lt;/a&gt;
-                                &lt;/div&gt;
-                            &lt;/div&gt;
-                            &lt;div class=&quot;row&quot;&gt;
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;{$PAGE_LINK.MEMBER_PASSWORD_REMINDER}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fr form-link info&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span>&gt;</span>{#forgot_password#}<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;{$PAGE_LINK.VENDOR_REGISTER}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fr form-link&quot;</span>&gt;</span>{#be_vendor#}<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>
                                 {if $DISPLAY_FACEBOOK == 1}
-                                    &lt;div class=&quot;box col-6 col-md-12 form-control xlarge&quot;&gt;
-                                        &lt;a href=&quot;/srv/service/social/facebook/login&quot; class=&quot;fl col-12 input-icon&quot;&gt;
-                                            &lt;span class=&quot;icon icon-fb&quot;&gt;&lt;/span&gt;
-                                            &lt;span class=&quot;col col-12 box-border social-btn&quot;&gt;
-                                                &lt;span class=&quot;row&quot;&gt;
-                                                    &lt;span class=&quot;col col-12 form-input&quot;&gt;{#login_facebook#}&lt;/span&gt;
-                                                &lt;/span&gt;
-                                            &lt;/span&gt;
-                                        &lt;/a&gt;
-                                    &lt;/div&gt;
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6 col-md-12 form-control xlarge&quot;</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/srv/service/social/facebook/login&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl col-12 input-icon&quot;</span>&gt;</span>
+                                            <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;icon icon-fb&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                            <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12 box-border social-btn&quot;</span>&gt;</span>
+                                                <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>
+                                                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12 form-input&quot;</span>&gt;</span>{#login_facebook#}<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                                <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                            <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
                                 {/if}
                                 {if $DISPLAY_TWITTER == 1}
-                                    &lt;div class=&quot;box col-6 col-md-12 form-control xlarge&quot;&gt;
-                                        &lt;a href=&quot;/srv/service/social/twitter/login&quot; class=&quot;fl col-12 input-icon&quot;&gt;
-                                            &lt;span class=&quot;icon icon-tw&quot;&gt;&lt;/span&gt;
-                                            &lt;span class=&quot;col col-12 box-border social-btn&quot;&gt;
-                                                &lt;span class=&quot;row&quot;&gt;
-                                                    &lt;span class=&quot;col col-12 form-input&quot;&gt;{#login_twitter#}&lt;/span&gt;
-                                                &lt;/span&gt;
-                                            &lt;/span&gt;
-                                        &lt;/a&gt;
-                                    &lt;/div&gt;
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6 col-md-12 form-control xlarge&quot;</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/srv/service/social/twitter/login&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl col-12 input-icon&quot;</span>&gt;</span>
+                                            <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;icon icon-tw&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                            <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12 box-border social-btn&quot;</span>&gt;</span>
+                                                <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>
+                                                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12 form-input&quot;</span>&gt;</span>{#login_twitter#}<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                                <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                            <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
                                 {/if}
                                 {if $DISPLAY_APPLE == 1}
-                                    &lt;div class=&quot;box col-6 col-md-12 form xlarge&quot;&gt;
-                                        &lt;a href=&quot;/srv/service/social/apple/login&quot; class=&quot;fl col-12 input-icon&quot; id=&quot;popup-member-login-apple&quot;&gt;
-                                            &lt;span class=&quot;icon icon-apple&quot;&gt;
-                                            &lt;/span&gt;
-                                            &lt;span class=&quot;col col-12 box-border social-btn&quot;&gt;
-                                                &lt;span class=&quot;row&quot;&gt;
-                                                    &lt;span class=&quot;col col-12 form-input&quot;&gt;
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6 col-md-12 form xlarge&quot;</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/srv/service/social/apple/login&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl col-12 input-icon&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;popup-member-login-apple&quot;</span>&gt;</span>
+                                            <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;icon icon-apple&quot;</span>&gt;</span>
+                                            <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                            <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12 box-border social-btn&quot;</span>&gt;</span>
+                                                <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>
+                                                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12 form-input&quot;</span>&gt;</span>
                                                         {#login_apple#}
-                                                    &lt;/span&gt;
-                                                &lt;/span&gt;
-                                            &lt;/span&gt;
-                                        &lt;/a&gt;
-                                    &lt;/div&gt;
+                                                    <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                                <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                            <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
                                 {/if}
-                            &lt;/div&gt;
-                        &lt;/div&gt;
-                    &lt;/div&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-            &lt;script type=&quot;text/javascript&quot;&gt;
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text/javascript&quot;</span>&gt;</span><span class="language-javascript">
 
-                function ugMemberLoginFn(result, opt) {
-                    tooltip.hideAll();
-                    var element = result.status === -1 ? $('#vendor-code') : $('#vendor-email');
-                    var cls = result.status === 1 ? 'btn-success' : 'btn-danger';
+                <span class="hljs-keyword">function</span> <span class="hljs-title function_">ugMemberLoginFn</span>(<span class="hljs-params">result, opt</span>) {
+                    tooltip.<span class="hljs-title function_">hideAll</span>();
+                    <span class="hljs-keyword">var</span> element = result.<span class="hljs-property">status</span> === -<span class="hljs-number">1</span> ? $(<span class="hljs-string">&#x27;#vendor-code&#x27;</span>) : $(<span class="hljs-string">&#x27;#vendor-email&#x27;</span>);
+                    <span class="hljs-keyword">var</span> cls = result.<span class="hljs-property">status</span> === <span class="hljs-number">1</span> ? <span class="hljs-string">&#x27;btn-success&#x27;</span> : <span class="hljs-string">&#x27;btn-danger&#x27;</span>;
 
-                    tooltip.show(element, result.statusText, false, cls);
+                    tooltip.<span class="hljs-title function_">show</span>(element, result.<span class="hljs-property">statusText</span>, <span class="hljs-literal">false</span>, cls);
 
-                    if (result.status === 1) {
-                        setTimeout(function () {
-                            window.location.href = result.url;
-                        }, 2000);
+                    <span class="hljs-keyword">if</span> (result.<span class="hljs-property">status</span> === <span class="hljs-number">1</span>) {
+                        <span class="hljs-built_in">setTimeout</span>(<span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) {
+                            <span class="hljs-variable language_">window</span>.<span class="hljs-property">location</span>.<span class="hljs-property">href</span> = result.<span class="hljs-property">url</span>;
+                        }, <span class="hljs-number">2000</span>);
                     }
-                    if (typeof LoginPageTracking !== 'undefined' &amp;&amp; typeof LoginPageTracking.Callback === 'function') {
-                        LoginPageTracking.Callback(result);
+                    <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> <span class="hljs-title class_">LoginPageTracking</span> !== <span class="hljs-string">&#x27;undefined&#x27;</span> &amp;&amp; <span class="hljs-keyword">typeof</span> <span class="hljs-title class_">LoginPageTracking</span>.<span class="hljs-property">Callback</span> === <span class="hljs-string">&#x27;function&#x27;</span>) {
+                        <span class="hljs-title class_">LoginPageTracking</span>.<span class="hljs-title class_">Callback</span>(result);
                     }
                 }
-                $(document).ready(function () {
+                $(<span class="hljs-variable language_">document</span>).<span class="hljs-title function_">ready</span>(<span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) {
 
-                    $(&quot;#vendor-login input[name^='vendor-']&quot;).keypress(function (e) {
-                        if (e.which == 13) {
-                            $('#vendor-login .login').trigger('click');
-                            return false;
+                    $(<span class="hljs-string">&quot;#vendor-login input[name^=&#x27;vendor-&#x27;]&quot;</span>).<span class="hljs-title function_">keypress</span>(<span class="hljs-keyword">function</span> (<span class="hljs-params">e</span>) {
+                        <span class="hljs-keyword">if</span> (e.<span class="hljs-property">which</span> == <span class="hljs-number">13</span>) {
+                            $(<span class="hljs-string">&#x27;#vendor-login .login&#x27;</span>).<span class="hljs-title function_">trigger</span>(<span class="hljs-string">&#x27;click&#x27;</span>);
+                            <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
                         }
                     });
-                    var html = $('#vendor-mesaj').html();
-                    setInterval(function () {
-                        if ($('#vendor-mesaj').html() != html) {
-                            $('#vendor-mesaj').fadeIn();
+                    <span class="hljs-keyword">var</span> html = $(<span class="hljs-string">&#x27;#vendor-mesaj&#x27;</span>).<span class="hljs-title function_">html</span>();
+                    <span class="hljs-built_in">setInterval</span>(<span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) {
+                        <span class="hljs-keyword">if</span> ($(<span class="hljs-string">&#x27;#vendor-mesaj&#x27;</span>).<span class="hljs-title function_">html</span>() != html) {
+                            $(<span class="hljs-string">&#x27;#vendor-mesaj&#x27;</span>).<span class="hljs-title function_">fadeIn</span>();
                         }
-                    }, 500);
+                    }, <span class="hljs-number">500</span>);
 
-                    if ($('#vendor-remember').length &gt; 0 &amp;&amp; $.cookie('email') !== null &amp;&amp; $.cookie('email').length &gt; 5) {
-                        $('#vendor-email').val($.cookie('email'));
-                        $('#vendor-password').val($.cookie('password'));
-                        $('#vendor-remember').prop('checked', true);
+                    <span class="hljs-keyword">if</span> ($(<span class="hljs-string">&#x27;#vendor-remember&#x27;</span>).<span class="hljs-property">length</span> &gt; <span class="hljs-number">0</span> &amp;&amp; $.<span class="hljs-title function_">cookie</span>(<span class="hljs-string">&#x27;email&#x27;</span>) !== <span class="hljs-literal">null</span> &amp;&amp; $.<span class="hljs-title function_">cookie</span>(<span class="hljs-string">&#x27;email&#x27;</span>).<span class="hljs-property">length</span> &gt; <span class="hljs-number">5</span>) {
+                        $(<span class="hljs-string">&#x27;#vendor-email&#x27;</span>).<span class="hljs-title function_">val</span>($.<span class="hljs-title function_">cookie</span>(<span class="hljs-string">&#x27;email&#x27;</span>));
+                        $(<span class="hljs-string">&#x27;#vendor-password&#x27;</span>).<span class="hljs-title function_">val</span>($.<span class="hljs-title function_">cookie</span>(<span class="hljs-string">&#x27;password&#x27;</span>));
+                        $(<span class="hljs-string">&#x27;#vendor-remember&#x27;</span>).<span class="hljs-title function_">prop</span>(<span class="hljs-string">&#x27;checked&#x27;</span>, <span class="hljs-literal">true</span>);
                     }
                 });
-            &lt;/script&gt;
+            </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
         {elseif $IS_VENDOR_MESSAGE_ACTIVE==true}
             {#vendor_is_not_active#}
         {else}
-            &lt;div class=&quot;col col-12 box-border&quot;&gt;
-                &lt;div class=&quot;row&quot;&gt;
-                    &lt;div class=&quot;col col-12 pageTitle&quot;&gt;
-                        &lt;div class=&quot;row mb lightBg member&quot; id=&quot;fullname&quot;&gt;&lt;/div&gt;
-                        &lt;script&gt;
-                            $('#fullname').text('{#hello#} ' + MEMBER_INFO.FIRST_NAME + ' ' + MEMBER_INFO.LAST_NAME);
-                        &lt;/script&gt;
-                    &lt;/div&gt;
-                    &lt;!-- bölge müdürü bilgisi --&gt;
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12 box-border&quot;</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12 pageTitle&quot;</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row mb lightBg member&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;fullname&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+                            $(<span class="hljs-string">&#x27;#fullname&#x27;</span>).<span class="hljs-title function_">text</span>(<span class="hljs-string">&#x27;{#hello#} &#x27;</span> + <span class="hljs-variable constant_">MEMBER_INFO</span>.<span class="hljs-property">FIRST_NAME</span> + <span class="hljs-string">&#x27; &#x27;</span> + <span class="hljs-variable constant_">MEMBER_INFO</span>.<span class="hljs-property">LAST_NAME</span>);
+                        </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                    <span class="hljs-comment">&lt;!-- bölge müdürü bilgisi --&gt;</span>
                     {if $IS_CURRENT_ACCOUNT_ACTIVE==1}
-                    &lt;div class=&quot;box col-12&quot;&gt;
-                        &lt;div class=&quot;col col-6 col-md-12 col-sm-12 col-ml-3 col-mr-3&quot;&gt;
-                            &lt;div class=&quot;region-manager-box&quot;&gt;
-                                &lt;div style=&quot;background-color: gray; color: white; padding: 10px; text-align: center; font-size: 16px; border-radius: 5px 5px 0 0;&quot;&gt;
-                                    &lt;strong&gt;Bölge Müdürünüz&lt;/strong&gt;
-                                &lt;/div&gt;
-                                &lt;div class=&quot;manager-content&quot; style=&quot;display: flex; align-items: center; padding: 10px;&quot;&gt;
-                                    &lt;div class=&quot;manager-details&quot; style=&quot;flex: 1;&quot;&gt;
-                                         &lt;p style=&quot;margin: 5px 0;&quot;&gt;&lt;strong&gt;Ad Soyad:&lt;/strong&gt; &lt;span id=&quot;rep_name&quot;&gt;Genel Merkez&lt;/span&gt;&lt;/p&gt;
-                                        &lt;p style=&quot;margin: 5px 0;&quot;&gt;&lt;strong&gt;Telefon:&lt;/strong&gt; &lt;span id=&quot;rep_phone&quot;&gt;02120000000&lt;/span&gt;&lt;/p&gt;
-                                        &lt;p style=&quot;margin: 5px 0;&quot;&gt;&lt;strong&gt;E-mail:&lt;/strong&gt; &lt;span id=&quot;rep_email&quot;&gt;ornek@magaza.example&lt;/span&gt;&lt;/p&gt;
-                                    &lt;/div&gt;
-                                    &lt;div class=&quot;manager-photo&quot; style=&quot;margin-left: 10px;&quot;&gt;
-                                        &lt;img id=&quot;rep_img&quot; src=&quot;https://cdn.magaza.example/PUBLIC/plasiyer/genel-merkez.jpg&quot; alt=&quot;Plasiyer Resim&quot; style=&quot;width: 100px; height: auto; border-radius: 5px;&quot;&gt;
-                                    &lt;/div&gt;
-                                &lt;/div&gt;
-                            &lt;/div&gt;
-                        &lt;/div&gt;
-                    &lt;/div&gt;
+                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-12&quot;</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-6 col-md-12 col-sm-12 col-ml-3 col-mr-3&quot;</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;region-manager-box&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;background-color: gray; color: white; padding: 10px; text-align: center; font-size: 16px; border-radius: 5px 5px 0 0;&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Bölge Müdürünüz<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;manager-content&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;display: flex; align-items: center; padding: 10px;&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;manager-details&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;flex: 1;&quot;</span>&gt;</span>
+                                         <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;margin: 5px 0;&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Ad Soyad:<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span> <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;rep_name&quot;</span>&gt;</span>Genel Merkez<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;margin: 5px 0;&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Telefon:<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span> <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;rep_phone&quot;</span>&gt;</span>02120000000<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;margin: 5px 0;&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>E-mail:<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span> <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;rep_email&quot;</span>&gt;</span>ornek@magaza.example<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;manager-photo&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;margin-left: 10px;&quot;</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;rep_img&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://cdn.magaza.example/PUBLIC/plasiyer/genel-merkez.jpg&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;Plasiyer Resim&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 100px; height: auto; border-radius: 5px;&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
                     {/if}
-                    &lt;!-- bölge müdürü bilgisi --&gt;
-                    &lt;div class=&quot;box col-12&quot;&gt;
-                        &lt;div class=&quot;col col-6 col-md-12 col-sm-12 col-ml-3 col-mr-3&quot;&gt;
-                            &lt;div class=&quot;box col-6&quot;&gt;
-                                &lt;a href=&quot;/{$PAGE_LINK.MEMBER_ORDERS}&quot; class=&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;&gt;
+                    <span class="hljs-comment">&lt;!-- bölge müdürü bilgisi --&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-12&quot;</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-6 col-md-12 col-sm-12 col-ml-3 col-mr-3&quot;</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/{$PAGE_LINK.MEMBER_ORDERS}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;</span>&gt;</span>
                                     {#orders#}
-                                &lt;/a&gt;
-                            &lt;/div&gt;
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
                             {if $IS_CURRENT_ACCOUNT_ACTIVE==1}
-                                &lt;div class=&quot;box col-6&quot;&gt;
-                                    &lt;a href=&quot;/{$PAGE_LINK.MEMBER_CURRENT_ACCOUNT}&quot; class=&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot; target=&quot;_blank&quot;&gt;
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/{$PAGE_LINK.MEMBER_CURRENT_ACCOUNT}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span>&gt;</span>
                                         {#current_account#}
-                                    &lt;/a&gt;
-                                &lt;/div&gt;
-                                &lt;div class=&quot;box col-6&quot;&gt;
-                                    &lt;a href=&quot;/pay&quot; class=&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot; target=&quot;_blank&quot;&gt;
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/pay&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span>&gt;</span>
                                         {#pay_with_credit_cart#}
-                                    &lt;/a&gt;
-                                &lt;/div&gt;
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
                             {/if}
-                            &lt;div class=&quot;box col-6&quot;&gt;
-                                &lt;a href=&quot;/{$PAGE_LINK.MEMBER_PERSONAL_INFO}&quot; class=&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;&gt;
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/{$PAGE_LINK.MEMBER_PERSONAL_INFO}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;</span>&gt;</span>
                                     {#personal_informations#}
-                                &lt;/a&gt;
-                            &lt;/div&gt;
-                            &lt;div class=&quot;box col-6&quot;&gt;
-                                &lt;a href=&quot;/{$PAGE_LINK.MEMBER_SHOPPING_LIST}&quot; class=&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;&gt;
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/{$PAGE_LINK.MEMBER_SHOPPING_LIST}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;</span>&gt;</span>
                                     {#shopping_list#}
-                                &lt;/a&gt;
-                            &lt;/div&gt;
-                            &lt;div class=&quot;box col-6&quot;&gt;
-                                &lt;a href=&quot;/{$PAGE_LINK.MEMBER_GIFT_CHECK}&quot; class=&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;&gt;
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/{$PAGE_LINK.MEMBER_GIFT_CHECK}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;</span>&gt;</span>
                                     {#gift_coupons#}
-                                &lt;/a&gt;
-                            &lt;/div&gt;
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
                             {if $IS_COMMENT_POINTS_ACTIVE}
-                                &lt;div class=&quot;box col-6&quot;&gt;
-                                    &lt;a href=&quot;/{$PAGE_LINK.MEMBER_COMMENT_POINT}&quot; class=&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;&gt;
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/{$PAGE_LINK.MEMBER_COMMENT_POINT}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;</span>&gt;</span>
                                         {#points#}
-                                    &lt;/a&gt;
-                                &lt;/div&gt;
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
                             {/if}
-                            &lt;div class=&quot;box col-6&quot;&gt;
-                                &lt;a href=&quot;/{$PAGE_LINK.MEMBER_ADDRESS_LIST}&quot; class=&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;&gt;
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/{$PAGE_LINK.MEMBER_ADDRESS_LIST}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;</span>&gt;</span>
                                     {#adddress_info#}
-                                &lt;/a&gt;
-                            &lt;/div&gt;
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
                             {if $IS_MESSAGE_ACTIVE==1}
-                                &lt;div class=&quot;box col-6&quot;&gt;
-                                    &lt;a href=&quot;/{$PAGE_LINK.MEMBER_MESSAGES}&quot; class=&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;&gt;
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/{$PAGE_LINK.MEMBER_MESSAGES}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;</span>&gt;</span>
                                         {#messages#}
-                                    &lt;/a&gt;
-                                &lt;/div&gt;
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
                             {/if}
-                            &lt;div class=&quot;box col-6&quot;&gt;
-                                &lt;a href=&quot;/{$PAGE_LINK.MEMBER_PRICE_ALERT_LIST}&quot; class=&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;&gt;
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/{$PAGE_LINK.MEMBER_PRICE_ALERT_LIST}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;</span>&gt;</span>
                                     {#price_alert#}
-                                &lt;/a&gt;
-                            &lt;/div&gt;
-                            &lt;div class=&quot;box col-6&quot;&gt;
-                                &lt;a href=&quot;/{$PAGE_LINK.MEMBER_STOCK_ALERT_LIST}&quot; class=&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;&gt;
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/{$PAGE_LINK.MEMBER_STOCK_ALERT_LIST}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;</span>&gt;</span>
                                     {#stock_alert#}
-                                &lt;/a&gt;
-                            &lt;/div&gt;
-                            &lt;div class=&quot;box col-6&quot;&gt;
-                                &lt;a href=&quot;/{$PAGE_LINK.MEMBER_MONEY_ORDER_NOTIFICATION}&quot; class=&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;&gt;
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/{$PAGE_LINK.MEMBER_MONEY_ORDER_NOTIFICATION}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;</span>&gt;</span>
                                     {#money_order_notificiation#}
-                                &lt;/a&gt;
-                            &lt;/div&gt;
-                            &lt;div class=&quot;box col-6&quot;&gt;
-                                &lt;a href=&quot;/{$PAGE_LINK.MEMBER_PASSWORD_CHANGE}&quot; class=&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;&gt;
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/{$PAGE_LINK.MEMBER_PASSWORD_CHANGE}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;</span>&gt;</span>
                                     {#change_password#}
-                                &lt;/a&gt;
-                            &lt;/div&gt;
-                            &lt;div class=&quot;box col-6&quot;&gt;
-                                &lt;a href=&quot;#&quot; class=&quot;logout btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;&gt;
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-6&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;logout btn col-12 btn-default btn-big btn-upper btn-radius a-center&quot;</span>&gt;</span>
                                     {#logout#}
-                                &lt;/a&gt;
-                            &lt;/div&gt;
-                        &lt;/div&gt;
-                    &lt;/div&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
         {/if}
-    &lt;/div&gt;
-&lt;/div&gt;</code></pre>
-
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre>
 </article>
 <nav class="pager" aria-label="Sayfa geçişi"><a class="prev" href="/theme/orta/user_bayipanel/"><span>← Önceki</span>Bayi paneli</a><a class="next" href="/theme/orta/user_v4tpl/"><span>Sonraki →</span>V4 şablon</a></nav>
-<footer class="page-foot"><a href="https://bahadirdogru.com/">bahadirdogru.com</a> · <a href="https://github.com/bahadirdogru/tsoft-documentation-examples/edit/main/content/theme/orta/user_bayigirisplasiyer.tpl">GitHub'da düzenle</a> · <a href="/theme/orta/user_bayigirisplasiyer.tpl">Ham dosya</a> · <a href="/llms.txt">llms.txt</a> · Topluluk belgesidir, T-Soft’un resmî yayını değildir.</footer>
-</main>
-
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/twig.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/http.min.js"></script>
-<script src="/assets/site.js"></script>
-</body>
-</html>

@@ -1,7 +1,4 @@
----
-title: Content
-url: https://tsoft.bahadirdogru.com/rest/content/
----
+<!-- Content · https://tsoft.bahadirdogru.com/rest/content/ -->
 
 # Content
 

@@ -1,7 +1,4 @@
----
-title: SubProduct
-url: https://tsoft.bahadirdogru.com/rest/subproduct/
----
+<!-- SubProduct · https://tsoft.bahadirdogru.com/rest/subproduct/ -->
 
 # SubProduct
 

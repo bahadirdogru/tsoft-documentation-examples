@@ -1,7 +1,4 @@
----
-title: Auth
-url: https://tsoft.bahadirdogru.com/rest/auth/
----
+<!-- Auth · https://tsoft.bahadirdogru.com/rest/auth/ -->
 
 # Auth
 

@@ -1,13 +1,10 @@
----
-title: Eski tema (Smarty)
-url: https://tsoft.bahadirdogru.com/theme/
----
+<!-- Eski tema (Smarty) · https://tsoft.bahadirdogru.com/theme/ -->
 
 # Eski tema motoru (Smarty)
 
 T-Soft’un klasik vitrini Smarty şablonlarıyla çalışır. Panelde Tasarım → Blok düzenleyicide görülen HTML ve `Blok/…/*.tpl` dosyaları bu sözdizimini kullanır. Yeni tema motoru Twig’dir ve [Tema motoru](../developer/tema.md) sayfasında anlatılır. İkisi aynı mağazada aynı anda yayında olmaz; panel iç API’sinde eski motor `online-store`, yeni motor `online-store-2` grubundadır ([uç listesi](../admin-api/uclar.md#vitrin)).
 
-Bu bölümdeki dosyalar gerçek bir mağazanın bloklarından türetilmiş, kişisel veri temizlenmiş örneklerdir. Lisans GPL-3.0.
+Bu bölümdeki dosyalar gerçek bir mağazanın bloklarından türetilmiş, kişisel veri temizlenmiş örneklerdir. Lisans AGPL-3.0-or-later.
 
 ## Smarty ile Twig karşılaştırması
 

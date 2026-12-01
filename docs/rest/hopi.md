@@ -1,7 +1,4 @@
----
-title: Hopi
-url: https://tsoft.bahadirdogru.com/rest/hopi/
----
+<!-- Hopi · https://tsoft.bahadirdogru.com/rest/hopi/ -->
 
 # Hopi
 

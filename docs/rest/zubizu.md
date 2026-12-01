@@ -1,7 +1,4 @@
----
-title: Zubizu
-url: https://tsoft.bahadirdogru.com/rest/zubizu/
----
+<!-- Zubizu · https://tsoft.bahadirdogru.com/rest/zubizu/ -->
 
 # Zubizu
 

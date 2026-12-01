@@ -1,7 +1,4 @@
----
-title: Ziyaretçi raporları
-url: https://tsoft.bahadirdogru.com/admin-api/ziyaretci-raporlari/
----
+<!-- Ziyaretçi raporları · https://tsoft.bahadirdogru.com/admin-api/ziyaretci-raporlari/ -->
 
 # Ziyaretçi raporları
 

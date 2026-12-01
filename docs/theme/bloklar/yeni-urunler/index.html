@@ -1,135 +1,108 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yeni ürünler · T-Soft Dokümantasyonu</title>
-<meta name="description" content="T-Soft e-ticaret altyapısı için REST1 web servisi, Admin API v3, uygulama platformu, Storefront API ve Twig/Smarty tema kodlama başvuru dokümantasyonu. İnsanlar ve LLM'ler için.">
-<link rel="canonical" href="https://tsoft.bahadirdogru.com/theme/bloklar/yeni-urunler/">
-<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231f6feb%22%2F%3E%3Cpath%20d%3D%22M8%209h16v3.2h-6.4V23h-3.2V12.2H8z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
-<meta property="og:title" content="Yeni ürünler">
-<meta property="og:description" content="T-Soft e-ticaret altyapısı için REST1 web servisi, Admin API v3, uygulama platformu, Storefront API ve Twig/Smarty tema kodlama başvuru dokümantasyonu. İnsanlar ve LLM'ler için.">
-<meta property="og:url" content="https://tsoft.bahadirdogru.com/theme/bloklar/yeni-urunler/">
-<meta property="og:type" content="website">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)" id="hl-light">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)" id="hl-dark">
-</head>
-<body>
-<a class="skip" href="#main">İçeriğe geç</a>
-<header class="top">
-  <button class="menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="sidebar">☰</button>
-  <a class="brand" href="/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M8 9h16v3.2h-6.4V23h-3.2V12.2H8z" fill="var(--bg)"/></svg><span>T-Soft Dokümantasyonu</span></a>
-  <div class="search">
-    <input id="q" type="search" placeholder="Ara: metot, uç, değişken, sayfa…  ( / )" autocomplete="off" aria-label="Ara">
-    <ul id="results" role="listbox" hidden></ul>
-  </div>
-  <button class="theme-btn" aria-label="Tema değiştir" title="Tema değiştir">◐</button>
-</header>
-<div class="layout">
-<aside id="sidebar" class="sidebar"><details class="nav-sec" open><summary>Başlangıç <span class="count">3</span></summary><ul><li><a href="/">Ana sayfa</a></li><li><a href="/rehber/">Hangi yüzey?</a></li><li><a href="/llm/">LLM ve ajanlar için</a></li></ul></details><details class="nav-sec" open><summary>Platform <span class="count">4</span></summary><ul><li><a href="/developer/">Platform haritası</a></li><li><a href="/developer/baslarken/">Başlarken</a></li><li><a href="/developer/uygulama/">Uygulama geliştirme</a></li><li><a href="/developer/storefront-api/">Storefront API</a></li></ul></details><details class="nav-sec" open><summary>Tema <span class="count">2</span></summary><ul><li><a href="/developer/tema/">Tema motoru (Twig)</a></li><li><a href="/theme/">Eski tema (Smarty)</a></li></ul></details><details class="nav-sec" open><summary>REST1 <span class="count">2</span></summary><ul><li><a href="/rest/">Genel bakış</a></li><li><a href="/rest/hatalar/">Hatalar ve mesaj kodları</a></li></ul></details><details class="nav-sec"><summary>REST1 modülleri <span class="count">38</span></summary><ul><li><a href="/rest/auth/">Auth</a></li><li><a href="/rest/customer/">Customer</a></li><li><a href="/rest/product/">Product</a></li><li><a href="/rest/subproduct/">SubProduct</a></li><li><a href="/rest/category/">Category</a></li><li><a href="/rest/brand/">Brand</a></li><li><a href="/rest/model/">Model</a></li><li><a href="/rest/filter/">Filter</a></li><li><a href="/rest/catalog/">Catalog</a></li><li><a href="/rest/order/">Order</a></li><li><a href="/rest/order2/">Order2</a></li><li><a href="/rest/cart/">Cart</a></li><li><a href="/rest/campaign/">Campaign</a></li><li><a href="/rest/payment/">Payment</a></li><li><a href="/rest/fundmovement/">FundMovement</a></li><li><a href="/rest/point/">Point</a></li><li><a href="/rest/segment/">Segment</a></li><li><a href="/rest/supplier/">Supplier</a></li><li><a href="/rest/branchoffice/">BranchOffice</a></li><li><a href="/rest/content/">Content</a></li><li><a href="/rest/news/">News</a></li><li><a href="/rest/showcase/">Showcase</a></li><li><a href="/rest/htmlblock/">HtmlBlock</a></li><li><a href="/rest/widget/">Widget</a></li><li><a href="/rest/link/">Link</a></li><li><a href="/rest/personalization/">Personalization</a></li><li><a href="/rest/trackingcode/">TrackingCode</a></li><li><a href="/rest/ticket/">Ticket</a></li><li><a href="/rest/user/">User</a></li><li><a href="/rest/setting/">Setting</a></li><li><a href="/rest/notification/">Notification</a></li><li><a href="/rest/mobile/">Mobile</a></li><li><a href="/rest/platform/">Platform</a></li><li><a href="/rest/cargo/">Cargo</a></li><li><a href="/rest/adapter/">Adapter</a></li><li><a href="/rest/hopi/">Hopi</a></li><li><a href="/rest/zubizu/">Zubizu</a></li><li><a href="/rest/routing/">Routing</a></li></ul></details><details class="nav-sec" open><summary>Admin API v3 <span class="count">5</span></summary><ul><li><a href="/admin-api/">Genel bakış</a></li><li><a href="/admin-api/oturum/">Giriş ve iki adımlı doğrulama</a></li><li><a href="/admin-api/uclar/">Uç listesi</a></li><li><a href="/admin-api/ziyaretci-raporlari/">Ziyaretçi raporları</a></li><li><a href="/admin-api/odeme-bildirimi/">Ödeme bildirimi</a></li></ul></details><details class="nav-sec"><summary>Örnek kod <span class="count">6</span></summary><ul><li><a href="/examples/python/tsoft_client/">Python istemci</a></li><li><a href="/examples/python/panel_login/">Panel girişi (SMS)</a></li><li><a href="/examples/python/add_customer/">Üye ekleme</a></li><li><a href="/examples/python/check_group_price/">Grup fiyatı</a></li><li><a href="/examples/python/env/">Ortam değişkenleri</a></li><li><a href="/examples/apps-script/code/">Apps Script</a></li></ul></details><details class="nav-sec" open><summary>Eski tema blokları <span class="count">18</span></summary><ul><li><a href="/theme/bloklar/ust/">Üst blok</a></li><li><a href="/theme/bloklar/alt/">Alt blok</a></li><li><a href="/theme/bloklar/yeni-urunler/" aria-current="page">Yeni ürünler</a></li><li><a href="/theme/bloklar/kategori-menusu/">Kategori menüsü</a></li><li><a href="/theme/bloklar/kategori-listesi/">Kategori listesi</a></li><li><a href="/theme/bloklar/home-banner/">Ana sayfa banner</a></li><li><a href="/theme/bloklar/home-sale/">Ana sayfa indirim</a></li><li><a href="/theme/bloklar/haberler/">Haberler</a></li><li><a href="/theme/bloklar/benzer-urunler/">Benzer ürünler</a></li><li><a href="/theme/bloklar/model-listesi/">Model listesi</a></li><li><a href="/theme/bloklar/marka-listesi/">Marka listesi</a></li><li><a href="/theme/bloklar/parca-toplama-sihirbazi/">Parça toplama sihirbazı</a></li><li><a href="/theme/bloklar/tedarikci-listesi/">Tedarikçi listesi</a></li><li><a href="/theme/bloklar/firsat-urunleri/">Fırsat ürünleri</a></li><li><a href="/theme/bloklar/ayin-yazari/">Ayın yazarı</a></li><li><a href="/theme/bloklar/gelecek-firsat-urun-listesi/">Gelecek fırsatlar</a></li><li><a href="/theme/bloklar/sss/">SSS</a></li><li><a href="/theme/bloklar/gorsel-vitrin/">Görsel vitrin</a></li></ul></details><details class="nav-sec"><summary>Eski tema değişkenleri <span class="count">5</span></summary><ul><li><a href="/theme/degiskenler/tsoft-product-varriables/">Ürün değişkenleri</a></li><li><a href="/theme/degiskenler/tsoft-header-page-links-varriable/">Sayfa linkleri</a></li><li><a href="/theme/degiskenler/tsoft-header-tabs-varriable/">Üst sekmeler</a></li><li><a href="/theme/degiskenler/tsoft-footer-menu-varriables/">Alt menü</a></li><li><a href="/theme/degiskenler/tsoft-left-right-category-varriables/">Sol ve sağ kategori</a></li></ul></details><details class="nav-sec"><summary>Eski tema şablonları <span class="count">5</span></summary><ul><li><a href="/theme/snippets/bayi-mi-degil-mi/">Bayi hesabı koşulu</a></li><li><a href="/theme/orta/user_bayipanel/">Bayi paneli</a></li><li><a href="/theme/orta/user_bayigirisplasiyer/">Bayi giriş plasiyer</a></li><li><a href="/theme/orta/user_v4tpl/">V4 şablon</a></li><li><a href="/theme/UstAlt/user_tasarimyenimenu/">Tasarım yeni menü</a></li></ul></details></aside>
-<main id="main" class="content">
+---
+layout: "docs"
+raw: true
+title: "Yeni ürünler"
+edit_url: "https://github.com/bahadirdogru/tsoft-documentation-examples/edit/main/content/theme/bloklar/yeni-urunler.html"
+---
 <nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> <span>/</span> <a href="/theme/">Eski tema (Smarty)</a></nav>
-<article>
+<article class="prose">
 <h1 id="yeni-ürünler"><a class="anchor" href="#yeni-ürünler" aria-hidden="true">#</a>Yeni ürünler</h1>
 <p>Dosya: <code>theme/bloklar/yeni-urunler.html</code> · <a href="/theme/bloklar/yeni-urunler.html">Ham dosya</a> · Smarty</p>
-<pre><code class="language-xml">{if $HEADER==1}
+<pre><code class="hljs language-xml">{if $HEADER==1}
 
-&lt;div class=&quot;fl col-12 home-vitrin&quot; id=&quot;tab-vitrin-{$BLOCK_ID}&quot;&gt;
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl col-12 home-vitrin&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;tab-vitrin-{$BLOCK_ID}&quot;</span>&gt;</span>
 
   {if $TAB_LIST|@count &gt; 1}
 
-  &lt;div class=&quot;fl col-12 mt&quot;&gt;
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl col-12 mt&quot;</span>&gt;</span>
 
-    &lt;div class=&quot;vitTitle pos-r with-border border-limited border-custom-pink text-bold block-title mb&quot;&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;vitTitle pos-r with-border border-limited border-custom-pink text-bold block-title mb&quot;</span>&gt;</span>
 
-      &lt;div class=&quot;btn vitTitle&quot;&gt;{$BLOCK_TITLE}&lt;/div&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn vitTitle&quot;</span>&gt;</span>{$BLOCK_TITLE}<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-    &lt;/div&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-  &lt;/div&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-  &lt;div class=&quot;pos-r fl col-12 mt mb&quot;&gt;
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;pos-r fl col-12 mt mb&quot;</span>&gt;</span>
 
-    &lt;div class=&quot;col&quot;&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col&quot;</span>&gt;</span>
 
-      &lt;div class=&quot;row tabBtns&quot;&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row tabBtns&quot;</span>&gt;</span>
 
         {foreach $TAB_LIST as $T}
 
-        &lt;div class=&quot;col p-left&quot;&gt;
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col p-left&quot;</span>&gt;</span>
 
-          &lt;div class=&quot;btn btn-custom-gray btn-small{if $T.SELECTED==1} active{/if}&quot; data-id=&quot;{$T.ID}&quot;&gt;{$T.TITLE}&lt;/div&gt;
+          <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-custom-gray btn-small{if $T.SELECTED==1} active{/if}&quot;</span> <span class="hljs-attr">data-id</span>=<span class="hljs-string">&quot;{$T.ID}&quot;</span>&gt;</span>{$T.TITLE}<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-        &lt;/div&gt;
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
         {/foreach}
 
-      &lt;/div&gt;
+      <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-    &lt;/div&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
     {if $DISPLAY_COMPARISON_BUTTON == 1}
 
-    &lt;a class=&quot;compare pos-a pos-top pos-right col-sm-12 a-center btn btn-small btn-custom-pink text-description text-regular pr pl p-top p-bottom&quot; id=&quot;productComparison{$BLOCK_ID}&quot;&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;compare pos-a pos-top pos-right col-sm-12 a-center btn btn-small btn-custom-pink text-description text-regular pr pl p-top p-bottom&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;productComparison{$BLOCK_ID}&quot;</span>&gt;</span>
 
-      &lt;i class=&quot;icon-comparison&quot;&gt;&lt;/i&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">i</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;icon-comparison&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span>
 
       {#compare_selected#}
 
-    &lt;/a&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 
     {/if}
 
-  &lt;/div&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
   {else}
 
-  &lt;div class=&quot;fl col-12 mt mb&quot;&gt;
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl col-12 mt mb&quot;</span>&gt;</span>
 
-    &lt;div class=&quot;pos-r with-border border-limited border-custom-pink text-bold text-center block-title mb&quot;&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;pos-r with-border border-limited border-custom-pink text-bold text-center block-title mb&quot;</span>&gt;</span>
 
-      &lt;div class=&quot;btn&quot;&gt;{$BLOCK_TITLE}&lt;/div&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn&quot;</span>&gt;</span>{$BLOCK_TITLE}<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
       {if $DISPLAY_COMPARISON_BUTTON == 1}
 
-      &lt;a class=&quot;compare pos-a pos-top pos-right col-sm-12 a-center btn btn-small btn-custom-pink text-description text-regular pr pl p-top p-bottom&quot; id=&quot;productComparison{$BLOCK_ID}&quot;&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;compare pos-a pos-top pos-right col-sm-12 a-center btn btn-small btn-custom-pink text-description text-regular pr pl p-top p-bottom&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;productComparison{$BLOCK_ID}&quot;</span>&gt;</span>
 
-        &lt;i class=&quot;icon-comparison&quot;&gt;&lt;/i&gt;
+        <span class="hljs-tag">&lt;<span class="hljs-name">i</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;icon-comparison&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span>
 
         {#compare_selected#}
 
-      &lt;/a&gt;
+      <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 
       {/if}
 
-    &lt;/div&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-  &lt;/div&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
   {/if}
 
-  &lt;div class=&quot;col col-12{if $TAB_LIST|@count &gt; 1} showcaseWrap{/if}&quot; data-parent=&quot;{$BLOCK_ID}&quot;&gt;
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12{if $TAB_LIST|@count &gt; 1} showcaseWrap{/if}&quot;</span> <span class="hljs-attr">data-parent</span>=<span class="hljs-string">&quot;{$BLOCK_ID}&quot;</span>&gt;</span>
 
-    &lt;div class=&quot;row mb catalogWrapper&quot;&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row mb catalogWrapper&quot;</span>&gt;</span>
 
       {if $TAB_LIST|@count &gt; 1}
 
-      &lt;div class=&quot;col col-12 showcase&quot; id=&quot;tab-{$TAB_LIST[0].ID}&quot;&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12 showcase&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;tab-{$TAB_LIST[0].ID}&quot;</span>&gt;</span>
 
-        &lt;div class=&quot;row&quot;&gt;
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>
 
-          &lt;div class=&quot;fl col-12&quot;&gt;
+          <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl col-12&quot;</span>&gt;</span>
 
-            &lt;ul class=&quot;fl col-12 notClear&quot; id=&quot;list-slide{$BLOCK_ID}{$TAB_LIST[0].ID}&quot;&gt;
+            <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl col-12 notClear&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;list-slide{$BLOCK_ID}{$TAB_LIST[0].ID}&quot;</span>&gt;</span>
 
               {else}
 
-              &lt;div class=&quot;fl col-12&quot;&gt; 
+              <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl col-12&quot;</span>&gt;</span> 
 
-                &lt;ul class=&quot;fl col-12 notClear&quot; id=&quot;list-slide{$BLOCK_ID}&quot;&gt;   
+                <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl col-12 notClear&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;list-slide{$BLOCK_ID}&quot;</span>&gt;</span>   
 
                   {/if}
 
@@ -137,129 +110,129 @@
 
                   {if $LOOP==1}
 
-                  &lt;li class=&quot;fl col-2 col-md-3 col-sm-6 col-xs-6 ease&quot;&gt;
+                  <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl col-2 col-md-3 col-sm-6 col-xs-6 ease&quot;</span>&gt;</span>
 
-                    &lt;div class=&quot;col col-12 productItem&quot;&gt;
+                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12 productItem&quot;</span>&gt;</span>
 
-                      &lt;input type=&quot;hidden&quot; class=&quot;myProductList&quot; value=&quot;{$P.ID}&quot;/&gt;
+                      <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;hidden&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;myProductList&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;{$P.ID}&quot;</span>/&gt;</span>
 
-                      &lt;div class=&quot;row&quot;&gt;
+                      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>
 
-                        &lt;a href=&quot;/{$P.URL}&quot; class=&quot;image-wrapper fl{if $P.IMAGE_LIST.1.SMALL != ''} imgGallery{/if}&quot;&gt;
+                        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/{$P.URL}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;image-wrapper fl{if $P.IMAGE_LIST.1.SMALL != &#x27;&#x27;} imgGallery{/if}&quot;</span>&gt;</span>
 
-                          &lt;span class=&quot;imgInner&quot;&gt;
+                          <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;imgInner&quot;</span>&gt;</span>
 
-                            &lt;img {if $IS_LAZY_LOAD_ACTIVE == '1'}data-src=&quot;{$P.IMAGE.SMALL}&quot; src=&quot;{$LAZY_LOAD_LOADING_IMAGE}&quot; class=&quot;lazy&quot; {else}src=&quot;{$P.IMAGE.SMALL}&quot; class=&quot;active&quot; {/if}alt=&quot;{$P.BRAND} - {$P.TITLE}&quot; title=&quot;{$P.BRAND} - {$P.TITLE}&quot; /&gt;
+                            <span class="hljs-tag">&lt;<span class="hljs-name">img</span> {<span class="hljs-attr">if</span> $<span class="hljs-attr">IS_LAZY_LOAD_ACTIVE</span> == <span class="hljs-string">&#x27;1&#x27;</span>}<span class="hljs-attr">data-src</span>=<span class="hljs-string">&quot;{$P.IMAGE.SMALL}&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;{$LAZY_LOAD_LOADING_IMAGE}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;lazy&quot;</span> {<span class="hljs-attr">else</span>}<span class="hljs-attr">src</span>=<span class="hljs-string">&quot;{$P.IMAGE.SMALL}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;active&quot;</span> {/<span class="hljs-attr">if</span>}<span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;{$P.BRAND} - {$P.TITLE}&quot;</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;{$P.BRAND} - {$P.TITLE}&quot;</span> /&gt;</span>
 
-                          &lt;/span&gt;
+                          <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
 
-                          {if $P.IMAGE_LIST.1.SMALL != ''}
+                          {if $P.IMAGE_LIST.1.SMALL != &#x27;&#x27;}
 
-                          &lt;span class=&quot;imgInner&quot;&gt;
+                          <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;imgInner&quot;</span>&gt;</span>
 
-                            &lt;img {if $IS_LAZY_LOAD_ACTIVE == '1'}data-src=&quot;{$P.IMAGE_LIST.1.SMALL}&quot; src=&quot;{$LAZY_LOAD_LOADING_IMAGE}&quot; class=&quot;ease ndImage lazy&quot; {else}src=&quot;{$P.IMAGE_LIST.1.SMALL}&quot; class=&quot;ease ndImage&quot; {/if} alt=&quot;{$P.BRAND} - {$P.TITLE} (1)&quot; title=&quot;{$P.BRAND} - {$P.TITLE} (1)&quot; /&gt;
+                            <span class="hljs-tag">&lt;<span class="hljs-name">img</span> {<span class="hljs-attr">if</span> $<span class="hljs-attr">IS_LAZY_LOAD_ACTIVE</span> == <span class="hljs-string">&#x27;1&#x27;</span>}<span class="hljs-attr">data-src</span>=<span class="hljs-string">&quot;{$P.IMAGE_LIST.1.SMALL}&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;{$LAZY_LOAD_LOADING_IMAGE}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;ease ndImage lazy&quot;</span> {<span class="hljs-attr">else</span>}<span class="hljs-attr">src</span>=<span class="hljs-string">&quot;{$P.IMAGE_LIST.1.SMALL}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;ease ndImage&quot;</span> {/<span class="hljs-attr">if</span>} <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;{$P.BRAND} - {$P.TITLE} (1)&quot;</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;{$P.BRAND} - {$P.TITLE} (1)&quot;</span> /&gt;</span>
 
-                          &lt;/span&gt;
+                          <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
 
                           {/if}
 
-                        &lt;/a&gt;
+                        <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 
-                        &lt;div class=&quot;box col-12 productDetails loaderWrapper&quot;&gt;
+                        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-12 productDetails loaderWrapper&quot;</span>&gt;</span>
 
-                          &lt;div class=&quot;row&quot;&gt;
+                          <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>
 
-                            &lt;div class=&quot;box col-12&quot;&gt;
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-12&quot;</span>&gt;</span>
 
-                              &lt;div class=&quot;row&quot;&gt;
+                              <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>
 
-                                &lt;a href=&quot;/{$P.URL}&quot; title=&quot;{$P.TITLE}&quot; class=&quot;col col-12 productDescription&quot;&gt;{$P.TITLE}&lt;/a&gt;
+                                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/{$P.URL}&quot;</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;{$P.TITLE}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12 productDescription&quot;</span>&gt;</span>{$P.TITLE}<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 
-                              &lt;/div&gt;
+                              <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-                            &lt;/div&gt;
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-                            &lt;div class=&quot;box col-12&quot;&gt;
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-12&quot;</span>&gt;</span>
 
-                              &lt;span class=&quot;col col-12 productBrand&quot;&gt;
+                              <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12 productBrand&quot;</span>&gt;</span>
 
                                 {if $DISPLAY_BRAND == 1}
 
-                                &lt;a href=&quot;/{$P.BRAND_URL}&quot; title=&quot;{$P.BRAND} {$P.TITLE}&quot; class=&quot;col col-12 productBrand&quot;&gt;{$P.BRAND}&lt;/a&gt;
+                                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/{$P.BRAND_URL}&quot;</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;{$P.BRAND} {$P.TITLE}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col col-12 productBrand&quot;</span>&gt;</span>{$P.BRAND}<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 
                                 {/if}
 
-                              &lt;/span&gt;
+                              <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
 
-                              &lt;div class=&quot;fl col-12 productComment&quot;&gt;
+                              <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl col-12 productComment&quot;</span>&gt;</span>
 
-                                &lt;div class=&quot;stars&quot;&gt;
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;stars&quot;</span>&gt;</span>
 
-                                  &lt;div class=&quot;fl stars-inner&quot; style=&quot;width:{$P.COMMENT_RANK}%;&quot;&gt;&lt;/div&gt;
+                                  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl stars-inner&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width:{$P.COMMENT_RANK}%;&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-                                &lt;/div&gt;
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-                              &lt;/div&gt;
+                              <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-                            &lt;/div&gt;  
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>  
 
-                            &lt;div class=&quot;box col-12&quot;&gt;
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;box col-12&quot;</span>&gt;</span>
 
-                              &lt;div class=&quot;fl col-12 tooltipWrapper&quot;&gt;
+                              <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl col-12 tooltipWrapper&quot;</span>&gt;</span>
 
-                                &lt;div class=&quot;productPrice col-12 fl&quot;&gt;
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;productPrice col-12 fl&quot;</span>&gt;</span>
 
                                   {if $P.DISCOUNT_PERCENT &gt; 0 &amp;&amp; $P.IS_DISPLAY_DISCOUNTED_ACTIVE == 1}
 
-                                  &lt;div class=&quot;fl productDiscount&quot;&gt;%{$P.DISCOUNT_PERCENT}&lt;/div&gt;
+                                  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl productDiscount&quot;</span>&gt;</span>%{$P.DISCOUNT_PERCENT}<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
                                   {/if}
 
-                                  &lt;div class=&quot;priceWrapper&quot;&gt;
+                                  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;priceWrapper&quot;</span>&gt;</span>
 
-                                    &lt;div class=&quot;currentPrice {if $P.DISCOUNT_PERCENT &gt; 0}currentPrice2{/if}&quot;&gt;
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;currentPrice {if $P.DISCOUNT_PERCENT &gt; 0}currentPrice2{/if}&quot;</span>&gt;</span>
 
                                       {vat price=$P.PRICE_SELL vat=$P.VAT} {$P.TARGET_CURRENCY}
 
-                                    &lt;/div&gt;
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
                                     {if $P.DISCOUNT_PERCENT &gt; 0 &amp;&amp; $P.IS_DISPLAY_DISCOUNTED_ACTIVE == 1}
 
-                                    &lt;div class=&quot;discountedPrice&quot;&gt;
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;discountedPrice&quot;</span>&gt;</span>
 
                                       {vat price=$P.PRICE_NOT_DISCOUNTED vat=$P.VAT} {$P.TARGET_CURRENCY}
 
-                                    &lt;/div&gt;
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
                                     {/if}
 
-                                  &lt;/div&gt;
+                                  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-                                &lt;/div&gt;
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-                                &lt;div class=&quot;fl col-12 dn-xs&quot;&gt;
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl col-12 dn-xs&quot;</span>&gt;</span>
 
-                                  &lt;input type=&quot;hidden&quot; id=&quot;Adet{$P.ID}{$BLOCK_ID}&quot; name=&quot;Adet{$P.ID}{$BLOCK_ID}&quot; value=&quot;{$P.MIN_ORDER_COUNT|default:1}&quot; /&gt;
+                                  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;hidden&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;Adet{$P.ID}{$BLOCK_ID}&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;Adet{$P.ID}{$BLOCK_ID}&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;{$P.MIN_ORDER_COUNT|default:1}&quot;</span> /&gt;</span>
 
                                   {if $DISPLAY_CART_BUTTON == 1}
 
-                                  &lt;a onclick=&quot;Add2Cart({$P.ID}, $('#subPro{$P.ID}{$BLOCK_ID}').val(), $('#Adet{$P.ID}{$BLOCK_ID}').val());&quot; class=&quot;fl col-12 basketBtn2&quot; data-parent=&quot;{$P.ID}{$BLOCK_ID}&quot;&gt;Sepete Ekle&lt;/a&gt;
+                                  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;Add2Cart({$P.ID}, $(&#x27;#subPro{$P.ID}{$BLOCK_ID}&#x27;).val(), $(&#x27;#Adet{$P.ID}{$BLOCK_ID}&#x27;).val());&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl col-12 basketBtn2&quot;</span> <span class="hljs-attr">data-parent</span>=<span class="hljs-string">&quot;{$P.ID}{$BLOCK_ID}&quot;</span>&gt;</span>Sepete Ekle<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 
                                   {/if}
 
-                                &lt;/div&gt;
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-                              &lt;/div&gt;
+                              <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-                            &lt;/div&gt;
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-                          &lt;/div&gt;
+                          <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-                        &lt;/div&gt;
+                        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-                      &lt;/div&gt;
+                      <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-                    &lt;/li&gt;
+                    <span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
 
                     {/if}
 
@@ -267,167 +240,167 @@
 
                     {if $TAB_LIST|@count &gt; 1}
 
-                  &lt;/ul&gt;
+                  <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
 
-                &lt;/div&gt;
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-                &lt;div class=&quot;col slideControl&quot; id=&quot;productControl{$BLOCK_ID}{$TAB_LIST[0].ID}&quot;&gt;
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col slideControl&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;productControl{$BLOCK_ID}{$TAB_LIST[0].ID}&quot;</span>&gt;</span>
 
-                  &lt;div class=&quot;row&quot;&gt;
+                  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>
 
-                    &lt;span id=&quot;prevProduct{$BLOCK_ID}{$TAB_LIST[0].ID}&quot; class=&quot;fl colPrev icon-arrow-left icon-no-space icon-custom-gray&quot;&gt;&lt;/span&gt;       
+                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;prevProduct{$BLOCK_ID}{$TAB_LIST[0].ID}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl colPrev icon-arrow-left icon-no-space icon-custom-gray&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>       
 
-                    &lt;span id=&quot;nextProduct{$BLOCK_ID}{$TAB_LIST[0].ID}&quot; class=&quot;fr colNext icon-arrow-right icon-no-space icon-custom-gray&quot;&gt;&lt;/span&gt;       
+                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;nextProduct{$BLOCK_ID}{$TAB_LIST[0].ID}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fr colNext icon-arrow-right icon-no-space icon-custom-gray&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>       
 
-                  &lt;/div&gt;
+                  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-                &lt;/div&gt;
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-              &lt;/div&gt;
+              <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-            &lt;/div&gt;
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
             {else}
 
-          &lt;/ul&gt;
+          <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
 
-        &lt;/div&gt;
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-        &lt;div class=&quot;col slideControl&quot; id=&quot;productControl{$BLOCK_ID}&quot;&gt;
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col slideControl&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;productControl{$BLOCK_ID}&quot;</span>&gt;</span>
 
-            &lt;span id=&quot;prevProduct{$BLOCK_ID}&quot; class=&quot;fl colPrev icon-arrow-left icon-no-space icon-custom-gray&quot;&gt;&lt;/span&gt;
+            <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;prevProduct{$BLOCK_ID}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fl colPrev icon-arrow-left icon-no-space icon-custom-gray&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
 
-            &lt;span id=&quot;nextProduct{$BLOCK_ID}&quot; class=&quot;fr colNext icon-arrow-right icon-no-space icon-custom-gray&quot;&gt;&lt;/span&gt;
+            <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;nextProduct{$BLOCK_ID}&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;fr colNext icon-arrow-right icon-no-space icon-custom-gray&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
 
-        &lt;/div&gt;
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
         {/if}
 
-      &lt;/div&gt;
+      <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-    &lt;/div&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-  &lt;/div&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 
-  &lt;script type=&quot;text/javascript&quot;&gt;
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text/javascript&quot;</span>&gt;</span><span class="language-javascript">
 
-    $(document).ready(function(){       
+    $(<span class="hljs-variable language_">document</span>).<span class="hljs-title function_">ready</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>){       
 
-      $('#tab-vitrin-{$BLOCK_ID}').equalizer();   
+      $(<span class="hljs-string">&#x27;#tab-vitrin-{$BLOCK_ID}&#x27;</span>).<span class="hljs-title function_">equalizer</span>();   
 
-      {if $TAB_LIST|@count &gt; 1}        
+      {<span class="hljs-keyword">if</span> $TAB_LIST|@count &gt; <span class="hljs-number">1</span>}        
 
-      $('#tab-vitrin-{$BLOCK_ID} #tab-{$TAB_LIST[0].ID}').addClass('current');    
+      $(<span class="hljs-string">&#x27;#tab-vitrin-{$BLOCK_ID} #tab-{$TAB_LIST[0].ID}&#x27;</span>).<span class="hljs-title function_">addClass</span>(<span class="hljs-string">&#x27;current&#x27;</span>);    
 
-      $('#tab-vitrin-{$BLOCK_ID} .btn[data-id=&quot;{$TAB_LIST[0].ID}&quot;]').addClass('active');      
+      $(<span class="hljs-string">&#x27;#tab-vitrin-{$BLOCK_ID} .btn[data-id=&quot;{$TAB_LIST[0].ID}&quot;]&#x27;</span>).<span class="hljs-title function_">addClass</span>(<span class="hljs-string">&#x27;active&#x27;</span>);      
 
-      $('#list-slide{$BLOCK_ID}{$TAB_LIST[0].ID}').slide({ 
+      $(<span class="hljs-string">&#x27;#list-slide{$BLOCK_ID}{$TAB_LIST[0].ID}&#x27;</span>).<span class="hljs-title function_">slide</span>({ 
 
-        slideType : 'carousel',         
+        slideType : <span class="hljs-string">&#x27;carousel&#x27;</span>,         
 
         slideCtrl : {           
 
-          showCtrl: true, 
+          <span class="hljs-attr">showCtrl</span>: <span class="hljs-literal">true</span>, 
 
-          wrapCtrl: '#productControl{$BLOCK_ID}{$TAB_LIST[0].ID}',    
+          <span class="hljs-attr">wrapCtrl</span>: <span class="hljs-string">&#x27;#productControl{$BLOCK_ID}{$TAB_LIST[0].ID}&#x27;</span>,    
 
-          nextBtn: '#nextProduct{$BLOCK_ID}{$TAB_LIST[0].ID}',    
+          <span class="hljs-attr">nextBtn</span>: <span class="hljs-string">&#x27;#nextProduct{$BLOCK_ID}{$TAB_LIST[0].ID}&#x27;</span>,    
 
-          prevBtn: '#prevProduct{$BLOCK_ID}{$TAB_LIST[0].ID}'     
+          <span class="hljs-attr">prevBtn</span>: <span class="hljs-string">&#x27;#prevProduct{$BLOCK_ID}{$TAB_LIST[0].ID}&#x27;</span>     
 
         }   
 
       }); 
 
-      {else} 
+      {<span class="hljs-keyword">else</span>} 
 
-      $('#list-slide{$BLOCK_ID}').slide({  
+      $(<span class="hljs-string">&#x27;#list-slide{$BLOCK_ID}&#x27;</span>).<span class="hljs-title function_">slide</span>({  
 
-        slideType : 'carousel', 
+        slideType : <span class="hljs-string">&#x27;carousel&#x27;</span>, 
 
         slideCtrl : {           
 
-          showCtrl: true,     
+          <span class="hljs-attr">showCtrl</span>: <span class="hljs-literal">true</span>,     
 
-          wrapCtrl: '#productControl{$BLOCK_ID}', 
+          <span class="hljs-attr">wrapCtrl</span>: <span class="hljs-string">&#x27;#productControl{$BLOCK_ID}&#x27;</span>, 
 
-          nextBtn: '#nextProduct{$BLOCK_ID}',     
+          <span class="hljs-attr">nextBtn</span>: <span class="hljs-string">&#x27;#nextProduct{$BLOCK_ID}&#x27;</span>,     
 
-          prevBtn: '#prevProduct{$BLOCK_ID}'      
+          <span class="hljs-attr">prevBtn</span>: <span class="hljs-string">&#x27;#prevProduct{$BLOCK_ID}&#x27;</span>      
 
         }       
 
       }); 
 
-      {/if}   
+      {/<span class="hljs-keyword">if</span>}   
 
     }); 
 
-    {if $TAB_LIST|@count &gt; 1}       
+    {<span class="hljs-keyword">if</span> $TAB_LIST|@count &gt; <span class="hljs-number">1</span>}       
 
-    $('#tab-vitrin-{$BLOCK_ID} .tabBtns .btn').click(function(){        
+    $(<span class="hljs-string">&#x27;#tab-vitrin-{$BLOCK_ID} .tabBtns .btn&#x27;</span>).<span class="hljs-title function_">click</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>){        
 
-      if(!$(this).hasClass('active')){        
+      <span class="hljs-keyword">if</span>(!$(<span class="hljs-variable language_">this</span>).<span class="hljs-title function_">hasClass</span>(<span class="hljs-string">&#x27;active&#x27;</span>)){        
 
-        $('#tab-vitrin-{$BLOCK_ID} .showcase.current').removeClass('current');  
+        $(<span class="hljs-string">&#x27;#tab-vitrin-{$BLOCK_ID} .showcase.current&#x27;</span>).<span class="hljs-title function_">removeClass</span>(<span class="hljs-string">&#x27;current&#x27;</span>);  
 
-        $('#tab-vitrin-{$BLOCK_ID} .active').removeClass('active');     
+        $(<span class="hljs-string">&#x27;#tab-vitrin-{$BLOCK_ID} .active&#x27;</span>).<span class="hljs-title function_">removeClass</span>(<span class="hljs-string">&#x27;active&#x27;</span>);     
 
-        var btnId = $(this).attr('data-id');        
+        <span class="hljs-keyword">var</span> btnId = $(<span class="hljs-variable language_">this</span>).<span class="hljs-title function_">attr</span>(<span class="hljs-string">&#x27;data-id&#x27;</span>);        
 
-        $.ajax({            
+        $.<span class="hljs-title function_">ajax</span>({            
 
-          url:'/srv/service/showcase/tab/{$BLOCK_ID}/'+ btnId,    
+          <span class="hljs-attr">url</span>:<span class="hljs-string">&#x27;/srv/service/showcase/tab/{$BLOCK_ID}/&#x27;</span>+ btnId,    
 
-          success: function(tabContent){          
+          <span class="hljs-attr">success</span>: <span class="hljs-keyword">function</span>(<span class="hljs-params">tabContent</span>){          
 
-            if($('.showcaseWrap[data-parent=&quot;{$BLOCK_ID}&quot;] #tab-' + btnId).length &lt; 1){     
+            <span class="hljs-keyword">if</span>($(<span class="hljs-string">&#x27;.showcaseWrap[data-parent=&quot;{$BLOCK_ID}&quot;] #tab-&#x27;</span> + btnId).<span class="hljs-property">length</span> &lt; <span class="hljs-number">1</span>){     
 
-              tabContent =    '&lt;div class=&quot;col col-12 showcase&quot; id=&quot;tab-' + btnId + '&quot;&gt;' +    
+              tabContent =    <span class="hljs-string">&#x27;&lt;div class=&quot;col col-12 showcase&quot; id=&quot;tab-&#x27;</span> + btnId + <span class="hljs-string">&#x27;&quot;&gt;&#x27;</span> +    
 
-                '&lt;div class=&quot;row&quot;&gt;' +
+                <span class="hljs-string">&#x27;&lt;div class=&quot;row&quot;&gt;&#x27;</span> +
 
-                  '&lt;ul class=&quot;fl col-12 notClear&quot; id=&quot;list-slide{$BLOCK_ID}' + btnId + '&quot;&gt;' +
+                  <span class="hljs-string">&#x27;&lt;ul class=&quot;fl col-12 notClear&quot; id=&quot;list-slide{$BLOCK_ID}&#x27;</span> + btnId + <span class="hljs-string">&#x27;&quot;&gt;&#x27;</span> +
 
                     tabContent +
 
-                    '&lt;/ul&gt;' +
+                    <span class="hljs-string">&#x27;&lt;/ul&gt;&#x27;</span> +
 
-                    '&lt;/div&gt;' +
+                    <span class="hljs-string">&#x27;&lt;/div&gt;&#x27;</span> +
 
-                    '&lt;div class=&quot;col slideControl&quot; id=&quot;productControl{$BLOCK_ID}' + btnId + '&quot;&gt;' +
+                    <span class="hljs-string">&#x27;&lt;div class=&quot;col slideControl&quot; id=&quot;productControl{$BLOCK_ID}&#x27;</span> + btnId + <span class="hljs-string">&#x27;&quot;&gt;&#x27;</span> +
 
-                      '&lt;div class=&quot;row&quot;&gt;' +
+                      <span class="hljs-string">&#x27;&lt;div class=&quot;row&quot;&gt;&#x27;</span> +
 
-                        '&lt;span id=&quot;prevProduct{$BLOCK_ID}' + btnId + '&quot; class=&quot;fl colPrev icon-arrow-left icon-no-space icon-custom-gray&quot;&gt;&lt;/span&gt;' +
+                        <span class="hljs-string">&#x27;&lt;span id=&quot;prevProduct{$BLOCK_ID}&#x27;</span> + btnId + <span class="hljs-string">&#x27;&quot; class=&quot;fl colPrev icon-arrow-left icon-no-space icon-custom-gray&quot;&gt;&lt;/span&gt;&#x27;</span> +
 
-                        '&lt;span id=&quot;nextProduct{$BLOCK_ID}' + btnId + '&quot; class=&quot;fr colPrev icon-arrow-right icon-no-space icon-custom-gray&quot;&gt;&lt;/span&gt;' +
+                        <span class="hljs-string">&#x27;&lt;span id=&quot;nextProduct{$BLOCK_ID}&#x27;</span> + btnId + <span class="hljs-string">&#x27;&quot; class=&quot;fr colPrev icon-arrow-right icon-no-space icon-custom-gray&quot;&gt;&lt;/span&gt;&#x27;</span> +
 
-                        '&lt;/div&gt;' +
+                        <span class="hljs-string">&#x27;&lt;/div&gt;&#x27;</span> +
 
-                        '&lt;/div&gt;' +
+                        <span class="hljs-string">&#x27;&lt;/div&gt;&#x27;</span> +
 
-                        '&lt;/div&gt;';
+                        <span class="hljs-string">&#x27;&lt;/div&gt;&#x27;</span>;
 
-                        $('.showcaseWrap[data-parent=&quot;{$BLOCK_ID}&quot;] &gt; .row').append(tabContent);    
+                        $(<span class="hljs-string">&#x27;.showcaseWrap[data-parent=&quot;{$BLOCK_ID}&quot;] &gt; .row&#x27;</span>).<span class="hljs-title function_">append</span>(tabContent);    
 
-                        lazyControl('lazy');    
+                        <span class="hljs-title function_">lazyControl</span>(<span class="hljs-string">&#x27;lazy&#x27;</span>);    
 
-                        $('#list-slide{$BLOCK_ID}' + btnId).equalizer();     
+                        $(<span class="hljs-string">&#x27;#list-slide{$BLOCK_ID}&#x27;</span> + btnId).<span class="hljs-title function_">equalizer</span>();     
 
-                        $('#list-slide{$BLOCK_ID}' + btnId).slide({  
+                        $(<span class="hljs-string">&#x27;#list-slide{$BLOCK_ID}&#x27;</span> + btnId).<span class="hljs-title function_">slide</span>({  
 
-                          slideType : 'carousel',         
+                          slideType : <span class="hljs-string">&#x27;carousel&#x27;</span>,         
 
                           slideCtrl : {                       
 
-                            showCtrl: true, 
+                            <span class="hljs-attr">showCtrl</span>: <span class="hljs-literal">true</span>, 
 
-                            wrapCtrl: '#productControl{$BLOCK_ID}' + btnId, 
+                            <span class="hljs-attr">wrapCtrl</span>: <span class="hljs-string">&#x27;#productControl{$BLOCK_ID}&#x27;</span> + btnId, 
 
-                            nextBtn: '#nextProduct{$BLOCK_ID}' + btnId,     
+                            <span class="hljs-attr">nextBtn</span>: <span class="hljs-string">&#x27;#nextProduct{$BLOCK_ID}&#x27;</span> + btnId,     
 
-                            prevBtn: '#prevProduct{$BLOCK_ID}' + btnId  
+                            <span class="hljs-attr">prevBtn</span>: <span class="hljs-string">&#x27;#prevProduct{$BLOCK_ID}&#x27;</span> + btnId  
 
                           }                           
 
@@ -435,9 +408,9 @@
 
                       }   
 
-                      $('#tab-vitrin-{$BLOCK_ID} #tab-' + btnId).addClass('current');     
+                      $(<span class="hljs-string">&#x27;#tab-vitrin-{$BLOCK_ID} #tab-&#x27;</span> + btnId).<span class="hljs-title function_">addClass</span>(<span class="hljs-string">&#x27;current&#x27;</span>);     
 
-                      $('#tab-vitrin-{$BLOCK_ID} .btn[data-id=&quot;' + btnId + '&quot;]').addClass('active');  
+                      $(<span class="hljs-string">&#x27;#tab-vitrin-{$BLOCK_ID} .btn[data-id=&quot;&#x27;</span> + btnId + <span class="hljs-string">&#x27;&quot;]&#x27;</span>).<span class="hljs-title function_">addClass</span>(<span class="hljs-string">&#x27;active&#x27;</span>);  
 
                     }           
 
@@ -447,21 +420,10 @@
 
               });     
 
-              {/if}
+              {/<span class="hljs-keyword">if</span>}
 
-            &lt;/script&gt;
+            </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
 
             {/if}</code></pre>
-
 </article>
 <nav class="pager" aria-label="Sayfa geçişi"><a class="prev" href="/theme/bloklar/alt/"><span>← Önceki</span>Alt blok</a><a class="next" href="/theme/bloklar/kategori-menusu/"><span>Sonraki →</span>Kategori menüsü</a></nav>
-<footer class="page-foot"><a href="https://bahadirdogru.com/">bahadirdogru.com</a> · <a href="https://github.com/bahadirdogru/tsoft-documentation-examples/edit/main/content/theme/bloklar/yeni-urunler.html">GitHub'da düzenle</a> · <a href="/theme/bloklar/yeni-urunler.html">Ham dosya</a> · <a href="/llms.txt">llms.txt</a> · Topluluk belgesidir, T-Soft’un resmî yayını değildir.</footer>
-</main>
-
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/twig.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/http.min.js"></script>
-<script src="/assets/site.js"></script>
-</body>
-</html>

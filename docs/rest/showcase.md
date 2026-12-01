@@ -1,7 +1,4 @@
----
-title: Showcase
-url: https://tsoft.bahadirdogru.com/rest/showcase/
----
+<!-- Showcase · https://tsoft.bahadirdogru.com/rest/showcase/ -->
 
 # Showcase
 

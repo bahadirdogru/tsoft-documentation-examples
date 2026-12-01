@@ -1,7 +1,4 @@
----
-title: Payment
-url: https://tsoft.bahadirdogru.com/rest/payment/
----
+<!-- Payment · https://tsoft.bahadirdogru.com/rest/payment/ -->
 
 # Payment
 

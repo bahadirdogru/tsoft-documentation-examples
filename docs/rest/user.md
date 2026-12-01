@@ -1,7 +1,4 @@
----
-title: User
-url: https://tsoft.bahadirdogru.com/rest/user/
----
+<!-- User · https://tsoft.bahadirdogru.com/rest/user/ -->
 
 # User
 

@@ -1,7 +1,4 @@
----
-title: Ödeme bildirimi
-url: https://tsoft.bahadirdogru.com/admin-api/odeme-bildirimi/
----
+<!-- Ödeme bildirimi · https://tsoft.bahadirdogru.com/admin-api/odeme-bildirimi/ -->
 
 # Ödeme bildirimi
 

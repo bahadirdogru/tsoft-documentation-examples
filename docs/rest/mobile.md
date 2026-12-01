@@ -1,7 +1,4 @@
----
-title: Mobile
-url: https://tsoft.bahadirdogru.com/rest/mobile/
----
+<!-- Mobile · https://tsoft.bahadirdogru.com/rest/mobile/ -->
 
 # Mobile
 

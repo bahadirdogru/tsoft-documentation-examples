@@ -1,7 +1,4 @@
----
-title: Widget
-url: https://tsoft.bahadirdogru.com/rest/widget/
----
+<!-- Widget · https://tsoft.bahadirdogru.com/rest/widget/ -->
 
 # Widget
 

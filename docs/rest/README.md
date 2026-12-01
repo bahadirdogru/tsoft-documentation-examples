@@ -1,7 +1,4 @@
----
-title: Genel bakış
-url: https://tsoft.bahadirdogru.com/rest/
----
+<!-- Genel bakış · https://tsoft.bahadirdogru.com/rest/ -->
 
 # REST1 web servisi
 

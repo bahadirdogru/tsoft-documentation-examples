@@ -1,7 +1,4 @@
----
-title: Point
-url: https://tsoft.bahadirdogru.com/rest/point/
----
+<!-- Point · https://tsoft.bahadirdogru.com/rest/point/ -->
 
 # Point
 

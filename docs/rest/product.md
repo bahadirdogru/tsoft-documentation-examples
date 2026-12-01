@@ -1,7 +1,4 @@
----
-title: Product
-url: https://tsoft.bahadirdogru.com/rest/product/
----
+<!-- Product · https://tsoft.bahadirdogru.com/rest/product/ -->
 
 # Product
 

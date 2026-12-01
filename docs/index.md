@@ -1,7 +1,4 @@
----
-title: Ana sayfa
-url: https://tsoft.bahadirdogru.com/
----
+<!-- Ana sayfa · https://tsoft.bahadirdogru.com/ -->
 
 # T-Soft Dokümantasyonu
 

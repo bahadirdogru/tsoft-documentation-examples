@@ -1,7 +1,4 @@
----
-title: BranchOffice
-url: https://tsoft.bahadirdogru.com/rest/branchoffice/
----
+<!-- BranchOffice · https://tsoft.bahadirdogru.com/rest/branchoffice/ -->
 
 # BranchOffice
 

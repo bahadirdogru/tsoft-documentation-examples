@@ -1,7 +1,4 @@
----
-title: HtmlBlock
-url: https://tsoft.bahadirdogru.com/rest/htmlblock/
----
+<!-- HtmlBlock · https://tsoft.bahadirdogru.com/rest/htmlblock/ -->
 
 # HtmlBlock
 

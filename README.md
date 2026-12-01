@@ -31,10 +31,10 @@ content/            El yazımı sayfalar (Markdown, front matter: title, descrip
   theme/            Smarty rehberi, bloklar/, degiskenler/, .tpl şablonları
   examples/         Python ve Apps Script
 tools/
-  build.js          content/ → docs/
-  serve.js          docs/ klasörünü yerelde sunar
-  assets/           CSS ve JS
-docs/               ÜRETİLEN site (GitHub Pages buradan yayınlar). Elle düzenlemeyin.
+  build.js          content/ → docs/ (Jekyll kaynağı)
+  theme/            Jekyll teması: _config.yml, düzenler, stil, betik, yazı tipleri
+  vendor/highlight/ Kod renklendirme (highlight.js, derleme sırasında)
+docs/               ÜRETİLEN Jekyll kaynağı (GitHub Pages bunu Jekyll ile derler). Elle düzenlemeyin.
 ```
 
 Her Markdown sayfası iki biçimde üretilir: `/<yol>/index.html` ve `/<yol>.md`. Örnek dosyalar ham hâliyle kopyalanır ve vurgulanmış bir görüntüleme sayfası alır. Ayrıca `llms.txt`, `llms-full.txt`, `search-index.json`, `sitemap.xml`, `robots.txt` ve `404.html` üretilir.
@@ -44,8 +44,10 @@ Her Markdown sayfası iki biçimde üretilir: `/<yol>/index.html` ve `/<yol>.md`
 ```bash
 npm install
 npm run build        # docs/ klasörünü yeniden üretir
-npm run serve        # http://localhost:4000
+npm run serve        # Jekyll ile http://localhost:4010 (Ruby ve `gem install jekyll` gerekir)
 ```
+
+Site dışarıdan hiçbir betik, stil ya da yazı tipi yüklemez. Görünüm [bahadirdogru.com](https://bahadirdogru.com) ailesiyle ortaktır; `tools/theme/_data/family.yml` kardeş siteleri listeler.
 
 Derleme kırık iç bağlantıda, olmayan başlık çapasında ya da `_nav.json`'da olmayan Markdown dosyasında hata verir. GitHub Actions her push'ta derler ve `docs/` güncel değilse başarısız olur.
 
@@ -75,4 +77,4 @@ python3 check_group_price.py ORNEK-001
 
 ## Lisans
 
-Tema örnekleri tsoft-notes notlarından türetilmiştir ve GPL-3.0 ile lisanslıdır. Ayrıntı [LICENSE](LICENSE) dosyasındadır.
+[AGPL-3.0-or-later](LICENSE). Tema örnekleri tsoft-notes notlarından türetilmiştir ve aynı lisansa tabidir. `tools/vendor/highlight/` (BSD-3-Clause) ve `tools/theme/assets/fonts/` (SIL OFL) kendi lisanslarını korur.

@@ -1,7 +1,4 @@
----
-title: News
-url: https://tsoft.bahadirdogru.com/rest/news/
----
+<!-- News · https://tsoft.bahadirdogru.com/rest/news/ -->
 
 # News
 

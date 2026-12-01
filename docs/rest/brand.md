@@ -1,7 +1,4 @@
----
-title: Brand
-url: https://tsoft.bahadirdogru.com/rest/brand/
----
+<!-- Brand · https://tsoft.bahadirdogru.com/rest/brand/ -->
 
 # Brand
 

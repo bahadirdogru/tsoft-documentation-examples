@@ -1,7 +1,4 @@
----
-title: Routing
-url: https://tsoft.bahadirdogru.com/rest/routing/
----
+<!-- Routing · https://tsoft.bahadirdogru.com/rest/routing/ -->
 
 # Routing
 

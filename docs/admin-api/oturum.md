@@ -1,7 +1,4 @@
----
-title: Giriş ve iki adımlı doğrulama
-url: https://tsoft.bahadirdogru.com/admin-api/oturum/
----
+<!-- Giriş ve iki adımlı doğrulama · https://tsoft.bahadirdogru.com/admin-api/oturum/ -->
 
 # Giriş ve iki adımlı doğrulama
 

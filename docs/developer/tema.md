@@ -1,7 +1,4 @@
----
-title: Tema motoru (Twig)
-url: https://tsoft.bahadirdogru.com/developer/tema/
----
+<!-- Tema motoru (Twig) · https://tsoft.bahadirdogru.com/developer/tema/ -->
 
 # Tema geliştirme
 

@@ -1,7 +1,4 @@
----
-title: LLM ve ajanlar için
-url: https://tsoft.bahadirdogru.com/llm/
----
+<!-- LLM ve ajanlar için · https://tsoft.bahadirdogru.com/llm/ -->
 
 # LLM ve ajanlar için
 

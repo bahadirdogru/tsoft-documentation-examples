@@ -1,7 +1,4 @@
----
-title: Model
-url: https://tsoft.bahadirdogru.com/rest/model/
----
+<!-- Model · https://tsoft.bahadirdogru.com/rest/model/ -->
 
 # Model
 

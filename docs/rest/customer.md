@@ -1,7 +1,4 @@
----
-title: Customer
-url: https://tsoft.bahadirdogru.com/rest/customer/
----
+<!-- Customer · https://tsoft.bahadirdogru.com/rest/customer/ -->
 
 # Customer
 

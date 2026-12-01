@@ -1,39 +1,13 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Product · T-Soft Dokümantasyonu</title>
-<meta name="description" content="Ürün oluşturma, stok, fiyat, görsel, etiket ve dil.">
-<link rel="canonical" href="https://tsoft.bahadirdogru.com/rest/product/">
-<link rel="alternate" type="text/markdown" href="/rest/product.md" title="Markdown">
-<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231f6feb%22%2F%3E%3Cpath%20d%3D%22M8%209h16v3.2h-6.4V23h-3.2V12.2H8z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
-<meta property="og:title" content="Product">
-<meta property="og:description" content="Ürün oluşturma, stok, fiyat, görsel, etiket ve dil.">
-<meta property="og:url" content="https://tsoft.bahadirdogru.com/rest/product/">
-<meta property="og:type" content="website">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)" id="hl-light">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)" id="hl-dark">
-</head>
-<body>
-<a class="skip" href="#main">İçeriğe geç</a>
-<header class="top">
-  <button class="menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="sidebar">☰</button>
-  <a class="brand" href="/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M8 9h16v3.2h-6.4V23h-3.2V12.2H8z" fill="var(--bg)"/></svg><span>T-Soft Dokümantasyonu</span></a>
-  <div class="search">
-    <input id="q" type="search" placeholder="Ara: metot, uç, değişken, sayfa…  ( / )" autocomplete="off" aria-label="Ara">
-    <ul id="results" role="listbox" hidden></ul>
-  </div>
-  <button class="theme-btn" aria-label="Tema değiştir" title="Tema değiştir">◐</button>
-</header>
-<div class="layout">
-<aside id="sidebar" class="sidebar"><details class="nav-sec" open><summary>Başlangıç <span class="count">3</span></summary><ul><li><a href="/">Ana sayfa</a></li><li><a href="/rehber/">Hangi yüzey?</a></li><li><a href="/llm/">LLM ve ajanlar için</a></li></ul></details><details class="nav-sec" open><summary>Platform <span class="count">4</span></summary><ul><li><a href="/developer/">Platform haritası</a></li><li><a href="/developer/baslarken/">Başlarken</a></li><li><a href="/developer/uygulama/">Uygulama geliştirme</a></li><li><a href="/developer/storefront-api/">Storefront API</a></li></ul></details><details class="nav-sec" open><summary>Tema <span class="count">2</span></summary><ul><li><a href="/developer/tema/">Tema motoru (Twig)</a></li><li><a href="/theme/">Eski tema (Smarty)</a></li></ul></details><details class="nav-sec" open><summary>REST1 <span class="count">2</span></summary><ul><li><a href="/rest/">Genel bakış</a></li><li><a href="/rest/hatalar/">Hatalar ve mesaj kodları</a></li></ul></details><details class="nav-sec" open><summary>REST1 modülleri <span class="count">38</span></summary><ul><li><a href="/rest/auth/">Auth</a></li><li><a href="/rest/customer/">Customer</a></li><li><a href="/rest/product/" aria-current="page">Product</a></li><li><a href="/rest/subproduct/">SubProduct</a></li><li><a href="/rest/category/">Category</a></li><li><a href="/rest/brand/">Brand</a></li><li><a href="/rest/model/">Model</a></li><li><a href="/rest/filter/">Filter</a></li><li><a href="/rest/catalog/">Catalog</a></li><li><a href="/rest/order/">Order</a></li><li><a href="/rest/order2/">Order2</a></li><li><a href="/rest/cart/">Cart</a></li><li><a href="/rest/campaign/">Campaign</a></li><li><a href="/rest/payment/">Payment</a></li><li><a href="/rest/fundmovement/">FundMovement</a></li><li><a href="/rest/point/">Point</a></li><li><a href="/rest/segment/">Segment</a></li><li><a href="/rest/supplier/">Supplier</a></li><li><a href="/rest/branchoffice/">BranchOffice</a></li><li><a href="/rest/content/">Content</a></li><li><a href="/rest/news/">News</a></li><li><a href="/rest/showcase/">Showcase</a></li><li><a href="/rest/htmlblock/">HtmlBlock</a></li><li><a href="/rest/widget/">Widget</a></li><li><a href="/rest/link/">Link</a></li><li><a href="/rest/personalization/">Personalization</a></li><li><a href="/rest/trackingcode/">TrackingCode</a></li><li><a href="/rest/ticket/">Ticket</a></li><li><a href="/rest/user/">User</a></li><li><a href="/rest/setting/">Setting</a></li><li><a href="/rest/notification/">Notification</a></li><li><a href="/rest/mobile/">Mobile</a></li><li><a href="/rest/platform/">Platform</a></li><li><a href="/rest/cargo/">Cargo</a></li><li><a href="/rest/adapter/">Adapter</a></li><li><a href="/rest/hopi/">Hopi</a></li><li><a href="/rest/zubizu/">Zubizu</a></li><li><a href="/rest/routing/">Routing</a></li></ul></details><details class="nav-sec" open><summary>Admin API v3 <span class="count">5</span></summary><ul><li><a href="/admin-api/">Genel bakış</a></li><li><a href="/admin-api/oturum/">Giriş ve iki adımlı doğrulama</a></li><li><a href="/admin-api/uclar/">Uç listesi</a></li><li><a href="/admin-api/ziyaretci-raporlari/">Ziyaretçi raporları</a></li><li><a href="/admin-api/odeme-bildirimi/">Ödeme bildirimi</a></li></ul></details><details class="nav-sec"><summary>Örnek kod <span class="count">6</span></summary><ul><li><a href="/examples/python/tsoft_client/">Python istemci</a></li><li><a href="/examples/python/panel_login/">Panel girişi (SMS)</a></li><li><a href="/examples/python/add_customer/">Üye ekleme</a></li><li><a href="/examples/python/check_group_price/">Grup fiyatı</a></li><li><a href="/examples/python/env/">Ortam değişkenleri</a></li><li><a href="/examples/apps-script/code/">Apps Script</a></li></ul></details><details class="nav-sec"><summary>Eski tema blokları <span class="count">18</span></summary><ul><li><a href="/theme/bloklar/ust/">Üst blok</a></li><li><a href="/theme/bloklar/alt/">Alt blok</a></li><li><a href="/theme/bloklar/yeni-urunler/">Yeni ürünler</a></li><li><a href="/theme/bloklar/kategori-menusu/">Kategori menüsü</a></li><li><a href="/theme/bloklar/kategori-listesi/">Kategori listesi</a></li><li><a href="/theme/bloklar/home-banner/">Ana sayfa banner</a></li><li><a href="/theme/bloklar/home-sale/">Ana sayfa indirim</a></li><li><a href="/theme/bloklar/haberler/">Haberler</a></li><li><a href="/theme/bloklar/benzer-urunler/">Benzer ürünler</a></li><li><a href="/theme/bloklar/model-listesi/">Model listesi</a></li><li><a href="/theme/bloklar/marka-listesi/">Marka listesi</a></li><li><a href="/theme/bloklar/parca-toplama-sihirbazi/">Parça toplama sihirbazı</a></li><li><a href="/theme/bloklar/tedarikci-listesi/">Tedarikçi listesi</a></li><li><a href="/theme/bloklar/firsat-urunleri/">Fırsat ürünleri</a></li><li><a href="/theme/bloklar/ayin-yazari/">Ayın yazarı</a></li><li><a href="/theme/bloklar/gelecek-firsat-urun-listesi/">Gelecek fırsatlar</a></li><li><a href="/theme/bloklar/sss/">SSS</a></li><li><a href="/theme/bloklar/gorsel-vitrin/">Görsel vitrin</a></li></ul></details><details class="nav-sec"><summary>Eski tema değişkenleri <span class="count">5</span></summary><ul><li><a href="/theme/degiskenler/tsoft-product-varriables/">Ürün değişkenleri</a></li><li><a href="/theme/degiskenler/tsoft-header-page-links-varriable/">Sayfa linkleri</a></li><li><a href="/theme/degiskenler/tsoft-header-tabs-varriable/">Üst sekmeler</a></li><li><a href="/theme/degiskenler/tsoft-footer-menu-varriables/">Alt menü</a></li><li><a href="/theme/degiskenler/tsoft-left-right-category-varriables/">Sol ve sağ kategori</a></li></ul></details><details class="nav-sec"><summary>Eski tema şablonları <span class="count">5</span></summary><ul><li><a href="/theme/snippets/bayi-mi-degil-mi/">Bayi hesabı koşulu</a></li><li><a href="/theme/orta/user_bayipanel/">Bayi paneli</a></li><li><a href="/theme/orta/user_bayigirisplasiyer/">Bayi giriş plasiyer</a></li><li><a href="/theme/orta/user_v4tpl/">V4 şablon</a></li><li><a href="/theme/UstAlt/user_tasarimyenimenu/">Tasarım yeni menü</a></li></ul></details></aside>
-<main id="main" class="content">
+---
+layout: "docs"
+raw: true
+title: "Product"
+description: "Ürün oluşturma, stok, fiyat, görsel, etiket ve dil."
+markdown_url: "/rest/product.md"
+edit_url: "https://github.com/bahadirdogru/tsoft-documentation-examples/edit/main/content/rest/product.md"
+---
 <nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> <span>/</span> <a href="/rest/">REST1</a></nav>
-<article>
+<article class="prose">
 <h1 id="product"><a class="anchor" href="#product" aria-hidden="true">#</a>Product</h1>
 <p>REST1 modülü · 70 metot · taban <code>https://magaza.example/rest1/product/{metot}/</code></p>
 <p>Her çağrı <code>POST</code> ve form gövdesidir; <code>token</code> ayrı alan olarak gider. Ortak kurallar, zarf yapısı ve süzgeç sözdizimi <a href="/rest/#ortak-kurallar">REST1 genel bakış</a> sayfasındadır. Tablodaki &quot;Yer&quot; sütunu: <code>url_param</code> yolun sonuna eklenir, <code>query</code> gövde alanıdır, <code>file</code> dosya yüklemesidir.</p>
@@ -304,12 +278,12 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>CategoryCode</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;CategoryCode&quot;: &quot;C582&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;CategoryCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;C582&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-addimagefromfile"><a class="anchor" href="#product-addimagefromfile" aria-hidden="true">#</a><code>product/addImageFromFile</code></h2>
 <p><code>POST https://magaza.example/rest1/product/addImageFromFile/</code></p>
 <div class="table-wrap"><table>
@@ -407,13 +381,13 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>ImageUrl</code>, <code>ListNumber</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;ImageUrl&quot;: &quot;http://celil.meticaret.com/kiz-cocuk-elbise-503-64-B.jpg&quot;,
-    &quot;ListNumber&quot;: &quot;&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ImageUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;http://celil.meticaret.com/kiz-cocuk-elbise-503-64-B.jpg&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ListNumber&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-addimagebase64"><a class="anchor" href="#product-addimagebase64" aria-hidden="true">#</a><code>product/addImageBase64</code></h2>
 <p><code>POST https://magaza.example/rest1/product/addImageBase64/</code></p>
 <div class="table-wrap"><table>
@@ -442,13 +416,13 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>Base64</code>, <code>ListNumber</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;Base64&quot;: &quot;&quot;,
-    &quot;ListNumber&quot;: &quot;&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Base64&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ListNumber&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-comment"><a class="anchor" href="#product-comment" aria-hidden="true">#</a><code>product/comment</code></h2>
 <p><code>POST https://magaza.example/rest1/product/comment/</code></p>
 <div class="table-wrap"><table>
@@ -477,19 +451,19 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>CustomerId</code>, <code>ProductId</code>, <code>Type</code>, <code>Comment</code>, <code>Title</code>, <code>Rate</code>, <code>IsNameDisplayed</code>, <code>ImageUrl</code>, <code>DateTimeStamp</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;CustomerId&quot;: &quot;110&quot;,
-    &quot;ProductId&quot;: &quot;68&quot;,
-    &quot;Type&quot;: &quot;comment&quot;,
-    &quot;Comment&quot;: &quot;test message&quot;,
-    &quot;Title&quot;: &quot;test title&quot;,
-    &quot;Rate&quot;: &quot;3&quot;,
-    &quot;IsNameDisplayed&quot;: &quot;&quot;,
-    &quot;ImageUrl&quot;: &quot;&quot;,
-    &quot;DateTimeStamp&quot;: &quot;&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;CustomerId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;110&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ProductId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;68&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;comment&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Comment&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;test message&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;test title&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Rate&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;3&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;IsNameDisplayed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ImageUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DateTimeStamp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-createproducts"><a class="anchor" href="#product-createproducts" aria-hidden="true">#</a><code>product/createProducts</code></h2>
 <p><code>POST https://magaza.example/rest1/product/createProducts/</code></p>
 <div class="table-wrap"><table>
@@ -511,77 +485,77 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>ProductName</code>, <code>DefaultCategoryCode</code>, <code>SupplierProductCode</code>, <code>Barcode</code>, <code>Stock</code>, <code>StockUnit</code>, <code>IsActive</code>, <code>ComparisonSites</code>, <code>Vat</code>, <code>Currency</code>, <code>BuyingPrice</code>, <code>SellingPrice</code>, <code>SearchKeywords</code>, <code>DisplayOnHomepage</code>, <code>XmlNotUpdateStock</code>, <code>XmlNotUpdatePrice</code>, <code>PointCatalog</code>, <code>IsNewProduct</code>, <code>OnSale</code>, <code>ImageUrl</code>, <code>IsDisplayProduct</code>, <code>VendorDisplayOnly</code>, <code>DisplayWithVat</code>, <code>Brand</code>, <code>Model</code>, <code>Supplier</code>, <code>CustomerGroupDisplay</code>, <code>Additional1</code>, <code>Additional2</code>, <code>Additional3</code>, <code>RelatedProductsBlock1</code>, <code>RelatedProductsBlock2</code>, <code>RelatedProductsBlock3</code>, <code>Magnifier</code>, <code>MemberMinOrder</code>, <code>MemberMaxOrder</code>, <code>VendorMinOrder</code>, <code>VendorMaxOrder</code>, <code>FreeDeliveryMember</code>, <code>FreeDeliveryVendor</code>, <code>FreeDeliveryForProduct</code>, <code>ShortDescription</code>, <code>Details</code>, <code>Width</code>, <code>Height</code>, <code>Depth</code>, <code>Weight</code>, <code>CBM</code>, <code>Document</code>, <code>WarrantyInfo</code>, <code>DeliveryInfo</code>, <code>DeliveryTime</code>, <code>ProductNote</code>, <code>SeoSettingsId</code>, <code>SeoTitle</code>, <code>SeoDescription</code>, <code>Gtip</code>, <code>ListNo</code>, <code>PersonalizationId</code>, <code>DisablePaymentTypes</code>, <code>DisableCargoCompany</code>, <code>Label1</code>, <code>Label2</code>, <code>Label3</code>, <code>Label4</code>, <code>Label5</code>, <code>Label6</code>, <code>Label7</code>, <code>Label8</code>, <code>Label9</code>, <code>Label10</code>, <code>HomepageSort</code>, <code>MostSoldSort</code>, <code>NewestSort</code>, <code>AgeGroup</code>, <code>Point</code>, <code>Numeric1</code>, <code>DefaultSubProductId</code>, <code>EftRate</code>, <code>Tags</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;ProductName&quot;: &quot;deneme&quot;,
-    &quot;DefaultCategoryCode&quot;: &quot;T251&quot;,
-    &quot;SupplierProductCode&quot;: &quot;&quot;,
-    &quot;Barcode&quot;: &quot;356574&quot;,
-    &quot;Stock&quot;: &quot;5&quot;,
-    &quot;StockUnit&quot;: &quot;adet&quot;,
-    &quot;IsActive&quot;: &quot;1&quot;,
-    &quot;ComparisonSites&quot;: &quot;0&quot;,
-    &quot;Vat&quot;: &quot;&quot;,
-    &quot;Currency&quot;: &quot;TL&quot;,
-    &quot;BuyingPrice&quot;: &quot;300&quot;,
-    &quot;SellingPrice&quot;: &quot;500&quot;,
-    &quot;SearchKeywords&quot;: &quot;&quot;,
-    &quot;DisplayOnHomepage&quot;: &quot;&quot;,
-    &quot;XmlNotUpdateStock&quot;: &quot;&quot;,
-    &quot;XmlNotUpdatePrice&quot;: &quot;&quot;,
-    &quot;PointCatalog&quot;: &quot;&quot;,
-    &quot;IsNewProduct&quot;: &quot;&quot;,
-    &quot;OnSale&quot;: &quot;&quot;,
-    &quot;ImageUrl&quot;: &quot;http://celil.meticaret.com/kiz-cocuk-elbise-503-64-B.jpg&quot;,
-    &quot;IsDisplayProduct&quot;: &quot;&quot;,
-    &quot;VendorDisplayOnly&quot;: &quot;&quot;,
-    &quot;DisplayWithVat&quot;: &quot;&quot;,
-    &quot;Brand&quot;: &quot;Donatella&quot;,
-    &quot;Model&quot;: &quot;beige&quot;,
-    &quot;Supplier&quot;: &quot;Penta&quot;,
-    &quot;CustomerGroupDisplay&quot;: &quot;TZ0|TE2&quot;,
-    &quot;Additional1&quot;: &quot;&quot;,
-    &quot;Additional2&quot;: &quot;&quot;,
-    &quot;Additional3&quot;: &quot;&quot;,
-    &quot;RelatedProductsBlock1&quot;: &quot;T678|T3181&quot;,
-    &quot;RelatedProductsBlock2&quot;: &quot;&quot;,
-    &quot;RelatedProductsBlock3&quot;: &quot;&quot;,
-    &quot;Magnifier&quot;: &quot;&quot;,
-    &quot;MemberMinOrder&quot;: &quot;&quot;,
-    &quot;MemberMaxOrder&quot;: &quot;&quot;,
-    &quot;VendorMinOrder&quot;: &quot;&quot;,
-    &quot;VendorMaxOrder&quot;: &quot;&quot;,
-    &quot;FreeDeliveryMember&quot;: &quot;0&quot;,
-    &quot;FreeDeliveryVendor&quot;: &quot;0&quot;,
-    &quot;FreeDeliveryForProduct&quot;: &quot;0&quot;,
-    &quot;ShortDescription&quot;: &quot;&quot;,
-    &quot;Details&quot;: &quot;detailsdetails&quot;,
-    &quot;Width&quot;: &quot;&quot;,
-    &quot;Height&quot;: &quot;&quot;,
-    &quot;Depth&quot;: &quot;&quot;,
-    &quot;Weight&quot;: &quot;&quot;,
-    &quot;CBM&quot;: &quot;&quot;,
-    &quot;Document&quot;: &quot;DocumentDocumentDocument&quot;,
-    &quot;WarrantyInfo&quot;: &quot;&quot;,
-    &quot;DeliveryInfo&quot;: &quot;&quot;,
-    &quot;DeliveryTime&quot;: &quot;&quot;,
-    &quot;ProductNote&quot;: &quot;ProductNoteProductNote&quot;,
-    &quot;SeoSettingsId&quot;: &quot;&quot;,
-    &quot;SeoTitle&quot;: &quot;&quot;,
-    &quot;SeoDescription&quot;: &quot;&quot;,
-    &quot;Gtip&quot;: &quot;&quot;,
-    &quot;ListNo&quot;: &quot;&quot;,
-    &quot;PersonalizationId&quot;: 0,
-    &quot;DisablePaymentTypes&quot;: &quot;49,50,51&quot;,
-    &quot;DisableCargoCompany&quot;: &quot;9,10,11&quot;,
-    &quot;Label1&quot;: {
-      &quot;Value&quot;: 1
-    },
-    &quot;Label2&quot;: {
-      &quot;Value&quot;: 0
-    },
-    &quot;Label3&quot;: 1,
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ProductName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;deneme&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DefaultCategoryCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T251&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SupplierProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Barcode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;356574&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Stock&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;5&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;StockUnit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;adet&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;IsActive&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ComparisonSites&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Vat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TL&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;BuyingPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;300&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SellingPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;500&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SearchKeywords&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DisplayOnHomepage&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;XmlNotUpdateStock&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;XmlNotUpdatePrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;PointCatalog&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;IsNewProduct&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;OnSale&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ImageUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;http://celil.meticaret.com/kiz-cocuk-elbise-503-64-B.jpg&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;IsDisplayProduct&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;VendorDisplayOnly&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DisplayWithVat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Brand&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Donatella&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Model&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;beige&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Supplier&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Penta&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;CustomerGroupDisplay&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TZ0|TE2&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Additional1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Additional2&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Additional3&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;RelatedProductsBlock1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T678|T3181&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;RelatedProductsBlock2&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;RelatedProductsBlock3&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Magnifier&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;MemberMinOrder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;MemberMaxOrder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;VendorMinOrder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;VendorMaxOrder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;FreeDeliveryMember&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;FreeDeliveryVendor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;FreeDeliveryForProduct&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ShortDescription&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Details&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;detailsdetails&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Width&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Height&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Depth&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Weight&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;CBM&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Document&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DocumentDocumentDocument&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;WarrantyInfo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DeliveryInfo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DeliveryTime&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ProductNote&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ProductNoteProductNote&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoSettingsId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoTitle&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoDescription&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Gtip&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ListNo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;PersonalizationId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DisablePaymentTypes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;49,50,51&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DisableCargoCompany&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;9,10,11&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Label1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;Value&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Label2&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;Value&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Label3&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
 …</code></pre>
 <h2 id="product-deleteproductimages"><a class="anchor" href="#product-deleteproductimages" aria-hidden="true">#</a><code>product/deleteProductImages</code></h2>
 <p><code>POST https://magaza.example/rest1/product/deleteProductImages/</code></p>
@@ -604,12 +578,12 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>ImageId</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;ImageId&quot;: &quot;&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ImageId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-deleteproducts"><a class="anchor" href="#product-deleteproducts" aria-hidden="true">#</a><code>product/deleteProducts</code></h2>
 <p><code>POST https://magaza.example/rest1/product/deleteProducts/</code></p>
 <div class="table-wrap"><table>
@@ -631,14 +605,14 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;
-  },
-  {
-    &quot;ProductCode&quot;: &quot;T764&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T764&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-find"><a class="anchor" href="#product-find" aria-hidden="true">#</a><code>product/find</code></h2>
 <p><code>POST https://magaza.example/rest1/product/find/</code></p>
 <p>Ürünlerde filtreleme yapmayı sağlar, ID ile ürün bilgisini ve ilişkili ürünleri getirir</p>
@@ -1249,7 +1223,7 @@
 <td></td>
 </tr>
 </tbody></table></div>
-<pre><code class="language-json">&quot;123456|987456&quot;</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-string">&quot;123456|987456&quot;</span></code></pre>
 <h2 id="product-getproductbycode"><a class="anchor" href="#product-getproductbycode" aria-hidden="true">#</a><code>product/getProductByCode</code></h2>
 <p><code>POST https://magaza.example/rest1/product/getProductByCode/</code></p>
 <div class="table-wrap"><table>
@@ -1298,7 +1272,7 @@
 <td></td>
 </tr>
 </tbody></table></div>
-<pre><code class="language-json">&quot;T548|T549|TA9&quot;</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-string">&quot;T548|T549|TA9&quot;</span></code></pre>
 <h2 id="product-getproductbyid"><a class="anchor" href="#product-getproductbyid" aria-hidden="true">#</a><code>product/getProductById</code></h2>
 <p><code>POST https://magaza.example/rest1/product/getProductById/</code></p>
 <div class="table-wrap"><table>
@@ -1354,7 +1328,7 @@
 <td></td>
 </tr>
 </tbody></table></div>
-<pre><code class="language-json">&quot;145|146&quot;</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-string">&quot;145|146&quot;</span></code></pre>
 <h2 id="product-getproductbyname"><a class="anchor" href="#product-getproductbyname" aria-hidden="true">#</a><code>product/getProductByName</code></h2>
 <p><code>POST https://magaza.example/rest1/product/getProductByName/</code></p>
 <div class="table-wrap"><table>
@@ -1744,12 +1718,12 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>CategoryCode</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;CategoryCode&quot;: &quot;C582&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;CategoryCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;C582&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-setcomplementaryproducts-beta"><a class="anchor" href="#product-setcomplementaryproducts-beta" aria-hidden="true">#</a><code>product/setComplementaryProducts</code> (beta)</h2>
 <p><code>POST https://magaza.example/rest1/product/setComplementaryProducts/</code></p>
 <p>Tamamlayıcı ürünler veya alt ürünler ekleyin.</p>
@@ -1779,13 +1753,13 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>SubProductCode</code>, <code>Price</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;&quot;,
-    &quot;SubProductCode&quot;: &quot;TA26&quot;,
-    &quot;Price&quot;: &quot;300&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SubProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TA26&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;300&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-deletecomplementaryproducts-beta"><a class="anchor" href="#product-deletecomplementaryproducts-beta" aria-hidden="true">#</a><code>product/deleteComplementaryProducts</code> (beta)</h2>
 <p><code>POST https://magaza.example/rest1/product/deleteComplementaryProducts/</code></p>
 <div class="table-wrap"><table>
@@ -1814,12 +1788,12 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>SubProductCode</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;&quot;,
-    &quot;SubProductCode&quot;: &quot;TA26&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SubProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TA26&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="productfilter-setfiltergroupcategory-beta"><a class="anchor" href="#productfilter-setfiltergroupcategory-beta" aria-hidden="true">#</a><code>productFilter/setFilterGroupCategory</code> (beta)</h2>
 <p><code>POST https://magaza.example/rest1/productFilter/setFilterGroupCategory/</code></p>
 <div class="table-wrap"><table>
@@ -1841,12 +1815,12 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>CategoryCode</code>, <code>FilterGroupId</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;CategoryCode&quot;: &quot;T317-1&quot;,
-    &quot;FilterGroupId&quot;: &quot;29&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;CategoryCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T317-1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;FilterGroupId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;29&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="productfilter-setfiltervalues"><a class="anchor" href="#productfilter-setfiltervalues" aria-hidden="true">#</a><code>productFilter/setFilterValues</code></h2>
 <p><code>POST https://magaza.example/rest1/productFilter/setFilterValues/</code></p>
 <div class="table-wrap"><table>
@@ -1868,13 +1842,13 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>FilterId</code>, <code>ValueId</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T695&quot;,
-    &quot;FilterId&quot;: &quot;78&quot;,
-    &quot;ValueId&quot;: &quot;120|121&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T695&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;FilterId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;78&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ValueId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;120|121&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-setproductlanguage"><a class="anchor" href="#product-setproductlanguage" aria-hidden="true">#</a><code>product/setProductLanguage</code></h2>
 <p><code>POST https://magaza.example/rest1/product/setProductLanguage/</code></p>
 <div class="table-wrap"><table>
@@ -1896,40 +1870,40 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>Language</code>, <code>ProductName</code>, <code>Details</code>, <code>Document</code>, <code>ShortDescription</code>, <code>Additional1</code>, <code>Additional2</code>, <code>Additional3</code>, <code>SeoLink</code>, <code>SeoTitle</code>, <code>SeoDescription</code>, <code>WarrantyInfo</code>, <code>DeliveryInfo</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T802&quot;,
-    &quot;Language&quot;: &quot;en&quot;,
-    &quot;ProductName&quot;: &quot;Test Product&quot;,
-    &quot;Details&quot;: &quot;Test Product Detail&quot;,
-    &quot;Document&quot;: &quot;&quot;,
-    &quot;ShortDescription&quot;: &quot;&quot;,
-    &quot;Additional1&quot;: &quot;&quot;,
-    &quot;Additional2&quot;: &quot;&quot;,
-    &quot;Additional3&quot;: &quot;&quot;,
-    &quot;SeoLink&quot;: &quot;test-product&quot;,
-    &quot;SeoTitle&quot;: &quot;&quot;,
-    &quot;SeoDescription&quot;: &quot;&quot;,
-    &quot;WarrantyInfo&quot;: &quot;&quot;,
-    &quot;DeliveryInfo&quot;: &quot;&quot;
-  },
-  {
-    &quot;ProductCode&quot;: &quot;T802&quot;,
-    &quot;Language&quot;: &quot;de&quot;,
-    &quot;ProductName&quot;: &quot;Testprodukt&quot;,
-    &quot;Details&quot;: &quot;Detail Testprodukt&quot;,
-    &quot;Document&quot;: &quot;&quot;,
-    &quot;ShortDescription&quot;: &quot;&quot;,
-    &quot;Additional1&quot;: &quot;&quot;,
-    &quot;Additional2&quot;: &quot;&quot;,
-    &quot;Additional3&quot;: &quot;&quot;,
-    &quot;SeoLink&quot;: &quot;test-produkt&quot;,
-    &quot;SeoTitle&quot;: &quot;&quot;,
-    &quot;SeoDescription&quot;: &quot;&quot;,
-    &quot;WarrantyInfo&quot;: &quot;&quot;,
-    &quot;DeliveryInfo&quot;: &quot;&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T802&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Language&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;en&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ProductName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Test Product&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Details&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Test Product Detail&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Document&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ShortDescription&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Additional1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Additional2&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Additional3&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoLink&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;test-product&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoTitle&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoDescription&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;WarrantyInfo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DeliveryInfo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T802&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Language&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;de&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ProductName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Testprodukt&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Details&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Detail Testprodukt&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Document&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ShortDescription&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Additional1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Additional2&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Additional3&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoLink&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;test-produkt&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoTitle&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoDescription&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;WarrantyInfo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DeliveryInfo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-getproductlanguage"><a class="anchor" href="#product-getproductlanguage" aria-hidden="true">#</a><code>product/getProductLanguage</code></h2>
 <p><code>POST https://magaza.example/rest1/product/getProductLanguage/</code></p>
 <div class="table-wrap"><table>
@@ -2007,77 +1981,77 @@
 </tbody></table></div>
 <p>Postman <code>setProducts</code> gövdesi aşağıdaki <code>T582</code> örneğinin kısa halidir ve <code>SeoKeywords</code> anahtarını da taşır. <code>getProducts</code> ile <code>getProductsCount</code> adlı istekler aynı gövdeyle bu uca gider.</p>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>ProductName</code>, <code>DefaultCategoryCode</code>, <code>SupplierProductCode</code>, <code>Barcode</code>, <code>ManufacturerPartNumber</code>, <code>Stock</code>, <code>StockUnit</code>, <code>IsActive</code>, <code>ComparisonSites</code>, <code>Vat</code>, <code>Currency</code>, <code>BuyingPrice</code>, <code>SellingPrice</code>, <code>SearchKeywords</code>, <code>DisplayOnHomepage</code>, <code>PointCatalog</code>, <code>XmlNotUpdateStock</code>, <code>XmlNotUpdatePrice</code>, <code>IsNewProduct</code>, <code>OnSale</code>, <code>ImageUrl</code>, <code>IsDisplayProduct</code>, <code>VendorDisplayOnly</code>, <code>DisplayWithVat</code>, <code>Brand</code>, <code>Model</code>, <code>ModelActivity</code>, <code>HasSubProducts</code>, <code>Supplier</code>, <code>CustomerGroupDisplay</code>, <code>Additional1</code>, <code>Additional2</code>, <code>Additional3</code>, <code>RelatedProductsBlock1</code>, <code>RelatedProductsBlock2</code>, <code>RelatedProductsBlock3</code>, <code>Magnifier</code>, <code>MemberMinOrder</code>, <code>MemberMaxOrder</code>, <code>VendorMinOrder</code>, <code>VendorMaxOrder</code>, <code>FreeDeliveryMember</code>, <code>FreeDeliveryVendor</code>, <code>FreeDeliveryForProduct</code>, <code>ShortDescription</code>, <code>Details</code>, <code>Width</code>, <code>Height</code>, <code>Depth</code>, <code>Weight</code>, <code>CBM</code>, <code>Document</code>, <code>Warehouse</code>, <code>WarrantyInfo</code>, <code>DeliveryInfo</code>, <code>DeliveryTime</code>, <code>ProductNote</code>, <code>SeoSettingsId</code>, <code>SeoTitle</code>, <code>SeoDescription</code>, <code>Gtip</code>, <code>Gender</code>, <code>VariantThemeId</code>, <code>CatalogCode</code>, <code>Attributes</code>, <code>OpportunityProduct</code>, <code>OpportunityStart</code>, <code>OpportunityFinish</code>, <code>ListNo</code>, <code>PersonalizationId</code>, <code>DisablePaymentTypes</code>, <code>DisableCargoCompany</code>, <code>Label1</code>, <code>Label2</code>, <code>Label3</code>, <code>Label4</code>, <code>Label5</code>, <code>Label6</code>, <code>Label7</code>, <code>Label8</code>, <code>Label9</code>, <code>Label10</code>, <code>HomepageSort</code>, <code>MostSoldSort</code>, <code>NewestSort</code>, <code>AgeGroup</code>, <code>Point</code>, <code>Numeric1</code>, <code>DefaultSubProductId</code>, <code>DefaultSubProductCode</code>, <code>EftRate</code>, <code>Tags</code>, <code>SearchRank</code>, <code>CountryOfOrigin</code>, <code>ProformaTitle</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;ProductName&quot;: &quot;deneme&quot;,
-    &quot;DefaultCategoryCode&quot;: &quot;T251&quot;,
-    &quot;SupplierProductCode&quot;: &quot;&quot;,
-    &quot;Barcode&quot;: &quot;356574&quot;,
-    &quot;ManufacturerPartNumber&quot;: &quot;&quot;,
-    &quot;Stock&quot;: &quot;5&quot;,
-    &quot;StockUnit&quot;: &quot;adet&quot;,
-    &quot;IsActive&quot;: &quot;1&quot;,
-    &quot;ComparisonSites&quot;: &quot;0&quot;,
-    &quot;Vat&quot;: &quot;&quot;,
-    &quot;Currency&quot;: &quot;TL&quot;,
-    &quot;BuyingPrice&quot;: &quot;300&quot;,
-    &quot;SellingPrice&quot;: &quot;500&quot;,
-    &quot;SearchKeywords&quot;: &quot;&quot;,
-    &quot;DisplayOnHomepage&quot;: &quot;&quot;,
-    &quot;PointCatalog&quot;: &quot;&quot;,
-    &quot;XmlNotUpdateStock&quot;: &quot;&quot;,
-    &quot;XmlNotUpdatePrice&quot;: &quot;&quot;,
-    &quot;IsNewProduct&quot;: &quot;&quot;,
-    &quot;OnSale&quot;: &quot;&quot;,
-    &quot;ImageUrl&quot;: &quot;http://celil.meticaret.com/kiz-cocuk-elbise-503-64-B.jpg&quot;,
-    &quot;IsDisplayProduct&quot;: &quot;&quot;,
-    &quot;VendorDisplayOnly&quot;: &quot;&quot;,
-    &quot;DisplayWithVat&quot;: &quot;&quot;,
-    &quot;Brand&quot;: &quot;Donatella&quot;,
-    &quot;Model&quot;: &quot;beige&quot;,
-    &quot;ModelActivity&quot;: &quot;1&quot;,
-    &quot;HasSubProducts&quot;: false,
-    &quot;Supplier&quot;: &quot;Penta&quot;,
-    &quot;CustomerGroupDisplay&quot;: &quot;TZ0|TE2&quot;,
-    &quot;Additional1&quot;: &quot;&quot;,
-    &quot;Additional2&quot;: &quot;&quot;,
-    &quot;Additional3&quot;: &quot;&quot;,
-    &quot;RelatedProductsBlock1&quot;: &quot;T678|T3181&quot;,
-    &quot;RelatedProductsBlock2&quot;: &quot;&quot;,
-    &quot;RelatedProductsBlock3&quot;: &quot;&quot;,
-    &quot;Magnifier&quot;: &quot;&quot;,
-    &quot;MemberMinOrder&quot;: &quot;&quot;,
-    &quot;MemberMaxOrder&quot;: &quot;&quot;,
-    &quot;VendorMinOrder&quot;: &quot;&quot;,
-    &quot;VendorMaxOrder&quot;: &quot;&quot;,
-    &quot;FreeDeliveryMember&quot;: &quot;0&quot;,
-    &quot;FreeDeliveryVendor&quot;: &quot;0&quot;,
-    &quot;FreeDeliveryForProduct&quot;: &quot;0&quot;,
-    &quot;ShortDescription&quot;: &quot;&quot;,
-    &quot;Details&quot;: &quot;detailsdetails&quot;,
-    &quot;Width&quot;: &quot;&quot;,
-    &quot;Height&quot;: &quot;&quot;,
-    &quot;Depth&quot;: &quot;&quot;,
-    &quot;Weight&quot;: &quot;&quot;,
-    &quot;CBM&quot;: &quot;&quot;,
-    &quot;Document&quot;: &quot;DocumentDocumentDocument&quot;,
-    &quot;Warehouse&quot;: &quot;&quot;,
-    &quot;WarrantyInfo&quot;: &quot;&quot;,
-    &quot;DeliveryInfo&quot;: &quot;&quot;,
-    &quot;DeliveryTime&quot;: &quot;&quot;,
-    &quot;ProductNote&quot;: &quot;ProductNoteProductNote&quot;,
-    &quot;SeoSettingsId&quot;: &quot;&quot;,
-    &quot;SeoTitle&quot;: &quot;&quot;,
-    &quot;SeoDescription&quot;: &quot;&quot;,
-    &quot;Gtip&quot;: &quot;&quot;,
-    &quot;Gender&quot;: 0,
-    &quot;VariantThemeId&quot;: 0,
-    &quot;CatalogCode&quot;: &quot;&quot;,
-    &quot;Attributes&quot;: [
-      {
-        &quot;Attribute
-…</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ProductName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;deneme&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DefaultCategoryCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T251&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SupplierProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Barcode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;356574&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ManufacturerPartNumber&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Stock&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;5&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;StockUnit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;adet&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;IsActive&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ComparisonSites&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Vat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TL&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;BuyingPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;300&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SellingPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;500&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SearchKeywords&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DisplayOnHomepage&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;PointCatalog&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;XmlNotUpdateStock&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;XmlNotUpdatePrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;IsNewProduct&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;OnSale&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ImageUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;http://celil.meticaret.com/kiz-cocuk-elbise-503-64-B.jpg&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;IsDisplayProduct&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;VendorDisplayOnly&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DisplayWithVat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Brand&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Donatella&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Model&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;beige&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ModelActivity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;HasSubProducts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Supplier&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Penta&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;CustomerGroupDisplay&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TZ0|TE2&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Additional1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Additional2&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Additional3&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;RelatedProductsBlock1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T678|T3181&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;RelatedProductsBlock2&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;RelatedProductsBlock3&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Magnifier&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;MemberMinOrder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;MemberMaxOrder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;VendorMinOrder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;VendorMaxOrder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;FreeDeliveryMember&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;FreeDeliveryVendor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;FreeDeliveryForProduct&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ShortDescription&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Details&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;detailsdetails&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Width&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Height&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Depth&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Weight&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;CBM&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Document&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DocumentDocumentDocument&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Warehouse&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;WarrantyInfo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DeliveryInfo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DeliveryTime&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ProductNote&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ProductNoteProductNote&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoSettingsId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoTitle&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoDescription&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Gtip&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Gender&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;VariantThemeId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;CatalogCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Attributes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-string">&quot;Attribute
+…</span></code></pre>
 <h2 id="product-setproductsstatus"><a class="anchor" href="#product-setproductsstatus" aria-hidden="true">#</a><code>product/setProductsStatus</code></h2>
 <p><code>POST https://magaza.example/rest1/product/setProductsStatus/</code></p>
 <div class="table-wrap"><table>
@@ -2099,12 +2073,12 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>Status</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;Status&quot;: true
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-setproductstatus"><a class="anchor" href="#product-setproductstatus" aria-hidden="true">#</a><code>product/setProductStatus</code></h2>
 <p><code>POST https://magaza.example/rest1/product/setProductStatus/</code></p>
 <div class="table-wrap"><table>
@@ -2160,12 +2134,12 @@
 <td></td>
 </tr>
 </tbody></table></div>
-<pre><code class="language-json">&quot;T582&quot;</code></pre>
-<pre><code class="language-json">{
-  &quot;RelatedProductsBlock1&quot;: &quot;T668&quot;,
-  &quot;RelatedProductsBlock2&quot;: &quot;&quot;,
-  &quot;RelatedProductsBlock3&quot;: &quot;&quot;
-}</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-string">&quot;T582&quot;</span></code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;RelatedProductsBlock1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T668&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;RelatedProductsBlock2&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;RelatedProductsBlock3&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre>
 <h2 id="product-setrelatedproducts-2"><a class="anchor" href="#product-setrelatedproducts-2" aria-hidden="true">#</a><code>product/setRelatedProducts</code></h2>
 <p><code>POST https://magaza.example/rest1/product/setRelatedProducts/</code></p>
 <p>Multiple</p>
@@ -2188,14 +2162,14 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>RelatedProductsBlock1</code>, <code>RelatedProductsBlock2</code>, <code>RelatedProductsBlock3</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;RelatedProductsBlock1&quot;: &quot;T668&quot;,
-    &quot;RelatedProductsBlock2&quot;: &quot;&quot;,
-    &quot;RelatedProductsBlock3&quot;: &quot;&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;RelatedProductsBlock1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T668&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;RelatedProductsBlock2&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;RelatedProductsBlock3&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-setdefaultcategory-beta"><a class="anchor" href="#product-setdefaultcategory-beta" aria-hidden="true">#</a><code>product/setDefaultCategory</code> (beta)</h2>
 <p><code>POST https://magaza.example/rest1/product/setDefaultCategory/</code></p>
 <div class="table-wrap"><table>
@@ -2217,12 +2191,12 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>DefaultCategoryCode</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;DefaultCategoryCode&quot;: &quot;T283&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DefaultCategoryCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T283&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-updatecommentstatus"><a class="anchor" href="#product-updatecommentstatus" aria-hidden="true">#</a><code>product/updateCommentStatus</code></h2>
 <p><code>POST https://magaza.example/rest1/product/updateCommentStatus/</code></p>
 <p>Yorum/soru kaydının durumunu günceller. answer gönderildiğinde soru cevaplanır ve durum otomatik olarak onaylı yapılır.</p>
@@ -2322,17 +2296,17 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>CustomerGroupCode</code>, <code>DiscountType</code>, <code>Percentage</code>, <code>DiscountedPrice</code>, <code>IsVisible</code>, <code>OnSale</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T641&quot;,
-    &quot;CustomerGroupCode&quot;: &quot;TZ0&quot;,
-    &quot;DiscountType&quot;: &quot;1&quot;,
-    &quot;Percentage&quot;: &quot;-10&quot;,
-    &quot;DiscountedPrice&quot;: &quot;&quot;,
-    &quot;IsVisible&quot;: true,
-    &quot;OnSale&quot;: false
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T641&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;CustomerGroupCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TZ0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DiscountType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Percentage&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;-10&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DiscountedPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;IsVisible&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;OnSale&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <p>Postman örneği <code>ProductCode</code> <code>15201-ICA0001</code>, <code>CustomerGroupCode</code> <code>01</code>, <code>DiscountType</code> <code>1</code>, <code>Percentage</code> <code>-10</code>, <code>IsVisible</code> true, <code>OnSale</code> true gönderir.</p>
 <p>20 Ekim 2026 çağrısında <code>Percentage</code> <code>-35</code>, <code>IsVisible</code> false ve <code>CustomerGroupCode</code> <code>ogretmenler</code> kabul edildi. Başarı kodu <code>PRI019</code>. <code>ORNEK-001</code> raf fiyatı <code>85</code> iken grup fiyatı <code>55.25</code> ve <code>DiscountPercent</code> <code>-35</code> okundu. Raf fiyatı <code>0</code> olan <code>ORNEK-002</code> yüzde tabanı vermedi.</p>
 <h2 id="product-updateprice"><a class="anchor" href="#product-updateprice" aria-hidden="true">#</a><code>product/updatePrice</code></h2>
@@ -2356,18 +2330,18 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>BuyingPrice</code>, <code>SellingPrice</code>, <code>DiscountedSellingPrice</code>, <code>Currency</code>, <code>Vat</code>, <code>Stock</code>, <code>OnSale</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;BuyingPrice&quot;: &quot;3500&quot;,
-    &quot;SellingPrice&quot;: &quot;4500&quot;,
-    &quot;DiscountedSellingPrice&quot;: &quot;4500&quot;,
-    &quot;Currency&quot;: &quot;TL&quot;,
-    &quot;Vat&quot;: &quot;18&quot;,
-    &quot;Stock&quot;: &quot;10&quot;,
-    &quot;OnSale&quot;: false
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;BuyingPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;3500&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SellingPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;4500&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DiscountedSellingPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;4500&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TL&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Vat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;18&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Stock&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;10&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;OnSale&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-updateflexibleprice"><a class="anchor" href="#product-updateflexibleprice" aria-hidden="true">#</a><code>product/updateFlexiblePrice</code></h2>
 <p><code>POST https://magaza.example/rest1/product/updateFlexiblePrice/</code></p>
 <div class="table-wrap"><table>
@@ -2389,18 +2363,18 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>PriceField</code>, <code>IsDiscounted</code>, <code>IsConditional</code>, <code>BaseField</code>, <code>Percent</code>, <code>Price</code>, <code>Currency</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;PriceField&quot;: &quot;SF3&quot;,
-    &quot;IsDiscounted&quot;: &quot;0&quot;,
-    &quot;IsConditional&quot;: &quot;1&quot;,
-    &quot;BaseField&quot;: &quot;SF&quot;,
-    &quot;Percent&quot;: &quot;10&quot;,
-    &quot;Price&quot;: &quot;100&quot;,
-    &quot;Currency&quot;: &quot;TL&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;PriceField&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SF3&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;IsDiscounted&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;IsConditional&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;BaseField&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SF&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Percent&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;10&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;100&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TL&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-updateproducts"><a class="anchor" href="#product-updateproducts" aria-hidden="true">#</a><code>product/updateProducts</code></h2>
 <p><code>POST https://magaza.example/rest1/product/updateProducts/</code></p>
 <div class="table-wrap"><table>
@@ -2436,75 +2410,75 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>ProductName</code>, <code>DefaultCategoryCode</code>, <code>SupplierProductCode</code>, <code>Barcode</code>, <code>Stock</code>, <code>StockUnit</code>, <code>IsActive</code>, <code>ComparisonSites</code>, <code>Vat</code>, <code>Currency</code>, <code>BuyingPrice</code>, <code>SellingPrice</code>, <code>SearchKeywords</code>, <code>DisplayOnHomepage</code>, <code>PointCatalog</code>, <code>XmlNotUpdateStock</code>, <code>XmlNotUpdatePrice</code>, <code>IsNewProduct</code>, <code>OnSale</code>, <code>ImageUrl</code>, <code>IsDisplayProduct</code>, <code>VendorDisplayOnly</code>, <code>DisplayWithVat</code>, <code>Brand</code>, <code>Model</code>, <code>HasSubProducts</code>, <code>Supplier</code>, <code>CustomerGroupDisplay</code>, <code>Additional1</code>, <code>Additional2</code>, <code>Additional3</code>, <code>RelatedProductsBlock1</code>, <code>RelatedProductsBlock2</code>, <code>RelatedProductsBlock3</code>, <code>Magnifier</code>, <code>MemberMinOrder</code>, <code>MemberMaxOrder</code>, <code>VendorMinOrder</code>, <code>VendorMaxOrder</code>, <code>FreeDeliveryMember</code>, <code>FreeDeliveryVendor</code>, <code>FreeDeliveryForProduct</code>, <code>ShortDescription</code>, <code>Details</code>, <code>Width</code>, <code>Height</code>, <code>Depth</code>, <code>Weight</code>, <code>CBM</code>, <code>Document</code>, <code>Warehouse</code>, <code>WarrantyInfo</code>, <code>DeliveryInfo</code>, <code>DeliveryTime</code>, <code>ProductNote</code>, <code>SeoSettingsId</code>, <code>SeoTitle</code>, <code>SeoDescription</code>, <code>Gtip</code>, <code>Gender</code>, <code>ListNo</code>, <code>PersonalizationId</code>, <code>DisablePaymentTypes</code>, <code>DisableCargoCompany</code>, <code>Label1</code>, <code>Label2</code>, <code>Label3</code>, <code>Label4</code>, <code>Label5</code>, <code>Label6</code>, <code>Label7</code>, <code>Label8</code>, <code>Label9</code>, <code>Label10</code>, <code>HomepageSort</code>, <code>MostSoldSort</code>, <code>NewestSort</code>, <code>AgeGroup</code>, <code>Point</code>, <code>Numeric1</code>, <code>DefaultSubProductId</code>, <code>EftRate</code>, <code>Tags</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;ProductName&quot;: &quot;deneme&quot;,
-    &quot;DefaultCategoryCode&quot;: &quot;T251&quot;,
-    &quot;SupplierProductCode&quot;: &quot;&quot;,
-    &quot;Barcode&quot;: &quot;356574&quot;,
-    &quot;Stock&quot;: &quot;5&quot;,
-    &quot;StockUnit&quot;: &quot;adet&quot;,
-    &quot;IsActive&quot;: &quot;1&quot;,
-    &quot;ComparisonSites&quot;: &quot;0&quot;,
-    &quot;Vat&quot;: &quot;&quot;,
-    &quot;Currency&quot;: &quot;TL&quot;,
-    &quot;BuyingPrice&quot;: &quot;300&quot;,
-    &quot;SellingPrice&quot;: &quot;500&quot;,
-    &quot;SearchKeywords&quot;: &quot;&quot;,
-    &quot;DisplayOnHomepage&quot;: &quot;&quot;,
-    &quot;PointCatalog&quot;: &quot;&quot;,
-    &quot;XmlNotUpdateStock&quot;: &quot;&quot;,
-    &quot;XmlNotUpdatePrice&quot;: &quot;&quot;,
-    &quot;IsNewProduct&quot;: &quot;&quot;,
-    &quot;OnSale&quot;: &quot;&quot;,
-    &quot;ImageUrl&quot;: &quot;http://celil.meticaret.com/kiz-cocuk-elbise-503-64-B.jpg&quot;,
-    &quot;IsDisplayProduct&quot;: &quot;&quot;,
-    &quot;VendorDisplayOnly&quot;: &quot;&quot;,
-    &quot;DisplayWithVat&quot;: &quot;&quot;,
-    &quot;Brand&quot;: &quot;Donatella&quot;,
-    &quot;Model&quot;: &quot;beige&quot;,
-    &quot;HasSubProducts&quot;: false,
-    &quot;Supplier&quot;: &quot;Penta&quot;,
-    &quot;CustomerGroupDisplay&quot;: &quot;TZ0|TE2&quot;,
-    &quot;Additional1&quot;: &quot;&quot;,
-    &quot;Additional2&quot;: &quot;&quot;,
-    &quot;Additional3&quot;: &quot;&quot;,
-    &quot;RelatedProductsBlock1&quot;: &quot;T678|T3181&quot;,
-    &quot;RelatedProductsBlock2&quot;: &quot;&quot;,
-    &quot;RelatedProductsBlock3&quot;: &quot;&quot;,
-    &quot;Magnifier&quot;: &quot;&quot;,
-    &quot;MemberMinOrder&quot;: &quot;&quot;,
-    &quot;MemberMaxOrder&quot;: &quot;&quot;,
-    &quot;VendorMinOrder&quot;: &quot;&quot;,
-    &quot;VendorMaxOrder&quot;: &quot;&quot;,
-    &quot;FreeDeliveryMember&quot;: &quot;0&quot;,
-    &quot;FreeDeliveryVendor&quot;: &quot;0&quot;,
-    &quot;FreeDeliveryForProduct&quot;: &quot;0&quot;,
-    &quot;ShortDescription&quot;: &quot;&quot;,
-    &quot;Details&quot;: &quot;detailsdetails&quot;,
-    &quot;Width&quot;: &quot;&quot;,
-    &quot;Height&quot;: &quot;&quot;,
-    &quot;Depth&quot;: &quot;&quot;,
-    &quot;Weight&quot;: &quot;&quot;,
-    &quot;CBM&quot;: &quot;&quot;,
-    &quot;Document&quot;: &quot;DocumentDocumentDocument&quot;,
-    &quot;Warehouse&quot;: &quot;&quot;,
-    &quot;WarrantyInfo&quot;: &quot;&quot;,
-    &quot;DeliveryInfo&quot;: &quot;&quot;,
-    &quot;DeliveryTime&quot;: &quot;&quot;,
-    &quot;ProductNote&quot;: &quot;ProductNoteProductNote&quot;,
-    &quot;SeoSettingsId&quot;: &quot;&quot;,
-    &quot;SeoTitle&quot;: &quot;&quot;,
-    &quot;SeoDescription&quot;: &quot;&quot;,
-    &quot;Gtip&quot;: &quot;&quot;,
-    &quot;Gender&quot;: 0,
-    &quot;ListNo&quot;: &quot;&quot;,
-    &quot;PersonalizationId&quot;: 0,
-    &quot;DisablePaymentTypes&quot;: &quot;49,50,51&quot;,
-    &quot;DisableCargoCompany&quot;: &quot;9,10,11&quot;,
-    &quot;Label1&quot;: {
-      &quot;Value&quot;:
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ProductName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;deneme&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DefaultCategoryCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T251&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SupplierProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Barcode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;356574&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Stock&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;5&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;StockUnit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;adet&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;IsActive&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ComparisonSites&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Vat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TL&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;BuyingPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;300&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SellingPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;500&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SearchKeywords&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DisplayOnHomepage&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;PointCatalog&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;XmlNotUpdateStock&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;XmlNotUpdatePrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;IsNewProduct&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;OnSale&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ImageUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;http://celil.meticaret.com/kiz-cocuk-elbise-503-64-B.jpg&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;IsDisplayProduct&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;VendorDisplayOnly&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DisplayWithVat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Brand&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Donatella&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Model&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;beige&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;HasSubProducts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Supplier&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Penta&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;CustomerGroupDisplay&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TZ0|TE2&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Additional1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Additional2&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Additional3&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;RelatedProductsBlock1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T678|T3181&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;RelatedProductsBlock2&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;RelatedProductsBlock3&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Magnifier&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;MemberMinOrder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;MemberMaxOrder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;VendorMinOrder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;VendorMaxOrder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;FreeDeliveryMember&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;FreeDeliveryVendor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;FreeDeliveryForProduct&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ShortDescription&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Details&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;detailsdetails&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Width&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Height&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Depth&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Weight&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;CBM&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Document&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DocumentDocumentDocument&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Warehouse&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;WarrantyInfo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DeliveryInfo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DeliveryTime&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ProductNote&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ProductNoteProductNote&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoSettingsId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoTitle&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoDescription&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Gtip&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Gender&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ListNo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;PersonalizationId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DisablePaymentTypes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;49,50,51&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DisableCargoCompany&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;9,10,11&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Label1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;Value&quot;</span><span class="hljs-punctuation">:</span>
 …</code></pre>
 <h2 id="product-updateproductasonsale"><a class="anchor" href="#product-updateproductasonsale" aria-hidden="true">#</a><code>product/updateProductAsOnSale</code></h2>
 <p><code>POST https://magaza.example/rest1/product/updateProductAsOnSale/</code></p>
@@ -2535,12 +2509,12 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>OnSale</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;OnSale&quot;: true
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;OnSale&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-updatestock"><a class="anchor" href="#product-updatestock" aria-hidden="true">#</a><code>product/updateStock</code></h2>
 <p><code>POST https://magaza.example/rest1/product/updateStock/</code></p>
 <div class="table-wrap"><table>
@@ -2562,20 +2536,20 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>Stock</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;Stock&quot;: &quot;46&quot;
-  },
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;StockIncrease&quot;: &quot;3&quot;
-  },
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;StockDecrease&quot;: &quot;5&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Stock&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;46&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;StockIncrease&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;3&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;StockDecrease&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;5&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-updatestockbysuppliercode"><a class="anchor" href="#product-updatestockbysuppliercode" aria-hidden="true">#</a><code>product/updateStockBySupplierCode</code></h2>
 <p><code>POST https://magaza.example/rest1/product/updateStockBySupplierCode/</code></p>
 <div class="table-wrap"><table>
@@ -2597,12 +2571,12 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>SupplierProductCode</code>, <code>Stock</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;SupplierProductCode&quot;: &quot;TKU582&quot;,
-    &quot;Stock&quot;: &quot;46&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;SupplierProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TKU582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Stock&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;46&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-resetallstock"><a class="anchor" href="#product-resetallstock" aria-hidden="true">#</a><code>product/resetAllStock</code></h2>
 <p><code>POST https://magaza.example/rest1/product/resetAllStock/</code></p>
 <div class="table-wrap"><table>
@@ -2775,13 +2749,13 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>CategoryCode</code>, <code>ListNo</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;T582&quot;,
-    &quot;CategoryCode&quot;: &quot;T668&quot;,
-    &quot;ListNo&quot;: 5
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T582&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;CategoryCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T668&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ListNo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-setmultidiscount"><a class="anchor" href="#product-setmultidiscount" aria-hidden="true">#</a><code>product/setMultiDiscount</code></h2>
 <p><code>POST https://magaza.example/rest1/product/setMultiDiscount/</code></p>
 <div class="table-wrap"><table>
@@ -2803,16 +2777,16 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>Id</code>, <code>ProductCode</code>, <code>InitialQuantity</code>, <code>FinishQuantity</code>, <code>PercentDiscount</code>, <code>status</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;Id&quot;: 123,
-    &quot;ProductCode&quot;: &quot;T668&quot;,
-    &quot;InitialQuantity&quot;: 10,
-    &quot;FinishQuantity&quot;: 100,
-    &quot;PercentDiscount&quot;: 10,
-    &quot;status&quot;: 1
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;Id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">123</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T668&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;InitialQuantity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;FinishQuantity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">100</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;PercentDiscount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-removemultidiscount"><a class="anchor" href="#product-removemultidiscount" aria-hidden="true">#</a><code>product/removeMultiDiscount</code></h2>
 <p><code>POST https://magaza.example/rest1/product/removeMultiDiscount/</code></p>
 <div class="table-wrap"><table>
@@ -2834,12 +2808,12 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>Id</code>, <code>ProductCode</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;Id&quot;: 123,
-    &quot;ProductCode&quot;: &quot;T668&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;Id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">123</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T668&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-fields"><a class="anchor" href="#product-fields" aria-hidden="true">#</a><code>product/fields</code></h2>
 <p><code>POST https://magaza.example/rest1/product/fields/</code></p>
 <div class="table-wrap"><table>
@@ -2874,7 +2848,7 @@
 <td>Alt ürün alanları için true gönderilmelidir.</td>
 </tr>
 </tbody></table></div>
-<pre><code class="language-json">&quot;Stock&quot;</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-string">&quot;Stock&quot;</span></code></pre>
 <h2 id="product-getstockunit"><a class="anchor" href="#product-getstockunit" aria-hidden="true">#</a><code>product/getStockUnit</code></h2>
 <p><code>POST https://magaza.example/rest1/product/getStockUnit/</code></p>
 <div class="table-wrap"><table>
@@ -2937,16 +2911,16 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>Id</code>, <code>Name</code>, <code>DecimalNumber</code>, <code>BasketIncreaseAmount</code>, <code>AddToCartSeparately</code>, <code>PredefinedBasketCount</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;Id&quot;: &quot;&quot;,
-    &quot;Name&quot;: &quot;&quot;,
-    &quot;DecimalNumber&quot;: 0,
-    &quot;BasketIncreaseAmount&quot;: 1,
-    &quot;AddToCartSeparately&quot;: 1,
-    &quot;PredefinedBasketCount&quot;: 0
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;Id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DecimalNumber&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;BasketIncreaseAmount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;AddToCartSeparately&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;PredefinedBasketCount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-setinstallment"><a class="anchor" href="#product-setinstallment" aria-hidden="true">#</a><code>product/setInstallment</code></h2>
 <p><code>POST https://magaza.example/rest1/product/setInstallment/</code></p>
 <div class="table-wrap"><table>
@@ -2968,27 +2942,27 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>ProductCode</code>, <code>Installments</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;ProductCode&quot;: &quot;&quot;,
-    &quot;Installments&quot;: [
-      {
-        &quot;Id&quot;: &quot;&quot;,
-        &quot;Percentage&quot;: &quot;&quot;,
-        &quot;Status&quot;: &quot;&quot;,
-        &quot;CommercialPercentage&quot;: &quot;&quot;,
-        &quot;CommercialStatus&quot;: &quot;&quot;
-      },
-      {
-        &quot;Id&quot;: &quot;&quot;,
-        &quot;Percentage&quot;: &quot;&quot;,
-        &quot;Status&quot;: &quot;&quot;,
-        &quot;CommercialPercentage&quot;: &quot;&quot;,
-        &quot;CommercialStatus&quot;: &quot;&quot;
-      }
-    ]
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Installments&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;Id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;Percentage&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;Status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;CommercialPercentage&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;CommercialStatus&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;Id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;Percentage&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;Status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;CommercialPercentage&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;CommercialStatus&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-getvideocategories"><a class="anchor" href="#product-getvideocategories" aria-hidden="true">#</a><code>product/getVideoCategories</code></h2>
 <p><code>POST https://magaza.example/rest1/product/getVideoCategories/</code></p>
 <div class="table-wrap"><table>
@@ -3127,20 +3101,20 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>Id</code>, <code>ProductId</code>, <code>VideoCategoryId</code>, <code>Title</code>, <code>Subject</code>, <code>EmbedCode</code>, <code>Tags</code>, <code>ListNo</code>, <code>Status</code>, <code>PublishedVideo</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;Id&quot;: &quot;&quot;,
-    &quot;ProductId&quot;: &quot;&quot;,
-    &quot;VideoCategoryId&quot;: &quot;&quot;,
-    &quot;Title&quot;: &quot;&quot;,
-    &quot;Subject&quot;: &quot;&quot;,
-    &quot;EmbedCode&quot;: &quot;&quot;,
-    &quot;Tags&quot;: &quot;&quot;,
-    &quot;ListNo&quot;: &quot;&quot;,
-    &quot;Status&quot;: &quot;&quot;,
-    &quot;PublishedVideo&quot;: &quot;&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;Id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ProductId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;VideoCategoryId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Subject&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;EmbedCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Tags&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ListNo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;PublishedVideo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-deletevideo"><a class="anchor" href="#product-deletevideo" aria-hidden="true">#</a><code>product/deleteVideo</code></h2>
 <p><code>POST https://magaza.example/rest1/product/deleteVideo/</code></p>
 <div class="table-wrap"><table>
@@ -3162,11 +3136,11 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>Id</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;Id&quot;: &quot;&quot;
-  }
-]</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;Id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 <h2 id="product-gettags"><a class="anchor" href="#product-gettags" aria-hidden="true">#</a><code>product/getTags</code></h2>
 <p><code>POST https://magaza.example/rest1/product/getTags/</code></p>
 <div class="table-wrap"><table>
@@ -3229,32 +3203,21 @@
 </tr>
 </tbody></table></div>
 <p>Örnek <code>data</code> alanları: <code>TagId</code>, <code>TagName</code>, <code>TagLink</code>, <code>SeoTitle</code>, <code>SeoDescription</code>, <code>Showcase</code>.</p>
-<pre><code class="language-json">[
-  {
-    &quot;TagId&quot;: &quot;&quot;,
-    &quot;TagName&quot;: &quot;&quot;,
-    &quot;TagLink&quot;: &quot;&quot;,
-    &quot;SeoTitle&quot;: &quot;&quot;,
-    &quot;SeoDescription&quot;: &quot;&quot;,
-    &quot;Showcase&quot;: {
-      &quot;Top&quot;: &quot;&quot;,
-      &quot;Bottom&quot;: &quot;&quot;,
-      &quot;MobileTop&quot;: &quot;&quot;,
-      &quot;MobileBottom&quot;: &quot;&quot;,
-      &quot;Language&quot;: &quot;&quot;
-    }
-  }
-]</code></pre>
-
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;TagId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;TagName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;TagLink&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoTitle&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SeoDescription&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Showcase&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;Top&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;Bottom&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;MobileTop&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;MobileBottom&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;Language&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
 </article>
 <nav class="pager" aria-label="Sayfa geçişi"><a class="prev" href="/rest/customer/"><span>← Önceki</span>Customer</a><a class="next" href="/rest/subproduct/"><span>Sonraki →</span>SubProduct</a></nav>
-<footer class="page-foot"><a href="https://bahadirdogru.com/">bahadirdogru.com</a> · <a href="https://github.com/bahadirdogru/tsoft-documentation-examples/edit/main/content/rest/product.md">GitHub'da düzenle</a> · <a href="/rest/product.md">Markdown</a> · <a href="/llms.txt">llms.txt</a> · Topluluk belgesidir, T-Soft’un resmî yayını değildir.</footer>
-</main>
-<nav class="toc" aria-label="Bu sayfada"><div class="toc-title">Bu sayfada</div><ul><li class="l2"><a href="#product-get">product/get</a></li><li class="l2"><a href="#product-addcategory">product/addCategory</a></li><li class="l2"><a href="#product-addimagefromfile">product/addImageFromFile</a></li><li class="l2"><a href="#product-attributes">product/attributes</a></li><li class="l2"><a href="#product-addimagefromlink">product/addImageFromLink</a></li><li class="l2"><a href="#product-addimagebase64">product/addImageBase64</a></li><li class="l2"><a href="#product-comment">product/comment</a></li><li class="l2"><a href="#product-createproducts">product/createProducts</a></li><li class="l2"><a href="#product-deleteproductimages">product/deleteProductImages</a></li><li class="l2"><a href="#product-deleteproducts">product/deleteProducts</a></li><li class="l2"><a href="#product-find">product/find</a></li><li class="l2"><a href="#product-productlistfilter">product/productListFilter</a></li><li class="l2"><a href="#product-getactivepropertygroup">product/getActivePropertyGroup</a></li><li class="l2"><a href="#product-getcomments">product/getComments</a></li><li class="l2"><a href="#product-getcurrencylist">product/getCurrencyList</a></li><li class="l2"><a href="#product-getdiscounttypelist">product/getDiscountTypeList</a></li><li class="l2"><a href="#productfilter-getfilters">productFilter/getFilters</a></li><li class="l2"><a href="#productfilter-getfiltersbyproductcode">productFilter/getFiltersByProductCode</a></li><li class="l2"><a href="#product-getproductbybarcode">product/getProductByBarcode</a></li><li class="l2"><a href="#product-getproductbycode">product/getProductByCode</a></li><li class="l2"><a href="#product-getproductbyid">product/getProductById</a></li><li class="l2"><a href="#product-getproductbyname">product/getProductByName</a></li><li class="l2"><a href="#product-getproductbysupplierproductcode">product/getProductBySupplierProductCode</a></li><li class="l2"><a href="#product-getproductdetail">product/getProductDetail</a></li><li class="l2"><a href="#product-getproductimages">product/getProductImages</a></li><li class="l2"><a href="#product-getproductimagesbycode">product/getProductImagesByCode</a></li><li class="l2"><a href="#product-getproducts">product/getProducts</a></li><li class="l2"><a href="#product-getproductsbycategorycode">product/getProductsByCategoryCode</a></li><li class="l2"><a href="#product-getproducttotal">product/getProductTotal</a></li><li class="l2"><a href="#product-getseosettinglist">product/getSeoSettingList</a></li><li class="l2"><a href="#product-getstockunitlist">product/getStockUnitList</a></li><li class="l2"><a href="#product-getsupplierlist">product/getSupplierList</a></li><li class="l2"><a href="#product-removecategory">product/removeCategory</a></li><li class="l2"><a href="#product-setcomplementaryproducts-beta">product/setComplementaryProducts (beta)</a></li><li class="l2"><a href="#product-deletecomplementaryproducts-beta">product/deleteComplementaryProducts (beta)</a></li><li class="l2"><a href="#productfilter-setfiltergroupcategory-beta">productFilter/setFilterGroupCategory (beta)</a></li><li class="l2"><a href="#productfilter-setfiltervalues">productFilter/setFilterValues</a></li><li class="l2"><a href="#product-setproductlanguage">product/setProductLanguage</a></li><li class="l2"><a href="#product-getproductlanguage">product/getProductLanguage</a></li><li class="l2"><a href="#product-setproducts">product/setProducts</a></li><li class="l2"><a href="#product-setproductsstatus">product/setProductsStatus</a></li><li class="l2"><a href="#product-setproductstatus">product/setProductStatus</a></li><li class="l2"><a href="#product-setrelatedproducts">product/setRelatedProducts</a></li><li class="l2"><a href="#product-setrelatedproducts-2">product/setRelatedProducts</a></li><li class="l2"><a href="#product-setdefaultcategory-beta">product/setDefaultCategory (beta)</a></li><li class="l2"><a href="#product-updatecommentstatus">product/updateCommentStatus</a></li><li class="l2"><a href="#product-answercomment">product/answerComment</a></li><li class="l2"><a href="#product-updatecustomergroupprice">product/updateCustomerGroupPrice</a></li><li class="l2"><a href="#product-updateprice">product/updatePrice</a></li><li class="l2"><a href="#product-updateflexibleprice">product/updateFlexiblePrice</a></li><li class="l2"><a href="#product-updateproducts">product/updateProducts</a></li><li class="l2"><a href="#product-updateproductasonsale">product/updateProductAsOnSale</a></li><li class="l2"><a href="#product-updatestock">product/updateStock</a></li><li class="l2"><a href="#product-updatestockbysuppliercode">product/updateStockBySupplierCode</a></li><li class="l2"><a href="#product-resetallstock">product/resetAllStock</a></li><li class="l2"><a href="#product-getalarmlist">product/getAlarmList</a></li><li class="l2"><a href="#product-markalarmassent">product/markAlarmAsSent</a></li><li class="l2"><a href="#product-setcategorysortnumber">product/setCategorySortNumber</a></li><li class="l2"><a href="#product-setmultidiscount">product/setMultiDiscount</a></li><li class="l2"><a href="#product-removemultidiscount">product/removeMultiDiscount</a></li><li class="l2"><a href="#product-fields">product/fields</a></li><li class="l2"><a href="#product-getstockunit">product/getStockUnit</a></li><li class="l2"><a href="#product-setstockunit">product/setStockUnit</a></li><li class="l2"><a href="#product-setinstallment">product/setInstallment</a></li><li class="l2"><a href="#product-getvideocategories">product/getVideoCategories</a></li><li class="l2"><a href="#product-getvideolist">product/getVideoList</a></li><li class="l2"><a href="#product-setvideo">product/setVideo</a></li><li class="l2"><a href="#product-deletevideo">product/deleteVideo</a></li><li class="l2"><a href="#product-gettags">product/getTags</a></li><li class="l2"><a href="#product-settags">product/setTags</a></li></ul></nav>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/twig.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/http.min.js"></script>
-<script src="/assets/site.js"></script>
-</body>
-</html>

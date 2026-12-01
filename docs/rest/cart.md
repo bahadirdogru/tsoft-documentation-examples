@@ -1,7 +1,4 @@
----
-title: Cart
-url: https://tsoft.bahadirdogru.com/rest/cart/
----
+<!-- Cart · https://tsoft.bahadirdogru.com/rest/cart/ -->
 
 # Cart
 

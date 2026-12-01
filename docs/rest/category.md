@@ -1,7 +1,4 @@
----
-title: Category
-url: https://tsoft.bahadirdogru.com/rest/category/
----
+<!-- Category · https://tsoft.bahadirdogru.com/rest/category/ -->
 
 # Category
 

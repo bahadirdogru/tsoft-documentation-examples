@@ -1,7 +1,4 @@
----
-title: Platform
-url: https://tsoft.bahadirdogru.com/rest/platform/
----
+<!-- Platform · https://tsoft.bahadirdogru.com/rest/platform/ -->
 
 # Platform
 

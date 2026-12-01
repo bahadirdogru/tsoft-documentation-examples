@@ -1,7 +1,4 @@
----
-title: Order
-url: https://tsoft.bahadirdogru.com/rest/order/
----
+<!-- Order · https://tsoft.bahadirdogru.com/rest/order/ -->
 
 # Order
 

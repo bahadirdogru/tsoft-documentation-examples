@@ -1,7 +1,4 @@
----
-title: Segment
-url: https://tsoft.bahadirdogru.com/rest/segment/
----
+<!-- Segment · https://tsoft.bahadirdogru.com/rest/segment/ -->
 
 # Segment
 

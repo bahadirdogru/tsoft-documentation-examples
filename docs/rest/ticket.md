@@ -1,7 +1,4 @@
----
-title: Ticket
-url: https://tsoft.bahadirdogru.com/rest/ticket/
----
+<!-- Ticket · https://tsoft.bahadirdogru.com/rest/ticket/ -->
 
 # Ticket
 

@@ -1,7 +1,4 @@
----
-title: Setting
-url: https://tsoft.bahadirdogru.com/rest/setting/
----
+<!-- Setting · https://tsoft.bahadirdogru.com/rest/setting/ -->
 
 # Setting
 

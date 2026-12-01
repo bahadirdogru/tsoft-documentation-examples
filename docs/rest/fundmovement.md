@@ -1,7 +1,4 @@
----
-title: FundMovement
-url: https://tsoft.bahadirdogru.com/rest/fundmovement/
----
+<!-- FundMovement · https://tsoft.bahadirdogru.com/rest/fundmovement/ -->
 
 # FundMovement
 

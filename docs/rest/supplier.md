@@ -1,7 +1,4 @@
----
-title: Supplier
-url: https://tsoft.bahadirdogru.com/rest/supplier/
----
+<!-- Supplier · https://tsoft.bahadirdogru.com/rest/supplier/ -->
 
 # Supplier
 

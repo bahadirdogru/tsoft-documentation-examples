@@ -1,7 +1,4 @@
----
-title: Hatalar ve mesaj kodları
-url: https://tsoft.bahadirdogru.com/rest/hatalar/
----
+<!-- Hatalar ve mesaj kodları · https://tsoft.bahadirdogru.com/rest/hatalar/ -->
 
 # Hatalar ve mesaj kodları
 

@@ -1,0 +1,414 @@
+[
+ {
+  "title": "Başlangıç",
+  "collapsed": false,
+  "items": [
+   {
+    "title": "Ana sayfa",
+    "url": "/"
+   },
+   {
+    "title": "Hangi yüzey?",
+    "url": "/rehber/"
+   },
+   {
+    "title": "LLM ve ajanlar için",
+    "url": "/llm/"
+   }
+  ]
+ },
+ {
+  "title": "Platform",
+  "collapsed": false,
+  "items": [
+   {
+    "title": "Platform haritası",
+    "url": "/developer/"
+   },
+   {
+    "title": "Başlarken",
+    "url": "/developer/baslarken/"
+   },
+   {
+    "title": "Uygulama geliştirme",
+    "url": "/developer/uygulama/"
+   },
+   {
+    "title": "Storefront API",
+    "url": "/developer/storefront-api/"
+   }
+  ]
+ },
+ {
+  "title": "Tema",
+  "collapsed": false,
+  "items": [
+   {
+    "title": "Tema motoru (Twig)",
+    "url": "/developer/tema/"
+   },
+   {
+    "title": "Eski tema (Smarty)",
+    "url": "/theme/"
+   }
+  ]
+ },
+ {
+  "title": "REST1",
+  "collapsed": false,
+  "items": [
+   {
+    "title": "Genel bakış",
+    "url": "/rest/"
+   },
+   {
+    "title": "Hatalar ve mesaj kodları",
+    "url": "/rest/hatalar/"
+   }
+  ]
+ },
+ {
+  "title": "REST1 modülleri",
+  "collapsed": true,
+  "items": [
+   {
+    "title": "Auth",
+    "url": "/rest/auth/"
+   },
+   {
+    "title": "Customer",
+    "url": "/rest/customer/"
+   },
+   {
+    "title": "Product",
+    "url": "/rest/product/"
+   },
+   {
+    "title": "SubProduct",
+    "url": "/rest/subproduct/"
+   },
+   {
+    "title": "Category",
+    "url": "/rest/category/"
+   },
+   {
+    "title": "Brand",
+    "url": "/rest/brand/"
+   },
+   {
+    "title": "Model",
+    "url": "/rest/model/"
+   },
+   {
+    "title": "Filter",
+    "url": "/rest/filter/"
+   },
+   {
+    "title": "Catalog",
+    "url": "/rest/catalog/"
+   },
+   {
+    "title": "Order",
+    "url": "/rest/order/"
+   },
+   {
+    "title": "Order2",
+    "url": "/rest/order2/"
+   },
+   {
+    "title": "Cart",
+    "url": "/rest/cart/"
+   },
+   {
+    "title": "Campaign",
+    "url": "/rest/campaign/"
+   },
+   {
+    "title": "Payment",
+    "url": "/rest/payment/"
+   },
+   {
+    "title": "FundMovement",
+    "url": "/rest/fundmovement/"
+   },
+   {
+    "title": "Point",
+    "url": "/rest/point/"
+   },
+   {
+    "title": "Segment",
+    "url": "/rest/segment/"
+   },
+   {
+    "title": "Supplier",
+    "url": "/rest/supplier/"
+   },
+   {
+    "title": "BranchOffice",
+    "url": "/rest/branchoffice/"
+   },
+   {
+    "title": "Content",
+    "url": "/rest/content/"
+   },
+   {
+    "title": "News",
+    "url": "/rest/news/"
+   },
+   {
+    "title": "Showcase",
+    "url": "/rest/showcase/"
+   },
+   {
+    "title": "HtmlBlock",
+    "url": "/rest/htmlblock/"
+   },
+   {
+    "title": "Widget",
+    "url": "/rest/widget/"
+   },
+   {
+    "title": "Link",
+    "url": "/rest/link/"
+   },
+   {
+    "title": "Personalization",
+    "url": "/rest/personalization/"
+   },
+   {
+    "title": "TrackingCode",
+    "url": "/rest/trackingcode/"
+   },
+   {
+    "title": "Ticket",
+    "url": "/rest/ticket/"
+   },
+   {
+    "title": "User",
+    "url": "/rest/user/"
+   },
+   {
+    "title": "Setting",
+    "url": "/rest/setting/"
+   },
+   {
+    "title": "Notification",
+    "url": "/rest/notification/"
+   },
+   {
+    "title": "Mobile",
+    "url": "/rest/mobile/"
+   },
+   {
+    "title": "Platform",
+    "url": "/rest/platform/"
+   },
+   {
+    "title": "Cargo",
+    "url": "/rest/cargo/"
+   },
+   {
+    "title": "Adapter",
+    "url": "/rest/adapter/"
+   },
+   {
+    "title": "Hopi",
+    "url": "/rest/hopi/"
+   },
+   {
+    "title": "Zubizu",
+    "url": "/rest/zubizu/"
+   },
+   {
+    "title": "Routing",
+    "url": "/rest/routing/"
+   }
+  ]
+ },
+ {
+  "title": "Admin API v3",
+  "collapsed": false,
+  "items": [
+   {
+    "title": "Genel bakış",
+    "url": "/admin-api/"
+   },
+   {
+    "title": "Giriş ve iki adımlı doğrulama",
+    "url": "/admin-api/oturum/"
+   },
+   {
+    "title": "Uç listesi",
+    "url": "/admin-api/uclar/"
+   },
+   {
+    "title": "Ziyaretçi raporları",
+    "url": "/admin-api/ziyaretci-raporlari/"
+   },
+   {
+    "title": "Ödeme bildirimi",
+    "url": "/admin-api/odeme-bildirimi/"
+   }
+  ]
+ },
+ {
+  "title": "Örnek kod",
+  "collapsed": true,
+  "items": [
+   {
+    "title": "Python istemci",
+    "url": "/examples/python/tsoft_client/"
+   },
+   {
+    "title": "Panel girişi (SMS)",
+    "url": "/examples/python/panel_login/"
+   },
+   {
+    "title": "Üye ekleme",
+    "url": "/examples/python/add_customer/"
+   },
+   {
+    "title": "Grup fiyatı",
+    "url": "/examples/python/check_group_price/"
+   },
+   {
+    "title": "Ortam değişkenleri",
+    "url": "/examples/python/env/"
+   },
+   {
+    "title": "Apps Script",
+    "url": "/examples/apps-script/code/"
+   }
+  ]
+ },
+ {
+  "title": "Eski tema blokları",
+  "collapsed": true,
+  "items": [
+   {
+    "title": "Üst blok",
+    "url": "/theme/bloklar/ust/"
+   },
+   {
+    "title": "Alt blok",
+    "url": "/theme/bloklar/alt/"
+   },
+   {
+    "title": "Yeni ürünler",
+    "url": "/theme/bloklar/yeni-urunler/"
+   },
+   {
+    "title": "Kategori menüsü",
+    "url": "/theme/bloklar/kategori-menusu/"
+   },
+   {
+    "title": "Kategori listesi",
+    "url": "/theme/bloklar/kategori-listesi/"
+   },
+   {
+    "title": "Ana sayfa banner",
+    "url": "/theme/bloklar/home-banner/"
+   },
+   {
+    "title": "Ana sayfa indirim",
+    "url": "/theme/bloklar/home-sale/"
+   },
+   {
+    "title": "Haberler",
+    "url": "/theme/bloklar/haberler/"
+   },
+   {
+    "title": "Benzer ürünler",
+    "url": "/theme/bloklar/benzer-urunler/"
+   },
+   {
+    "title": "Model listesi",
+    "url": "/theme/bloklar/model-listesi/"
+   },
+   {
+    "title": "Marka listesi",
+    "url": "/theme/bloklar/marka-listesi/"
+   },
+   {
+    "title": "Parça toplama sihirbazı",
+    "url": "/theme/bloklar/parca-toplama-sihirbazi/"
+   },
+   {
+    "title": "Tedarikçi listesi",
+    "url": "/theme/bloklar/tedarikci-listesi/"
+   },
+   {
+    "title": "Fırsat ürünleri",
+    "url": "/theme/bloklar/firsat-urunleri/"
+   },
+   {
+    "title": "Ayın yazarı",
+    "url": "/theme/bloklar/ayin-yazari/"
+   },
+   {
+    "title": "Gelecek fırsatlar",
+    "url": "/theme/bloklar/gelecek-firsat-urun-listesi/"
+   },
+   {
+    "title": "SSS",
+    "url": "/theme/bloklar/sss/"
+   },
+   {
+    "title": "Görsel vitrin",
+    "url": "/theme/bloklar/gorsel-vitrin/"
+   }
+  ]
+ },
+ {
+  "title": "Eski tema değişkenleri",
+  "collapsed": true,
+  "items": [
+   {
+    "title": "Ürün değişkenleri",
+    "url": "/theme/degiskenler/tsoft-product-varriables/"
+   },
+   {
+    "title": "Sayfa linkleri",
+    "url": "/theme/degiskenler/tsoft-header-page-links-varriable/"
+   },
+   {
+    "title": "Üst sekmeler",
+    "url": "/theme/degiskenler/tsoft-header-tabs-varriable/"
+   },
+   {
+    "title": "Alt menü",
+    "url": "/theme/degiskenler/tsoft-footer-menu-varriables/"
+   },
+   {
+    "title": "Sol ve sağ kategori",
+    "url": "/theme/degiskenler/tsoft-left-right-category-varriables/"
+   }
+  ]
+ },
+ {
+  "title": "Eski tema şablonları",
+  "collapsed": true,
+  "items": [
+   {
+    "title": "Bayi hesabı koşulu",
+    "url": "/theme/snippets/bayi-mi-degil-mi/"
+   },
+   {
+    "title": "Bayi paneli",
+    "url": "/theme/orta/user_bayipanel/"
+   },
+   {
+    "title": "Bayi giriş plasiyer",
+    "url": "/theme/orta/user_bayigirisplasiyer/"
+   },
+   {
+    "title": "V4 şablon",
+    "url": "/theme/orta/user_v4tpl/"
+   },
+   {
+    "title": "Tasarım yeni menü",
+    "url": "/theme/UstAlt/user_tasarimyenimenu/"
+   }
+  ]
+ }
+]

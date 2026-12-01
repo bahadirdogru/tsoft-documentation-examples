@@ -1,7 +1,4 @@
----
-title: TrackingCode
-url: https://tsoft.bahadirdogru.com/rest/trackingcode/
----
+<!-- TrackingCode · https://tsoft.bahadirdogru.com/rest/trackingcode/ -->
 
 # TrackingCode
 

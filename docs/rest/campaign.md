@@ -1,7 +1,4 @@
----
-title: Campaign
-url: https://tsoft.bahadirdogru.com/rest/campaign/
----
+<!-- Campaign · https://tsoft.bahadirdogru.com/rest/campaign/ -->
 
 # Campaign
 

@@ -1,7 +1,4 @@
----
-title: Genel bakış
-url: https://tsoft.bahadirdogru.com/admin-api/
----
+<!-- Genel bakış · https://tsoft.bahadirdogru.com/admin-api/ -->
 
 # Admin API v3
 

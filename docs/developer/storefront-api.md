@@ -1,7 +1,4 @@
----
-title: Storefront API
-url: https://tsoft.bahadirdogru.com/developer/storefront-api/
----
+<!-- Storefront API · https://tsoft.bahadirdogru.com/developer/storefront-api/ -->
 
 # Storefront API
 
