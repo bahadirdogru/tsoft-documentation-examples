@@ -1,0 +1,584 @@
+{% from 'layout/components/macros.twig' import register_input_attributes %}
+
+{#
+    Bayilik Başvuru Formu (Wizard) — Bayi Kayıt section örneği
+    Adım 1: Temel ve iletişim bilgileri (tümü zorunlu)
+    Adım 2: Satış kanalı (Okul / İnternet / Mağaza)
+    Adım 3: Mevcut bayilikler
+    Adım 4: Şifre, iletişim izinleri ve sözleşmeler (tümü zorunlu)
+
+    Satış kanalı ve mevcut bayilikler, panelde Ayarlar > Üye Hesapları >
+    Üye Bilgi Alan Yönetimi > Bayi Kayıt formuna eklenen Ek Alanlara yazılır:
+      field6 = Okula Satış Yapar      (Metin Kutusu) seçilirse "Evet"
+      field7 = İnternette Satış Yapar (Metin Kutusu) seçilirse "Evet"
+      field5 = Mağazadan Satış Yapar  (Metin Kutusu) seçilirse "Evet"
+      field4 = Diğer Bayilikleri      (Metin Alanı)
+    Kanallar metin alanıdır: panel kartı onay kutusu tipindeki Ek Alanları
+    değer boş olsa da işaretli gösterdiği için. Seçilmeyen kanal gönderilmez.
+    REST1'de Field6, Field7, Field5, Field4.
+    Panel üye kartında başlıklar Alan6/Alan7/Alan5/Alan4 olarak görünür.
+#}
+
+{% set STEP1_KEYS = [
+    {'KEY': 'name',            'SIZE': 6,  'GROUP': 'basic'},
+    {'KEY': 'surname',         'SIZE': 6,  'GROUP': 'basic'},
+    {'KEY': 'company',         'SIZE': 12, 'GROUP': 'basic'},
+    {'KEY': 'tax_office',      'SIZE': 6,  'GROUP': 'basic'},
+    {'KEY': 'tax_number',      'SIZE': 6,  'GROUP': 'basic'},
+    {'KEY': 'identity_number', 'SIZE': 12, 'GROUP': 'basic'},
+    {'KEY': 'mobile_phone',    'SIZE': 6,  'GROUP': 'contact'},
+    {'KEY': 'office_phone',    'SIZE': 6,  'GROUP': 'contact'},
+    {'KEY': 'email',           'SIZE': 12, 'GROUP': 'contact'},
+    {'KEY': 'city_code',       'SIZE': 4,  'GROUP': 'contact'},
+    {'KEY': 'town_code',       'SIZE': 4,  'GROUP': 'contact'},
+    {'KEY': 'post_code',       'SIZE': 4,  'GROUP': 'contact'},
+    {'KEY': 'address',         'SIZE': 12, 'GROUP': 'contact'}
+] %}
+{% set KNOWN_KEYS = ['name','surname','company','tax_office','tax_number','identity_number','mobile_phone','office_phone','email','city_code','town_code','address','password','nationality','birthdate','gender','home_phone','post_code','representative','mail_notify','sms_notify','phone_notify'] %}
+
+{# Satış kanalı alanları: anahtar → kart (sıra bu listeye göre) #}
+{% set CHANNEL_MAP = [
+    {'KEY': 'field6', 'CH': 0, 'VAL': 'Evet'},
+    {'KEY': 'field7', 'CH': 1, 'VAL': 'Evet'},
+    {'KEY': 'field5', 'CH': 2, 'VAL': 'Evet'}
+] %}
+{% set CHANNEL_KEYS = ['field6', 'field7', 'field5'] %}
+
+{# Ek alanları adımlara ayır #}
+{% set CHANNEL_FIELDS = [] %}
+{% set EXTRA_FIELDS = [] %}
+{% set NOTIFY_FIELDS = [] %}
+{% set PASSWORD_FIELD = null %}
+{% for LIST in CUSTOMER_FIELDS %}
+    {% set TITLE = t[LIST.KEY]|default(LIST.TITLE) %}
+    {% if LIST.KEY == 'mail_notify' or LIST.KEY == 'sms_notify' or LIST.KEY == 'phone_notify' %}
+        {% set LIST = LIST|merge({'CONTRACT_URL': LIST.KEY == 'mail_notify' ? EMAIL_CONTRACT_URL : LIST.KEY == 'sms_notify' ? SMS_CONTRACT_URL : PHONE_CONTRACT_URL }) %}
+        {% set NOTIFY_FIELDS = NOTIFY_FIELDS|merge([LIST]) %}
+    {% elseif LIST.INPUT_TYPE == 'password' %}
+        {% set PASSWORD_FIELD = LIST %}
+    {% elseif LIST.KEY not in KNOWN_KEYS and LIST.INPUT_TYPE not in ['label', 'title'] %}
+        {% if LIST.KEY in CHANNEL_KEYS %}
+            {# 2. adımda CHANNEL_MAP sırasıyla basılır #}
+        {% else %}
+            {% set EXTRA_FIELDS = EXTRA_FIELDS|merge([LIST]) %}
+        {% endif %}
+    {% endif %}
+{% endfor %}
+
+{% set CHANNEL_OPTIONS = [
+    {'TEXT': 'Okul',     'DESC': 'Okullara doğrudan satış', 'ICON': '<path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>'},
+    {'TEXT': 'İnternet', 'DESC': 'Web sitesi ve pazaryerleri', 'ICON': '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16zm2.95-8H5.07a7.99 7.99 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z"/>'},
+    {'TEXT': 'Mağaza',   'DESC': 'Fiziksel mağaza', 'ICON': '<path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/>'}
+] %}
+
+{% if IS_MEMBER_LOGGED_IN %}
+{% else %}
+<style>
+    .dd-wizard { --dd-c: var(--primary, #ff6000); max-width: 42rem; }
+    .dd-wizard .dd-steps { display: flex; align-items: flex-start; gap: 0; counter-reset: ddstep; }
+    .dd-wizard .dd-step { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: .4rem; position: relative; text-align: center; }
+    .dd-wizard .dd-step:not(:last-child)::after { content: ""; position: absolute; top: 17px; left: calc(50% + 22px); right: calc(-50% + 22px); height: 2px; background: #e5e7eb; transition: background .3s; }
+    .dd-wizard .dd-step.is-done:not(:last-child)::after { background: var(--dd-c); }
+    .dd-wizard .dd-step-dot { width: 36px; height: 36px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: .875rem; background: #f3f4f6; color: #9ca3af; border: 2px solid #e5e7eb; transition: all .3s; }
+    .dd-wizard .dd-step.is-active .dd-step-dot { background: #fff; color: var(--dd-c); border-color: var(--dd-c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--dd-c) 15%, transparent); }
+    .dd-wizard .dd-step.is-done .dd-step-dot { background: var(--dd-c); border-color: var(--dd-c); color: #fff; }
+    .dd-wizard .dd-step-label { font-size: .75rem; color: #9ca3af; line-height: 1.2; }
+    .dd-wizard .dd-step.is-active .dd-step-label, .dd-wizard .dd-step.is-done .dd-step-label { color: var(--body, #404040); font-weight: 600; }
+    .dd-wizard .dd-panel { display: none; }
+    .dd-wizard .dd-panel.is-active { display: flex; animation: ddFade .25s ease; }
+    @keyframes ddFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .dd-wizard .dd-section-title { font-size: .875rem; font-weight: 600; display: flex; align-items: center; gap: .5rem; }
+    .dd-wizard .dd-section-title::before { content: ""; width: 4px; height: 14px; border-radius: 2px; background: var(--dd-c); }
+    .dd-wizard .dd-invalid .form-control { border-color: #dc2626 !important; }
+    .dd-wizard .dd-error { color: #dc2626; font-size: .75rem; margin-top: .25rem; }
+    .dd-wizard .dd-channel { position: relative; display: block; cursor: pointer; }
+    .dd-wizard .dd-channel input { position: absolute; opacity: 0; pointer-events: none; }
+    .dd-wizard .dd-channel-card { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: 1.25rem .75rem; border: 2px solid #e5e7eb; border-radius: var(--radius, 14px); text-align: center; transition: all .2s; height: 100%; }
+    .dd-wizard .dd-channel-card svg { width: 34px; height: 34px; fill: #9ca3af; transition: fill .2s; }
+    .dd-wizard .dd-channel:hover .dd-channel-card { border-color: color-mix(in srgb, var(--dd-c) 50%, #e5e7eb); }
+    .dd-wizard .dd-channel input:checked + .dd-channel-card { border-color: var(--dd-c); background: color-mix(in srgb, var(--dd-c) 6%, #fff); }
+    .dd-wizard .dd-channel input:checked + .dd-channel-card svg { fill: var(--dd-c); }
+    .dd-wizard .dd-channel input:focus-visible + .dd-channel-card { outline: 2px solid var(--dd-c); outline-offset: 2px; }
+    .dd-wizard .dd-channel-check { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; border-radius: 9999px; border: 2px solid #d1d5db; background: #fff; display: flex; align-items: center; justify-content: center; transition: all .2s; }
+    .dd-wizard .dd-channel input:checked ~ .dd-channel-check { background: var(--dd-c); border-color: var(--dd-c); }
+    .dd-wizard .dd-channel-check svg { width: 12px; height: 12px; fill: #fff; }
+    .dd-wizard .dd-nav { display: flex; gap: .75rem; }
+    .dd-wizard .dd-nav .btn { flex: 1 1 0; }
+    .dd-wizard .dd-btn-back { background: #fff; border: 1px solid #e5e7eb; color: var(--body, #404040); }
+    .dd-wizard .dd-btn-back:hover { border-color: var(--dd-c); color: var(--dd-c); }
+    .dd-wizard .dd-note { background: color-mix(in srgb, var(--dd-c) 6%, #fff); border-radius: var(--radius, 14px); padding: .75rem 1rem; font-size: .75rem; color: #6b7280; }
+    @media (max-width: 480px) { .dd-wizard .dd-step-label { font-size: .65rem; } }
+</style>
+
+<div class="w-full mb-4 lg:mb-6 md:max-w-2xl mx-auto text-sm dd-wizard" id="dd-wizard-{{ BLOCK.ID }}">
+    <div class="w-full flex flex-wrap justify-center p-4 lg:p-8 bg-white rounded-custom gap-8">
+        <div class="w-full text-center flex flex-col gap-2">
+            <h4 class="text-center text-2xl font-semibold">Bayilik Başvuru Formu</h4>
+            <p class="text-gray-500 text-sm">Bayilik ağımıza katılmak için başvurunuzu adım adım tamamlayın.</p>
+        </div>
+
+        {# Adım göstergesi #}
+        <div class="w-full dd-steps" data-dd="steps">
+            <div class="dd-step is-active"><span class="dd-step-dot">1</span><span class="dd-step-label">Temel Bilgiler</span></div>
+            <div class="dd-step"><span class="dd-step-dot">2</span><span class="dd-step-label">Satış Kanalı</span></div>
+            <div class="dd-step"><span class="dd-step-dot">3</span><span class="dd-step-label">Mevcut Bayilikler</span></div>
+            <div class="dd-step"><span class="dd-step-dot">4</span><span class="dd-step-label">Şifre ve Onay</span></div>
+        </div>
+
+        <form class="w-full flex flex-col gap-6 bg-white rounded-custom" action="#" method="POST" novalidate autocomplete="off" data-toggle="register" id="dd-form-{{ BLOCK.ID }}">
+            <input type="hidden" name="UyeGrupId" value="-1" id="UyeGrupId">
+
+            {# ───────── ADIM 1: Temel ve iletişim bilgileri ───────── #}
+            <div class="dd-panel is-active flex-col gap-6" data-dd-panel="1">
+                {% for GROUP in ['basic', 'contact'] %}
+                    <div class="flex flex-col gap-4">
+                        <div class="dd-section-title">{{ GROUP == 'basic' ? 'Temel Bilgiler' : 'İletişim Bilgileri' }}</div>
+                        <div class="w-full grid grid-cols-12 gap-4">
+                            {% for ITEM in STEP1_KEYS %}
+                                {% if ITEM.GROUP == GROUP %}
+                                    {% for FIELD in CUSTOMER_FIELDS %}
+                                        {% if FIELD.KEY == ITEM.KEY %}
+                                            {% set LIST = FIELD|merge({'IS_REQUIRED': true}) %}
+                                            {% set TITLE = t[LIST.KEY]|default(LIST.TITLE) %}
+                                            {% set VALIDATE = LIST.KEY == 'identity_number' ? 'tckn' : LIST.KEY == 'tax_number' ? 'vkn' : LIST.KEY == 'post_code' ? 'postcode' : LIST.INPUT_TYPE == 'tel' ? 'phone' : LIST.INPUT_TYPE == 'email' ? 'email' : '' %}
+                                            <div class="col-span-12 sm:col-span-{{ ITEM.SIZE }} form-item" data-dd-field>
+                                                <div class="relative">
+                                                    {% if LIST.INPUT_TYPE == 'textarea' %}
+                                                        <textarea id="{{ LIST.KEY }}-{{ BLOCK.ID }}"
+                                                            class="form-control required"
+                                                            placeholder="{{ TITLE }}" data-placeholder
+                                                            data-dd-required data-dd-label="{{ TITLE }}"
+                                                            {{ register_input_attributes(LIST) }}></textarea>
+                                                    {% else %}
+                                                        <input id="{{ LIST.KEY }}-{{ BLOCK.ID }}"
+                                                            class="form-control required"
+                                                            placeholder="{{ TITLE }}" data-placeholder
+                                                            data-dd-required data-dd-label="{{ TITLE }}"
+                                                            {% if VALIDATE %}data-dd-validate="{{ VALIDATE }}"{% endif %}
+                                                            {% if LIST.KEY == 'tax_number' %}inputmode="numeric" maxlength="11"{% endif %}
+                                                            {% if LIST.KEY == 'identity_number' %}inputmode="numeric"{% endif %}
+                                                            {% if LIST.KEY == 'post_code' %}inputmode="numeric" maxlength="5"{% endif %}
+                                                            {{ register_input_attributes(LIST) }}>
+                                                    {% endif %}
+                                                    <label for="{{ LIST.KEY }}-{{ BLOCK.ID }}" class="form-label">
+                                                        {{ TITLE }}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        {% endif %}
+                                    {% endfor %}
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+                <div class="dd-note">Bayilik başvurusu yalnızca T.C. vatandaşları tarafından yapılabilir. Şahıs şirketlerinde vergi numarası alanına T.C. kimlik numaranızı yazabilirsiniz.</div>
+            </div>
+
+            {# ───────── ADIM 2: Satış kanalı ───────── #}
+            <div class="dd-panel flex-col gap-4" data-dd-panel="2">
+                <div class="flex flex-col gap-1">
+                    <div class="dd-section-title">Satış Kanalınız</div>
+                    <div class="text-xs text-gray-500">Ürünleri hangi kanallardan satıyorsunuz? Birden fazla seçebilirsiniz.</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" data-dd-group="channel" data-dd-label="Satış kanalı">
+                    {% set CH_FOUND = 0 %}
+                    {% for MAP in CHANNEL_MAP %}
+                        {% for LIST in CUSTOMER_FIELDS %}
+                            {% if LIST.KEY == MAP.KEY %}
+                                {% set CH_FOUND = CH_FOUND + 1 %}
+                                {% set CH = CHANNEL_OPTIONS[MAP.CH] %}
+                                {% set TITLE = t[LIST.KEY]|default(LIST.TITLE) %}
+                                <label class="dd-channel" for="{{ LIST.KEY }}-{{ BLOCK.ID }}">
+                                    <input type="checkbox" id="{{ LIST.KEY }}-{{ BLOCK.ID }}" value="{{ MAP.VAL }}" data-dd-channel {{ register_input_attributes(LIST) }}>
+                                    <span class="dd-channel-card">
+                                        <svg viewBox="0 0 24 24">{{ CH.ICON|raw }}</svg>
+                                        <span class="font-semibold">{{ CH.TEXT }}</span>
+                                        <span class="text-xs text-gray-500">{{ CH.DESC }}</span>
+                                    </span>
+                                    <span class="dd-channel-check"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span>
+                                </label>
+                            {% endif %}
+                        {% endfor %}
+                    {% endfor %}
+                    {% if CH_FOUND == 0 %}
+                        <div class="dd-note sm:col-span-3">Satış kanalı alanları bayi kayıt formuna eklenmemiş (panel: Üye Bilgi Alan Yönetimi &gt; Bayi Kayıt).</div>
+                    {% endif %}
+                </div>
+                <div class="dd-error hidden" data-dd-group-error="channel">Lütfen en az bir satış kanalı seçin.</div>
+            </div>
+
+            {# ───────── ADIM 3: Mevcut bayilikler ───────── #}
+            <div class="dd-panel flex-col gap-4" data-dd-panel="3">
+                <div class="flex flex-col gap-1">
+                    <div class="dd-section-title">Mevcut Bayilikleriniz</div>
+                    <div class="text-xs text-gray-500">Bayiliğini yaptığınız firmaları ve markaları yazın. Yoksa boş bırakabilirsiniz.</div>
+                </div>
+                <div class="w-full grid grid-cols-12 gap-4">
+                    {% if EXTRA_FIELDS|length %}
+                        {% for LIST in EXTRA_FIELDS %}
+                            {% set TITLE = t[LIST.KEY]|default(LIST.TITLE) %}
+                            <div class="col-span-12 form-item" data-dd-field>
+                                <div class="relative">
+                                    {% if LIST.INPUT_TYPE == 'textarea' %}
+                                        <textarea id="{{ LIST.KEY }}-{{ BLOCK.ID }}" class="form-control {% if LIST.IS_REQUIRED %}required{% endif %}" rows="5"
+                                            placeholder="{{ TITLE }}" data-placeholder data-dd-label="{{ TITLE }}" {% if LIST.IS_REQUIRED %}data-dd-required{% endif %}
+                                            {{ register_input_attributes(LIST) }}></textarea>
+                                    {% elseif LIST.INPUT_TYPE == 'select' %}
+                                        <select id="{{ LIST.KEY }}-{{ BLOCK.ID }}" class="form-control {% if LIST.IS_REQUIRED %}required{% endif %}" data-placeholder data-dd-label="{{ TITLE }}" {% if LIST.IS_REQUIRED %}data-dd-required{% endif %}
+                                            {{ register_input_attributes(LIST) }}>
+                                            <option value="">{{ t.choose }}</option>
+                                            {% for OPTION in LIST.OPTIONS %}<option value="{{ OPTION }}">{{ OPTION }}</option>{% endfor %}
+                                        </select>
+                                    {% else %}
+                                        <input id="{{ LIST.KEY }}-{{ BLOCK.ID }}" class="form-control {% if LIST.IS_REQUIRED %}required{% endif %}"
+                                            placeholder="{{ TITLE }}" data-placeholder data-dd-label="{{ TITLE }}" {% if LIST.IS_REQUIRED %}data-dd-required{% endif %}
+                                            {{ register_input_attributes(LIST) }}>
+                                    {% endif %}
+                                    <label for="{{ LIST.KEY }}-{{ BLOCK.ID }}" class="form-label">{{ TITLE }}</label>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+
+            {# ───────── ADIM 4: Şifre, izinler ve sözleşmeler ───────── #}
+            <div class="dd-panel flex-col gap-6" data-dd-panel="4">
+                {% if PASSWORD_FIELD %}
+                    {% set LIST = PASSWORD_FIELD|merge({'IS_REQUIRED': true}) %}
+                    {% set TITLE = t[LIST.KEY]|default(LIST.TITLE) %}
+                    <div class="flex flex-col gap-4">
+                        <div class="dd-section-title">Şifre Oluşturun</div>
+                        <div class="flex flex-col gap-2" data-dd-field>
+                            <div class="form-group">
+                                <div class="form-item">
+                                    <div class="relative">
+                                        <input id="password-{{ BLOCK.ID }}"
+                                            class="form-control required"
+                                            placeholder="{{ TITLE }}" data-placeholder
+                                            data-dd-required data-dd-validate="password" data-dd-label="{{ TITLE }}"
+                                            data-selector="#pass-difficulty-{{ BLOCK.ID }}"
+                                            {{ register_input_attributes(LIST) }}>
+                                        <label for="password-{{ BLOCK.ID }}" class="form-label">{{ TITLE }}</label>
+                                    </div>
+                                </div>
+                                <span id="password-{{ BLOCK.ID }}-toggle" class="form-append cursor-pointer"
+                                    data-selector="#password-{{ BLOCK.ID }}"
+                                    data-toggle="password-toggle">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+                                        <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div id="pass-difficulty-{{ BLOCK.ID }}" class="flex items-center gap-4 hidden">
+                                <span class="shrink-0 text-xs font-semibold" data-toggle="password-difficulty-title"></span>
+                                <div class="flex flex-1 h-1.5 bg-slate-100 rounded-md overflow-hidden">
+                                    <div class="h-full w-0 transition-all ease-in-out delay-150 duration-300" data-toggle="password-difficulty-progressbar"></div>
+                                </div>
+                            </div>
+                            <div class="text-xs text-gray-500">{{ t.password_difficulty_desc|raw }}</div>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <div class="flex flex-col gap-3">
+                    <div class="dd-section-title">İzinler ve Sözleşmeler</div>
+                    <div class="text-xs text-gray-500">Bayilik süreçlerinin yürütülebilmesi için aşağıdaki izin ve onayların tamamı zorunludur.</div>
+
+                    {% if NOTIFY_FIELDS|length %}
+                        {% if UNIFY_APPROVAL_PERMISSIONS %}
+                            <div class="form-item" data-dd-field>
+                                <div class="relative flex">
+                                    <input id="notifys-{{ BLOCK.ID }}" type="checkbox" name="notifys" value="1" class="form-control required" data-dd-required data-dd-label="İletişim izinleri">
+                                    <label for="notifys-{{ BLOCK.ID }}" id="notifys-{{ BLOCK.ID }}-label">
+                                        <span class="input-checkbox"></span>
+                                        <div class="text-xs text-gray-500">
+                                            {% set UNIFIED_FIELD %}
+                                                {% for LIST in NOTIFY_FIELDS %}
+                                                    <input type="hidden" name="{{ LIST.KEY }}">
+                                                    <span class="text-body hover:underline" data-url="{{ LIST.CONTRACT_URL }}" data-toggle="popup">{{ t[LIST.KEY] }}</span>
+                                                    {% if not loop.last %}<span>, </span>{% endif %}
+                                                {% endfor %}
+                                            {% endset %}
+                                            {{ t.unified_notifiy_desc|replace({"%UNIFIED_FIELD%": UNIFIED_FIELD})|raw }}
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        {% else %}
+                            <div class="grid grid-cols-3 gap-2">
+                                {% for LIST in NOTIFY_FIELDS %}
+                                    <div class="form-item" data-dd-field>
+                                        <div class="relative flex">
+                                            <input id="{{ LIST.KEY }}-{{ BLOCK.ID }}" type="checkbox" name="{{ LIST.KEY }}" value="1" class="form-control required" data-dd-required data-dd-label="{{ t[LIST.KEY] }} izni">
+                                            <label for="{{ LIST.KEY }}-{{ BLOCK.ID }}" id="{{ LIST.KEY }}-{{ BLOCK.ID }}-label">
+                                                <span class="input-checkbox"></span>
+                                                <div class="text-xs">
+                                                    <span class="text-body hover:underline" data-url="{{ LIST.CONTRACT_URL }}" data-toggle="popup">{{ t[LIST.KEY] }}</span>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endif %}
+
+                    {% if DISPLAY_PRIVACY %}
+                        <div class="form-item" data-dd-field>
+                            <div class="relative flex">
+                                <input id="privacy-{{ BLOCK.ID }}" type="checkbox" name="privacy" value="1" class="form-control required" data-dd-required data-dd-label="Üyelik sözleşmesi">
+                                <label for="privacy-{{ BLOCK.ID }}" id="privacy-{{ BLOCK.ID }}-label">
+                                    <span class="input-checkbox"></span>
+                                    <div class="text-xs text-gray-500">
+                                        {% set PRIVACY_LINK = "<span class='text-body hover:underline' data-url='#{ MEMBERSHIP_URL }' data-toggle='popup'>#{t.privacy_membership_link}</span>" %}
+                                        {{ t.privacy_membership_desc|replace({"%PRIVACY_LINK%": PRIVACY_LINK})|raw }}
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {% if DISPLAY_KVKK %}
+                        <div class="form-item" data-dd-field>
+                            <div class="relative flex">
+                                <input id="kvkk-{{ BLOCK.ID }}" type="checkbox" name="kvkk" value="1" class="form-control required" data-dd-required data-dd-label="KVKK sözleşmesi">
+                                <label for="kvkk-{{ BLOCK.ID }}" id="kvkk-{{ BLOCK.ID }}-label">
+                                    <span class="input-checkbox"></span>
+                                    <div class="text-xs text-gray-500">
+                                        {% set KVKK_LINK = "<span class='text-body hover:underline' data-url='#{ KVKK_URL }' data-toggle='popup'>#{t.kvkk_link}</span>" %}
+                                        {{ t.kvkk_desc|replace({"%KVKK_LINK%": KVKK_LINK})|raw }}
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <template data-toggle="captcha" data-key="vendor_register"></template>
+            </div>
+
+            {# Gezinme #}
+            <div class="dd-nav">
+                <button type="button" class="btn dd-btn-back font-bold hidden" data-dd="prev">Geri</button>
+                <button type="button" class="btn btn-primary font-bold" data-dd="next">Devam Et</button>
+                <button id="vendor-register-btn-{{ BLOCK.ID }}" type="submit" class="btn btn-primary font-bold hidden" data-dd="submit">
+                    Başvuruyu Gönder
+                </button>
+            </div>
+        </form>
+
+        <div class="w-full flex justify-center">
+            <span class="[&.active]:hidden">
+                {{ t.vendor_login_desc_1 }}
+                <a id="tab-login-btn-{{ BLOCK.ID }}"
+                    class="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+                    href="{{ url(21,'page') }}">
+                    <span>{{ t.vendor_login_desc_2 }}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/>
+                    </svg>
+                </a>
+            </span>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var root = document.getElementById('dd-wizard-{{ BLOCK.ID }}');
+    if (!root || root.dataset.ddReady) return;
+    root.dataset.ddReady = '1';
+
+    var form = root.querySelector('form');
+    var panels = [].slice.call(root.querySelectorAll('[data-dd-panel]'));
+    var steps = [].slice.call(root.querySelectorAll('.dd-step'));
+    var btnPrev = root.querySelector('[data-dd="prev"]');
+    var btnNext = root.querySelector('[data-dd="next"]');
+    var btnSubmit = root.querySelector('[data-dd="submit"]');
+    var current = 0;
+
+    function digits(v) { return (v || '').replace(/\D/g, ''); }
+
+    function isTCKN(v) {
+        if (!/^[1-9][0-9]{10}$/.test(v)) return false;
+        var d = v.split('').map(Number);
+        var odd = d[0] + d[2] + d[4] + d[6] + d[8];
+        var even = d[1] + d[3] + d[5] + d[7];
+        var c10 = ((odd * 7 - even) % 10 + 10) % 10;
+        if (c10 !== d[9]) return false;
+        var sum = 0;
+        for (var i = 0; i < 10; i++) sum += d[i];
+        return sum % 10 === d[10];
+    }
+
+    function isVKN(v) {
+        if (!/^[0-9]{10}$/.test(v)) return false;
+        var d = v.split('').map(Number), sum = 0;
+        for (var i = 0; i < 9; i++) {
+            var tmp = (d[i] + (9 - i)) % 10;
+            var val = (tmp * Math.pow(2, 9 - i)) % 9;
+            if (tmp !== 0 && val === 0) val = 9;
+            sum += val;
+        }
+        return (10 - (sum % 10)) % 10 === d[9];
+    }
+
+    var rules = {
+        tckn: function (v) { return isTCKN(digits(v)) ? '' : 'Geçerli bir T.C. kimlik numarası girin.'; },
+        vkn: function (v) {
+            var n = digits(v);
+            if (n.length === 10) return isVKN(n) ? '' : 'Geçerli bir vergi numarası girin.';
+            if (n.length === 11) return isTCKN(n) ? '' : 'Şahıs şirketleri için geçerli bir T.C. kimlik numarası girin.';
+            return 'Vergi numarası 10 haneli olmalıdır (şahıs şirketlerinde 11 haneli T.C. kimlik no).';
+        },
+        postcode: function (v) { return /^[0-9]{5}$/.test(digits(v)) ? '' : 'Posta kodu 5 haneli olmalıdır.'; },
+        phone: function (v) { return digits(v).length >= 10 ? '' : 'Geçerli bir telefon numarası girin.'; },
+        email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Geçerli bir e-posta adresi girin.'; },
+        password: function (v) {
+            return (v.length >= 8 && /[A-ZÇĞİÖŞÜ]/.test(v) && /[a-zçğıöşü]/.test(v) && /[0-9]/.test(v) && /[.#?!@$%^&*\-]/.test(v))
+                ? '' : 'Şifre en az 8 karakter olmalı; büyük harf, küçük harf, rakam ve özel karakter içermelidir.';
+        }
+    };
+
+    function fieldBox(el) { return el.closest('[data-dd-field]') || el.closest('.form-item') || el.parentNode; }
+
+    function setError(el, msg) {
+        var box = fieldBox(el);
+        var err = box.querySelector(':scope > .dd-error');
+        if (msg) {
+            box.classList.add('dd-invalid');
+            if (!err) { err = document.createElement('div'); err.className = 'dd-error'; box.appendChild(err); }
+            err.textContent = msg;
+        } else {
+            box.classList.remove('dd-invalid');
+            if (err) err.remove();
+        }
+        return !msg;
+    }
+
+    function checkField(el) {
+        var label = el.getAttribute('data-dd-label') || 'Bu alan';
+        if (el.type === 'checkbox') {
+            return setError(el, el.hasAttribute('data-dd-required') && !el.checked ? label + ' onayı zorunludur.' : '');
+        }
+        var v = (el.value || '').trim();
+        if (el.hasAttribute('data-dd-required') && !v) {
+            // il/ilçe gibi alanlarda gizli kod alanını da kontrol et
+            return setError(el, label + ' zorunludur.');
+        }
+        var rule = rules[el.getAttribute('data-dd-validate')];
+        return setError(el, v && rule ? rule(el.value) : '');
+    }
+
+    function validateStep(i) {
+        var ok = true, first = null;
+        var panel = panels[i];
+        panel.querySelectorAll('[data-dd-required], [data-dd-validate]').forEach(function (el) {
+            if (!checkField(el)) { ok = false; first = first || el; }
+        });
+        panel.querySelectorAll('[data-dd-group]').forEach(function (g) {
+            var name = g.getAttribute('data-dd-group');
+            if (!g.querySelector('input')) return;
+            var any = g.querySelector('input:checked');
+            var err = panel.querySelector('[data-dd-group-error="' + name + '"]');
+            if (err) err.classList.toggle('hidden', !!any);
+            if (!any) { ok = false; first = first || g.querySelector('input'); }
+        });
+        if (first) {
+            var box = fieldBox(first);
+            (box || first).scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (first.type !== 'checkbox' && first.focus) setTimeout(function () { first.focus({ preventScroll: true }); }, 250);
+        }
+        return ok;
+    }
+
+    function show(i) {
+        current = i;
+        panels.forEach(function (p, k) { p.classList.toggle('is-active', k === i); });
+        steps.forEach(function (s, k) {
+            s.classList.toggle('is-active', k === i);
+            s.classList.toggle('is-done', k < i);
+            s.querySelector('.dd-step-dot').innerHTML = k < i
+                ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>'
+                : String(k + 1);
+        });
+        var last = i === panels.length - 1;
+        btnPrev.classList.toggle('hidden', i === 0);
+        btnNext.classList.toggle('hidden', last);
+        btnSubmit.classList.toggle('hidden', !last);
+        root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    btnNext.addEventListener('click', function () {
+        if (validateStep(current)) show(current + 1);
+    });
+    btnPrev.addEventListener('click', function () { show(current - 1); });
+
+    // Tamamlanan adımlara göstergeden geri dönülebilir
+    steps.forEach(function (s, k) {
+        s.style.cursor = 'pointer';
+        s.addEventListener('click', function () {
+            if (k < current) show(k);
+            else if (k === current + 1 && validateStep(current)) show(k);
+        });
+    });
+
+    // Son adımdan önce Enter formu göndermesin, sonraki adıma geçsin
+    form.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && current < panels.length - 1) {
+            e.preventDefault();
+            btnNext.click();
+        }
+    });
+
+    // Gönderimden önce tüm adımları doğrula (temanın kayıt işleyicisinden önce çalışır)
+    function guard(e) {
+        if (current !== panels.length - 1) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+        for (var i = 0; i < panels.length; i++) {
+            if (!validateStep(i)) {
+                e.preventDefault(); e.stopImmediatePropagation();
+                if (i !== current) { show(i); validateStep(i); }
+                return;
+            }
+        }
+    }
+    form.addEventListener('submit', guard, true);
+    btnSubmit.addEventListener('click', guard, true);
+
+    // Alan düzeltildikçe hatayı kaldır
+    form.addEventListener('input', function (e) {
+        if (fieldBox(e.target) && fieldBox(e.target).classList.contains('dd-invalid')) checkField(e.target);
+    });
+    // Seçilmeyen kanal kartı hiç gönderilmesin: name yalnızca seçiliyken bulunur
+    function syncChannel(cb) {
+        if (cb.dataset.ddName === undefined) cb.dataset.ddName = cb.getAttribute('name') || '';
+        if (cb.checked) cb.setAttribute('name', cb.dataset.ddName);
+        else cb.removeAttribute('name');
+    }
+    form.querySelectorAll('[data-dd-channel]').forEach(syncChannel);
+
+    form.addEventListener('change', function (e) {
+        var el = e.target;
+        if (el.hasAttribute && el.hasAttribute('data-dd-channel')) syncChannel(el);
+        if (el.matches('[data-dd-required], [data-dd-validate]') && fieldBox(el).classList.contains('dd-invalid')) checkField(el);
+        var g = el.closest('[data-dd-group]');
+        if (g && g.querySelector('input:checked')) {
+            var err = form.querySelector('[data-dd-group-error="' + g.getAttribute('data-dd-group') + '"]');
+            if (err) err.classList.add('hidden');
+        }
+    });
+
+    // Sadece rakam girilen alanlar
+    form.querySelectorAll('[data-dd-validate="tckn"], [data-dd-validate="vkn"], [data-dd-validate="postcode"]').forEach(function (el) {
+        var max = el.getAttribute('data-dd-validate') === 'postcode' ? 5 : 11;
+        el.addEventListener('input', function () {
+            var d = digits(el.value).slice(0, max);
+            if (el.value !== d) el.value = d;
+        });
+    });
+})();
+</script>
+{% endif %}

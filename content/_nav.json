@@ -20,6 +20,7 @@
     "title": "Tema",
     "items": [
       "developer/tema.md",
+      "developer/uye-ek-alanlari.md",
       "theme/README.md"
     ]
   },
@@ -123,6 +124,12 @@
         "title": "Apps Script",
         "description": "",
         "lang": "js"
+      },
+      {
+        "path": "examples/twig/bayi-kayit-wizard.twig",
+        "title": "Bayi kayıt sihirbazı (Twig)",
+        "description": "",
+        "lang": "twig"
       }
     ]
   },
