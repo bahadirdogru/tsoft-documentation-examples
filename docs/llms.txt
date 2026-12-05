@@ -25,6 +25,7 @@
 ## Tema
 
 - [Tema motoru (Twig)](https://tsoft.bahadirdogru.com/developer/tema.md): Twig section, snippet, Tailwind, JS global’leri, CLI
+- [Üye ek alanları ve bayi kaydı](https://tsoft.bahadirdogru.com/developer/uye-ek-alanlari.md): Ek alanlar (Field1–15) ile özel veri alanları (meta) arasındaki fark, kayıt formundan ne yazılır, kayıt JS'inin davranışı
 - [Eski tema (Smarty)](https://tsoft.bahadirdogru.com/theme.md): Smarty sözdizimi, blok değişkenleri, ürün alanları, blok kataloğu
 
 ## REST1
@@ -80,6 +81,7 @@
 - [Uç listesi](https://tsoft.bahadirdogru.com/admin-api/uclar.md): 357 uç ve 35 kimlikli yol, gruplarına göre
 - [Ziyaretçi raporları](https://tsoft.bahadirdogru.com/admin-api/ziyaretci-raporlari.md): analytics/report/visitor uçları: dönem, sorgu, cevap alanları, geçerli değerler
 - [Ödeme bildirimi](https://tsoft.bahadirdogru.com/admin-api/odeme-bildirimi.md): Uçtan uca örnek: gövde, doğrulama, bilinen sorunlar
+- [Bildirim şablonları](https://tsoft.bahadirdogru.com/admin-api/bildirim-sablonlari.md): E-posta şablonlarını okuma ve yazma, değişkenler, koşullu blok, yönetici alıcısı, bilinen sınırlar
 
 ## Örnek kod
 
@@ -89,6 +91,7 @@
 - [Grup fiyatı](https://tsoft.bahadirdogru.com/examples/python/check_group_price.py)
 - [Ortam değişkenleri](https://tsoft.bahadirdogru.com/examples/python/.env.example)
 - [Apps Script](https://tsoft.bahadirdogru.com/examples/apps-script/Code.gs)
+- [Bayi kayıt sihirbazı (Twig)](https://tsoft.bahadirdogru.com/examples/twig/bayi-kayit-wizard.twig)
 
 ## Eski tema blokları
 

@@ -1,0 +1,203 @@
+---
+layout: "docs"
+raw: true
+title: "Bildirim şablonları"
+description: "E-posta şablonlarını okuma ve yazma, değişkenler, koşullu blok, yönetici alıcısı, bilinen sınırlar"
+markdown_url: "/admin-api/bildirim-sablonlari.md"
+edit_url: "https://github.com/bahadirdogru/tsoft-documentation-examples/edit/main/content/admin-api/bildirim-sablonlari.md"
+---
+<nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> <span>/</span> <a href="/admin-api/">Admin API v3</a></nav>
+<article class="prose">
+<h1 id="bildirim-şablonları"><a class="anchor" href="#bildirim-şablonları" aria-hidden="true">#</a>Bildirim şablonları</h1>
+<p>Panel ekranı: Ayarlar → Bildirimler → <strong>Sms ve E-Posta Şablonları</strong> (<code>/setting/email/notifications</code>). Panel <code>v5.0.331</code>, deneme 5 Aralık 2026. Bu sayfa canlı bir mağazada yaklaşık 50 şablon API üzerinden yeniden yazılırken görülenleri özetler. Genel kurallar <a href="/admin-api/">Admin API v3</a> sayfasındadır.</p>
+<h2 id="özet"><a class="anchor" href="#özet" aria-hidden="true">#</a>Özet</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>İş</th>
+<th>Çağrı</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Liste</td>
+<td><code>GET /api/v3/admin/configuration/notification/templates?page=N</code></td>
+</tr>
+<tr>
+<td>Tek şablon (içerikle)</td>
+<td><code>GET /api/v3/admin/configuration/notification/templates/{id}?filter[language]=tr&amp;include=sms,email</code></td>
+</tr>
+<tr>
+<td>E-posta içeriğini güncelle</td>
+<td><code>PUT /api/v3/admin/configuration/notification/templates/email/{emailId}</code></td>
+</tr>
+<tr>
+<td>E-posta içeriği oluştur</td>
+<td><code>POST /api/v3/admin/configuration/notification/templates/{code}/email</code></td>
+</tr>
+<tr>
+<td>Gönderim geçmişi (ekran)</td>
+<td><code>/setting/notification-log</code></td>
+</tr>
+</tbody></table></div>
+<p>Başlıklar her panel uçundaki gibidir: <code>Authorization: Bearer &lt;panel token&gt;</code>, <code>Accept: application/json</code>, yazmada <code>Content-Type: application/json</code>.</p>
+<h2 id="ekran"><a class="anchor" href="#ekran" aria-hidden="true">#</a>Ekran</h2>
+<p>Şablonlar sekmelere ayrılır: Sipariş, Kargo ve teslimat, İade, Hesap, Kampanya ve özel günler, Tasarım, Ekip (yönetici ve temsilci bildirimleri). Denenen mağazada 126 şablon vardı; 107&#39;sinde e-posta düzenlenebiliyordu (<code>isEditableMail</code>). Satırdaki <strong>E-posta</strong> ve <strong>SMS</strong> rozetleri kanalın açık olup olmadığını gösterir; açık rozet yeşildir.</p>
+<p>Şablon açılınca sağ çekmecede konu, içerik (görsel editör + HTML kodu penceresi) ve <strong>Kullanabileceğiniz Parametreler</strong> listesi görünür. Parametre listesi şablonun <code>languageVariables.mail</code> alanından gelir.</p>
+<h2 id="liste"><a class="anchor" href="#liste" aria-hidden="true">#</a>Liste</h2>
+<p><code>GET .../notification/templates</code> Laravel sayfalaması döner, sayfa başına <strong>15</strong> kayıt. <code>per_page=500</code> yok sayıldı; tüm liste için <code>page=1..meta.last_page</code> dolaşılır. Liste satırında içerik yoktur.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Not</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>Şablon kimliği (tek şablon uçunda kullanılır)</td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td>Sabit kod: <code>status_T6</code>, <code>new_vendor_admin_notification</code>, <code>vendor_approve</code> …</td>
+</tr>
+<tr>
+<td><code>groupCode</code></td>
+<td>Sekme grubu, ör. <code>order_status</code></td>
+</tr>
+<tr>
+<td><code>orderStatus</code></td>
+<td>Sipariş durumu şablonlarında <code>{id, code, name, isStatic}</code>. Ad buradan okunur (<code>&quot;Kargoya Verildi&quot;</code>); <code>title</code> çoğunlukla boştur.</td>
+</tr>
+<tr>
+<td><code>isEditableMail</code>, <code>isEditableSms</code></td>
+<td>Kanal düzenlenebilir mi</td>
+</tr>
+<tr>
+<td><code>isMailActive</code>, <code>isSmsActive</code></td>
+<td>Kanal açık mı</td>
+</tr>
+<tr>
+<td><code>mailIsAdmin</code>, <code>smsIsAdmin</code></td>
+<td>Yöneticiye giden şablon</td>
+</tr>
+<tr>
+<td><code>mailTo</code>, <code>smsTo</code></td>
+<td>Alıcı alanı. Denenen mağazada hep boştu.</td>
+</tr>
+<tr>
+<td><code>languageVariables</code></td>
+<td><code>{sms, mail, syntax}</code>: ekrandaki parametre listesi</td>
+</tr>
+<tr>
+<td><code>compileType</code></td>
+<td>Çoğunda <code>null</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="tek-şablon"><a class="anchor" href="#tek-şablon" aria-hidden="true">#</a>Tek şablon</h2>
+<p>İçerik yalnızca <code>include=sms,email</code> ile gelir. Parametresiz çağrıda <code>email</code> ve <code>sms</code> alanları hiç dönmez.</p>
+<pre><code class="hljs language-http">GET /api/v3/admin/configuration/notification/templates/45?filter[language]=tr&amp;include=sms,email</code></pre>
+<p><code>data.email</code> dizidir, her dil için bir öğe:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Not</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td><strong>E-posta kaydının</strong> kimliği. Güncelleme bu kimlikle yapılır, şablon <code>id</code>&#39;siyle değil.</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td><code>tr</code></td>
+</tr>
+<tr>
+<td><code>subject</code>, <code>message</code></td>
+<td>Konu ve HTML gövde</td>
+</tr>
+<tr>
+<td><code>templateCode</code></td>
+<td>Şablonun <code>code</code> değeri</td>
+</tr>
+<tr>
+<td><code>version</code>, <code>messageDefault</code>, <code>updatedBy</code></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Hiç içeriği girilmemiş bazı şablonlarda <code>email</code> boş dizi döndü (e-posta kaydı yok). Bunlar <code>PUT</code> ile değil, aşağıdaki <code>POST</code> ile oluşturulur.</p>
+<h2 id="güncelle"><a class="anchor" href="#güncelle" aria-hidden="true">#</a>Güncelle</h2>
+<p><code>PUT /api/v3/admin/configuration/notification/templates/email/{emailId}</code></p>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">37</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;language&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tr&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;subject&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Siparişiniz Teslim Edildi - #%SIPARIS_NO%&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;%HEADER%&lt;table&gt;…&lt;/table&gt;%FOOTER%&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre>
+<p>Cevap <code>{&quot;status&quot;: true, &quot;message&quot;: &quot;İşleminiz başarıyla gerçekleştirildi&quot;, &quot;data&quot;: {…}}</code>. <code>data.message</code> kaydedilen gövdedir; gönderilenle karşılaştırılarak doğrulanabilir. Denemede gövde değiştirilmeden saklandı.</p>
+<h2 id="oluştur"><a class="anchor" href="#oluştur" aria-hidden="true">#</a>Oluştur</h2>
+<p>E-posta kaydı olmayan şablon için:</p>
+<p><code>POST /api/v3/admin/configuration/notification/templates/{code}/email</code></p>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;templateCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;vendor_approve&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;language&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tr&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;subject&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Bayilik Başvurunuz Onaylandı&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;%HEADER%…%FOOTER%&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre>
+<p>Panel de boş bir şablonu ilk kez kaydederken bu çağrıyı yapar. Oluşan kaydın <code>id</code>&#39;si tek şablon uçunda <code>email[0].id</code> olarak görünür; sonraki değişiklikler <code>PUT</code> ile yapılır.</p>
+<h2 id="değişkenler"><a class="anchor" href="#değişkenler" aria-hidden="true">#</a>Değişkenler</h2>
+<p>Değişkenler <code>%AD%</code> biçimindedir. Ekrandaki liste her değişkeni göstermez:</p>
+<ul>
+<li><strong>Eski adlar da çalışır.</strong> Sipariş durumu şablonlarının listesinde <code>%ORDER_NUMBER%</code>, <code>%NAME%</code> yazar; aynı şablonların hazır tasarımlarında <code>%SIPARIS_NO%</code>, <code>%AD%</code>, <code>%SOYAD%</code>, <code>%LINK%</code> kullanılır ve gönderilen e-postada doludur. Bir şablonu yeniden yazarken mevcut içerikte kullanılan adı korumak en güvenli yoldur.</li>
+<li><strong><code>%HEADER%</code> ve <code>%FOOTER%</code> her şablonda çalışır.</strong> Bazı şablonların listesinde yoktur ama varsayılan içerikleri onları kullanır. İkisi de ayrıca düzenlenebilen birer şablondur (<code>email_header</code>, <code>email_footer</code>) ve logo ile alt bilgiyi taşır.</li>
+<li><strong>Ek alanlar e-postaya gelmez.</strong> Bayi başvurusu yönetici bildiriminde (<code>new_vendor_admin_notification</code>) Alan4–Alan7 için 14 yazım denendi: <code>%ALAN6%</code>, <code>%Alan6%</code>, <code>%FIELD6%</code>, <code>%Field6%</code>, <code>%field6%</code>, <code>%ALAN_6%</code>, <code>%FIELD_6%</code>, <code>%EK_ALAN6%</code>, <code>%CUSTOMER_FIELD6%</code>, <code>%UYE_ALAN6%</code>, <code>%ALAN4%</code>, <code>%FIELD4%</code>. Hepsi ham kaldı; <code>[EGER:ALAN6]</code> ve <code>[IF:FIELD6]</code> boş sayıldı. Çözüm olarak e-postaya üye kartına giden bir buton ve hangi <code>AlanN</code>&#39;in neyi tuttuğunu anlatan bir tablo konuldu. Bkz. <a href="/developer/uye-ek-alanlari/">Üye ek alanları</a>.</li>
+<li>Görsel editör stil içindeki <code>%MARKA_RENK%</code> gibi değişkenleri kaydederken sildi. Renkler stil içine sabit yazılmalıdır.</li>
+</ul>
+<h3 id="koşullu-blok-ve-döngü"><a class="anchor" href="#koşullu-blok-ve-döngü" aria-hidden="true">#</a>Koşullu blok ve döngü</h3>
+<p>Ekrandaki &quot;Koşullu içerik&quot; kutusu söz dizimini verir:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Söz dizimi</th>
+<th>Anlam</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[EGER:KUPON_KODU]…[/EGER]</code></td>
+<td>Değişken doluysa göster</td>
+</tr>
+<tr>
+<td><code>[EGER:KUPON_KODU]…[DEGILSE]…[/EGER]</code></td>
+<td>Doluysa / boşsa</td>
+</tr>
+<tr>
+<td><code>[IF:CARGO_NO]…[ELSE]…[/IF]</code></td>
+<td>İngilizce yazım</td>
+</tr>
+<tr>
+<td><code>[URUNLER_DIZI]%URUN_ADI% %URUN_MIKTAR% …[/URUNLER_DIZI]</code></td>
+<td>Ürün başına tekrar (sipariş şablonları)</td>
+</tr>
+</tbody></table></div>
+<p>Döngüyü tablo satırları (<code>&lt;tr&gt;</code>) arasına koymayın. Görsel editör tablo içindeki çıplak metni tablonun dışına taşır. Her ürün için ayrı bir <code>&lt;table&gt;</code> üretip döngüyü tabloların arasına yazmak hem e-postada hem editörde bozulmadan kalır:</p>
+<pre><code class="hljs language-xml">[URUNLER_DIZI]<span class="hljs-tag">&lt;<span class="hljs-name">table</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;100%&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>[EGER:URUN_RESIM]<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;%URUN_RESIM%&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;52&quot;</span>&gt;</span>[/EGER]<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>%URUN_ADI%<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>%URUN_MIKTAR% x %URUN_BIRIM_FIYAT% %URUN_FIYAT_BIRIM%<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">align</span>=<span class="hljs-string">&quot;right&quot;</span>&gt;</span>%URUN_TOPLAM_FIYAT% %URUN_FIYAT_BIRIM%<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">table</span>&gt;</span>[/URUNLER_DIZI]</code></pre>
+<h3 id="smarty-şablonları"><a class="anchor" href="#smarty-şablonları" aria-hidden="true">#</a>Smarty şablonları</h3>
+<p>Üye ve bayi aktivasyon/onay şablonlarının bir kısmı (<code>member_manual_activation</code>, <code>vendor_manual_activation</code>, <code>*_after_admin_approval*</code>) HTML değil Smarty kodu içerir. Konu alanında dil anahtarı (<code>uye_manuel_onaylama_mail_konu</code>) durur, gövde <code>{#uye_manuel_onaylama_mail#|replace:$find:$repl}</code> ile dil çevirisini çağırır. Bu şablonların metni dil anahtarından gelir; gövdeye HTML yazmak çeviriyi devre dışı bırakır. Anahtarın panelde nereden düzenlendiği denenmedi (aday: Çeviri Merkezi).</p>
+<h2 id="yönetici-bildirimlerinin-alıcısı"><a class="anchor" href="#yönetici-bildirimlerinin-alıcısı" aria-hidden="true">#</a>Yönetici bildirimlerinin alıcısı</h2>
+<p>Şablon ekranında alıcı alanı yoktur. Yöneticiye giden e-postalar (<code>mailIsAdmin: 1</code>) mağaza e-postasına gider: Ayarlar → <strong>Genel</strong> → Mağaza bilgileri. Sipariş, bayi başvurusu ve iletişim formu bildirimlerinin hepsi aynı adrese düşer. Ayrı bir kişiye yönlendirmek için posta kutusunda konuya göre iletme kuralı kurmak gerekir; mağaza e-postasını değiştirmek bütün yönetici bildirimlerini taşır.</p>
+<h2 id="gönderim-geçmişi"><a class="anchor" href="#gönderim-geçmişi" aria-hidden="true">#</a>Gönderim geçmişi</h2>
+<p>Ayarlar → Bildirimler → <strong>Gönderim geçmişi</strong> (<code>/setting/notification-log</code>) her gönderimin konusunu, alıcısını, saatini ve durumunu listeler. Denenen mağazada satırlar <code>legacy</code> etiketiyle görünüyordu. Gövde bu ekranda görünmez; içeriği doğrulamak için alıcı kutusuna bakmak gerekir.</p>
+<h2 id="toplu-düzenleme-notları"><a class="anchor" href="#toplu-düzenleme-notları" aria-hidden="true">#</a>Toplu düzenleme notları</h2>
+<ul>
+<li>İşe başlamadan bütün şablonların <code>subject</code> ve <code>message</code> değerlerini yedekleyin. Liste + tek şablon uçlarıyla 107 şablon birkaç saniyede okunur.</li>
+<li>Yeniden yazılan her şablonda eski içerikte geçen değişkenlerin yenisinde de bulunduğunu kontrol edin (<code>/%[A-Za-z0-9_]+%/g</code> ile iki kümeyi karşılaştırmak yeterli). Değişken adlarında küçük harf de olabilir: <code>%MagazaAdi%</code>.</li>
+<li><code>PUT</code> cevabındaki <code>data.message</code> gönderilenle aynı mı diye bakın; ardından tek şablon uçuyla tekrar okuyun.</li>
+<li>Ortak tasarım için mağazada zaten iyi görünen bir şablonu referans alın ve kap, başlık kutusu, bilgi tablosu, buton ve alt not parçalarını aynı stil değerleriyle üretin. Gmail ve Outlook için düzen tablo ile kurulur, stiller satır içi yazılır.</li>
+<li>Yeni kullanılan değişkenleri (örn. ürün döngüsü, IBAN) ilk gerçek gönderimde kontrol edin; test ortamı olmadığı için doğrulama ancak canlı gönderimle yapılabilir.</li>
+</ul>
+</article>
+<nav class="pager" aria-label="Sayfa geçişi"><a class="prev" href="/admin-api/odeme-bildirimi/"><span>← Önceki</span>Ödeme bildirimi</a><a class="next" href="/examples/python/tsoft_client/"><span>Sonraki →</span>Python istemci</a></nav>

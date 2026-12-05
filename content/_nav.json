@@ -20,6 +20,7 @@
     "title": "Tema",
     "items": [
       "developer/tema.md",
+      "developer/uye-ek-alanlari.md",
       "theme/README.md"
     ]
   },
@@ -81,7 +82,8 @@
       "admin-api/oturum.md",
       "admin-api/uclar.md",
       "admin-api/ziyaretci-raporlari.md",
-      "admin-api/odeme-bildirimi.md"
+      "admin-api/odeme-bildirimi.md",
+      "admin-api/bildirim-sablonlari.md"
     ]
   },
   {
@@ -123,6 +125,12 @@
         "title": "Apps Script",
         "description": "",
         "lang": "js"
+      },
+      {
+        "path": "examples/twig/bayi-kayit-wizard.twig",
+        "title": "Bayi kayıt sihirbazı (Twig)",
+        "description": "",
+        "lang": "twig"
       }
     ]
   },

@@ -5,7 +5,7 @@ description: Panel iç API’si: taban, başlık, sayfalama, hata, yetki
 
 # Admin API v3
 
-T-Soft yönetim paneli (`*.tsoftpanel.com`, Nuxt ön yüzü) kendi verisini mağaza alan adındaki `/api/v3/admin/*` uçlarından okur ve yazar. Bu sayfa o uçların genel kurallarını anlatır. Token almak [Giriş ve iki adımlı doğrulama](oturum.md), uç listesi [Uç listesi](uclar.md) sayfasındadır. Çalışılmış örnekler: [Ziyaretçi raporları](ziyaretci-raporlari.md) (salt okunur, cevap alanlarıyla) ve [Ödeme bildirimi](odeme-bildirimi.md) (yazma).
+T-Soft yönetim paneli (`*.tsoftpanel.com`, Nuxt ön yüzü) kendi verisini mağaza alan adındaki `/api/v3/admin/*` uçlarından okur ve yazar. Bu sayfa o uçların genel kurallarını anlatır. Token almak [Giriş ve iki adımlı doğrulama](oturum.md), uç listesi [Uç listesi](uclar.md) sayfasındadır. Çalışılmış örnekler: [Ziyaretçi raporları](ziyaretci-raporlari.md) (salt okunur, cevap alanlarıyla) [Ödeme bildirimi](odeme-bildirimi.md) (yazma) ve [Bildirim şablonları](bildirim-sablonlari.md) (e-posta şablonlarını toplu okuma ve yazma).
 
 Kaynak: panel sürümü `v5.0.273` ön yüz paketi ve bu paketin çağırdığı 627 ekran parçası (24 Ekim 2026). Yollar panel kodunda sabit duran adreslerdir; tarama sırasında uçlar tek tek çağrılmadı. Resmi [T-SOFT Geliştirici Platformu](https://developer.tsoft.com.tr/) bu listeyi yayımlamıyor ("API Dokümanı · Yakında").
 

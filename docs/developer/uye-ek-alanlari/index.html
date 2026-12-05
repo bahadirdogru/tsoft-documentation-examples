@@ -1,0 +1,177 @@
+---
+layout: "docs"
+raw: true
+title: "Üye ek alanları ve bayi kaydı"
+description: "Ek alanlar (Field1–15) ile özel veri alanları (meta) arasındaki fark, kayıt formundan ne yazılır, kayıt JS'inin davranışı"
+markdown_url: "/developer/uye-ek-alanlari.md"
+edit_url: "https://github.com/bahadirdogru/tsoft-documentation-examples/edit/main/content/developer/uye-ek-alanlari.md"
+---
+<nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> <span>/</span> <a href="/developer/">Platform haritası</a></nav>
+<article class="prose">
+<h1 id="üye-ek-alanları-ve-bayi-kaydı"><a class="anchor" href="#üye-ek-alanları-ve-bayi-kaydı" aria-hidden="true">#</a>Üye ek alanları ve bayi kaydı</h1>
+<p>Bayi kayıt formuna &quot;satış kanalı&quot; ve &quot;mevcut bayilikler&quot; gibi ek sorular eklenip cevapların üye kartına düşürülmesi denendi. Bu sayfa canlı bir mağazada görülenleri özetler. Panel <code>v5.0.331</code>, deneme 5 Aralık 2026. Bulgular gözleme dayanır; T-Soft bu davranışları belgelememiştir.</p>
+<h2 id="özet"><a class="anchor" href="#özet" aria-hidden="true">#</a>Özet</h2>
+<p>Üye kartına ek bilgi yazmanın iki ayrı sistemi var. Vitrinden yalnızca birincisi yazılabilir.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Ek alanlar</th>
+<th>Özel veri alanları (meta)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Panel</td>
+<td>Ayarlar → Üye Hesapları → <strong>Üye Bilgi Alan Yönetimi</strong> (<code>/setting/customer-account/fields</code>)</td>
+<td>Meta → <strong>Özel Veri Alanları</strong> → Üyeler (<code>/meta/field/section/customer</code>)</td>
+</tr>
+<tr>
+<td>Alanlar</td>
+<td>Sabit 15 alan: Alan1–Alan15</td>
+<td>Serbest tanım, anahtar <code>customer.&lt;ad&gt;</code></td>
+</tr>
+<tr>
+<td>Kayıt formundan yazılır mı</td>
+<td>Evet, forma eklendiğinde</td>
+<td>Hayır (aşağıdaki denemeler)</td>
+</tr>
+<tr>
+<td>Twig</td>
+<td><code>CUSTOMER_FIELDS</code> içinde <code>LIST.KEY</code> = <code>fieldN</code></td>
+<td>Yok</td>
+</tr>
+<tr>
+<td>REST1</td>
+<td><code>Field1</code>–<code>Field15</code> (<a href="/rest/customer/#customer-updatecustomers">Customer</a>)</td>
+<td>Yok</td>
+</tr>
+<tr>
+<td>Storefront API</td>
+<td><code>customer-form-fields</code> içinde <code>alanN</code> olarak listelenir</td>
+<td>Yok</td>
+</tr>
+<tr>
+<td>Panel API</td>
+<td>Üye kaydı</td>
+<td><code>metaFieldPayload</code> (aşağıda)</td>
+</tr>
+</tbody></table></div>
+<p>Vitrinden toplanan veri üye kartında görünecekse ek alanları kullanın.</p>
+<h2 id="ek-alanlar"><a class="anchor" href="#ek-alanlar" aria-hidden="true">#</a>Ek alanlar</h2>
+<p>Üye Bilgi Alan Yönetimi&#39;nde üç sekme var: <strong>Üye Kayıt</strong>, <strong>Bayi Kayıt</strong>, <strong>Hesabım</strong>. Her form için turuncu <strong>+</strong> ile alan eklenir, <strong>Gizle</strong> ile çıkarılır. &quot;Özel Alanlar&quot; başlığı altında Alan1–Alan15 ve Dosya Alanı 1–5 listelenir. Bir alana ad verip tipini seçmek için satırdaki ayar simgesi kullanılır.</p>
+<p>Tipler: Metin Kutusu, Metin Alanı, Seçenek Butonu, Açılır Kutu, Onay Kutusu, Not.</p>
+<ul>
+<li><strong>Ad değişikliği bütün formlara yansır.</strong> Bayi Kayıt sekmesinde verilen ad Üye Kayıt sekmesindeki listede de görünür.</li>
+<li><strong>Forma eklenen alan Twig&#39;de <code>CUSTOMER_FIELDS</code> içine düşer.</strong> <code>LIST.KEY</code> değeri <code>field1</code>, <code>field2</code>… olur.</li>
+<li><strong><code>name</code> özniteliği tipe göre değişir.</strong> <code>register_input_attributes(LIST)</code> makrosu Onay Kutusu tipinde <code>name=&quot;field1[]&quot;</code>, diğer tiplerde <code>name=&quot;field1&quot;</code> üretir.</li>
+<li><strong>REST1 karşılığı aynı numaradır.</strong> <code>field6</code> alanı REST1&#39;de <code>Field6</code> olarak okunur ve yazılır.</li>
+</ul>
+<h3 id="panel-üye-kartı"><a class="anchor" href="#panel-üye-kartı" aria-hidden="true">#</a>Panel üye kartı</h3>
+<p>Üye kartının sağındaki <strong>Ek Alanlar</strong> bölümü alanları kendi tanımına göre gösterir. Bu tanım Üye Bilgi Alan Yönetimi&#39;ndeki ad ve tipten bağımsızdır.</p>
+<ul>
+<li>Başlıklar her zaman <code>Alan1</code>, <code>Alan2</code>… olarak görünür. Formda verilen ad karta yansımaz.</li>
+<li>Kart tiplerini Veritabanı Alan Yöneticisi (<code>/setting/tools/db-field-manager</code>) belirler. Bu ekran ayrı yetki ister; denenen hesapta &quot;Bu bölüme erişim yetkiniz yoktur&quot; uyarısı çıktı.</li>
+<li>Denenen mağazada kart tipleri şöyleydi: Alan1 ve Alan3 onay kutusu, Alan2 açılır kutu, Alan4 ve Alan13 metin alanı, diğerleri metin kutusu. Aynı tipler Storefront API&#39;nin <code>customer-form-fields</code> cevabında da görülür (<code>fieldType</code>: <code>CHECK_BOX</code>, <code>SELECT_BOX</code>, <code>TEXTAREA</code>, <code>INPUT</code>).</li>
+<li><strong>Kart, Alan1 ve Alan3&#39;ü her üyede işaretli gösterdi.</strong> Buna formdan önce kayıt olmuş, bu alanlara hiç değer gönderilmemiş üyeler de dahil. Evet/hayır bilgisini onay kutusu tipindeki bir alanda tutmak bu yüzden yanıltıcıdır.</li>
+<li>Seçenekleri tanımlı olmayan açılır kutu alanına yazılan değer kartta &quot;Seç&quot; olarak görünür.</li>
+</ul>
+<h3 id="bildirim-e-postaları"><a class="anchor" href="#bildirim-e-postaları" aria-hidden="true">#</a>Bildirim e-postaları</h3>
+<p>Ek alanlar bildirim şablonlarına değişken olarak gelmez. Bayi başvurusu yönetici e-postasında <code>%ALAN6%</code>, <code>%FIELD6%</code> ve 12 başka yazım ham kaldı. Cevapları yöneticiye ulaştırmanın yolu, e-postaya üye kartına giden bir buton ve <code>AlanN</code> → anlam tablosu koymaktır. Ayrıntı: <a href="/admin-api/bildirim-sablonlari/#değişkenler">Bildirim şablonları</a>.</p>
+<p>Evet/hayır bilgisi için en okunur yol, metin kutusu tipinde bir alana seçiliyken <code>Evet</code> yazmak, seçili değilken hiçbir şey göndermemektir. Kartta &quot;Evet&quot; ya da boş görünür.</p>
+<h3 id="kayıt-js-i"><a class="anchor" href="#kayıt-js-i" aria-hidden="true">#</a>Kayıt JS&#39;i</h3>
+<p>Twig temasında kayıt ve bayi kayıt formlarını <code>customer-register.js</code> gönderir (<code>data-toggle=&quot;register&quot;</code>).</p>
+<ol>
+<li>Formdaki alanları <code>FormData</code> ile toplar. Beyaz liste yoktur; gizli alanlar dahil her şey gider.</li>
+<li>Kayıt yapılandırmasındaki her anahtar için <code>FormData</code>&#39;da karşılık yoksa formda <code>[name=&quot;&lt;anahtar&gt;&quot;]</code> arar:<ul>
+<li>Bulduğu öğe işaretsiz bir onay kutusu ya da seçenek butonuysa değeri <code>0</code> olarak ekler.</li>
+<li>Öğe yoksa hiçbir şey eklemez.</li>
+</ul>
+</li>
+<li>İzinleri <code>email_onay</code>, <code>sms_onay</code>, <code>telefon_onay</code>, KVKK onayını <code>KVKK_APPROVE</code> olarak eşler. <code>csrf_token</code> ve captcha kodunu (<code>security_code</code>) ekler.</li>
+<li><code>POST /srv/service/customer/save/?language=tr</code> adresine gönderir. Başarıda <code>/uye-kayit-onay</code> sayfasına yönlendirir.</li>
+</ol>
+<p>İşaretsiz bir onay kutusunun hiç gönderilmemesi isteniyorsa <code>name</code> özniteliğini kaldırın ve seçilince geri koyun. 2. adımda öğe bulunamadığı için <code>0</code> da eklenmez:</p>
+<pre><code class="hljs language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">syncChannel</span>(<span class="hljs-params">cb</span>) {
+    <span class="hljs-keyword">if</span> (cb.<span class="hljs-property">dataset</span>.<span class="hljs-property">ddName</span> === <span class="hljs-literal">undefined</span>) cb.<span class="hljs-property">dataset</span>.<span class="hljs-property">ddName</span> = cb.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-string">&#x27;name&#x27;</span>) || <span class="hljs-string">&#x27;&#x27;</span>;
+    <span class="hljs-keyword">if</span> (cb.<span class="hljs-property">checked</span>) cb.<span class="hljs-title function_">setAttribute</span>(<span class="hljs-string">&#x27;name&#x27;</span>, cb.<span class="hljs-property">dataset</span>.<span class="hljs-property">ddName</span>);
+    <span class="hljs-keyword">else</span> cb.<span class="hljs-title function_">removeAttribute</span>(<span class="hljs-string">&#x27;name&#x27;</span>);
+}</code></pre>
+<h4 id="sunucu-hataları"><a class="anchor" href="#sunucu-hataları" aria-hidden="true">#</a>Sunucu hataları</h4>
+<p>Ucun cevabı HTTP 200&#39;dür; hata gövdede döner:</p>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;statusText&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Bu telefon numarası başka bir üye tarafından kullanılmaktadır.&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;mobile_phone&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;value&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span> <span class="hljs-punctuation">}</span></code></pre>
+<ul>
+<li><code>key</code> hatalı alanın <code>name</code> değeridir.</li>
+<li><strong>Cep telefonu tekil olmalı.</strong> Başka üyede kayıtlı bir numarayla kayıt reddedildi. Aynı T.C. kimlik ve vergi numarası ikinci kayıtta sorun çıkarmadı.</li>
+<li>Denenen dört adımlı formda kullanıcı son adımdayken bu hata ekranda hiçbir iz bırakmadı: form gönderilmedi, mesaj görünmedi. Tema JS&#39;inin mesajı nerede gösterdiği doğrulanmadı; hatalı alan gizli bir adımda kaldığı için görünmediği düşünülüyor.</li>
+</ul>
+<p>Çok adımlı formlarda kayıt isteğinin cevabını dinleyip hatalı alanın adımına dönmek gerekir. <code>customer-register.js</code>&#39;e dokunmadan, <code>customer/save</code> adresine giden XHR ve <code>fetch</code> isteklerinin cevabı okunabilir:</p>
+<pre><code class="hljs language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">serverError</span>(<span class="hljs-params">res</span>) {
+    <span class="hljs-keyword">if</span> (!res || res.<span class="hljs-property">status</span> !== <span class="hljs-number">0</span> || !res.<span class="hljs-property">statusText</span>) <span class="hljs-keyword">return</span>;
+    <span class="hljs-keyword">var</span> el = res.<span class="hljs-property">key</span> ? form.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;[name=&quot;&#x27;</span> + res.<span class="hljs-property">key</span> + <span class="hljs-string">&#x27;&quot;]&#x27;</span>) : <span class="hljs-literal">null</span>;
+    <span class="hljs-keyword">var</span> panel = el &amp;&amp; el.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;[data-dd-panel]&#x27;</span>);
+    <span class="hljs-keyword">if</span> (!panel) { <span class="hljs-title function_">showBanner</span>(res.<span class="hljs-property">statusText</span>); <span class="hljs-keyword">return</span>; }   <span class="hljs-comment">// alana bağlanamayan hata</span>
+    <span class="hljs-title function_">show</span>(panels.<span class="hljs-title function_">indexOf</span>(panel));                          <span class="hljs-comment">// alanın adımına dön</span>
+    <span class="hljs-title function_">setError</span>(el, res.<span class="hljs-property">statusText</span>);                         <span class="hljs-comment">// mesajı alanın altına yaz</span>
+}
+<span class="hljs-keyword">var</span> xOpen = <span class="hljs-title class_">XMLHttpRequest</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>.<span class="hljs-property">open</span>, xSend = <span class="hljs-title class_">XMLHttpRequest</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>.<span class="hljs-property">send</span>;
+<span class="hljs-title class_">XMLHttpRequest</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>.<span class="hljs-property">open</span> = <span class="hljs-keyword">function</span> (<span class="hljs-params">m, u</span>) { <span class="hljs-variable language_">this</span>.<span class="hljs-property">__url</span> = <span class="hljs-title class_">String</span>(u || <span class="hljs-string">&#x27;&#x27;</span>); <span class="hljs-keyword">return</span> xOpen.<span class="hljs-title function_">apply</span>(<span class="hljs-variable language_">this</span>, <span class="hljs-variable language_">arguments</span>); };
+<span class="hljs-title class_">XMLHttpRequest</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>.<span class="hljs-property">send</span> = <span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">if</span> (<span class="hljs-title class_">String</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">__url</span> || <span class="hljs-string">&#x27;&#x27;</span>).<span class="hljs-title function_">indexOf</span>(<span class="hljs-string">&#x27;customer/save&#x27;</span>) &gt; -<span class="hljs-number">1</span>) {
+        <span class="hljs-keyword">var</span> xhr = <span class="hljs-variable language_">this</span>;
+        xhr.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;load&#x27;</span>, <span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) { <span class="hljs-keyword">try</span> { <span class="hljs-title function_">serverError</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(xhr.<span class="hljs-property">responseText</span>)); } <span class="hljs-keyword">catch</span> (e) {} });
+    }
+    <span class="hljs-keyword">return</span> xSend.<span class="hljs-title function_">apply</span>(<span class="hljs-variable language_">this</span>, <span class="hljs-variable language_">arguments</span>);
+};</code></pre>
+<p>Tam hali (fetch dahil, sayfada birden fazla form varsa tek kanca) <a href="/examples/twig/bayi-kayit-wizard/">örnek şablonda</a>.</p>
+<p>Diğer gözlemler:</p>
+<ul>
+<li>Kısa sürede birkaç kayıt denenince form güvenlik kodu (captcha) istemeye başladı.</li>
+<li>Mağazada zaten kayıtlı bir e-postayla gönderim başarılı görünen bir karşılama sayfası açtı. Ancak yeni üye oluşmadı ve mevcut üyenin bilgileri değişmedi.</li>
+<li>Panel üye kartında bayi kayıt formundan gelenler <code>UyeGrupId=-1</code> ile &quot;Bayi Adayı&quot; grubuna düştü.</li>
+</ul>
+<h2 id="özel-veri-alanları-meta"><a class="anchor" href="#özel-veri-alanları-meta" aria-hidden="true">#</a>Özel veri alanları (meta)</h2>
+<p>Panel, üye kartındaki &quot;Özel Veri Alanları&quot; kutusunu şöyle kaydeder (gözlenen istek, değerler örnek):</p>
+<pre><code class="hljs language-http">PUT /api/v3/admin/customers/customer/{id}</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;metaFieldPayload&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;checkbox&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;metafield_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">879</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;value&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;metaDataId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;textarea&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;metafield_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">881</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;value&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;metin&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;metaDataId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre>
+<ul>
+<li>Alanlar <code>customer.&lt;ad&gt;</code> anahtarıyla değil, mağazaya özgü sayısal <code>metafield_id</code> ile gönderilir.</li>
+<li>Tanımlar <code>GET /api/v3/admin/configuration/meta/customer/field</code> ucundan gelir.</li>
+<li>Panel kodu modeli polimorfik <code>metafields</code> / <code>metafieldable</code> ilişkisiyle tutar.</li>
+</ul>
+<p>Vitrinden yazma denemeleri sonuç vermedi:</p>
+<ul>
+<li><code>/srv/service/customer/save/</code> ucuna 12 adlandırma denendi: <code>diger_bayilikleri</code>, <code>customer.diger_bayilikleri</code>, <code>meta[...]</code>, <code>metafields[...]</code>, <code>customer[...]</code>, <code>custom_fields[...]</code>, büyük harfli anahtar ve diğerleri. Ayrıca <code>metaFieldPayload</code> hem JSON metni hem de <code>metaFieldPayload[0][metafield_id]</code> dizisi olarak gönderildi.</li>
+<li><code>/api/v3/storefront/customer/register</code> ucuna JSON nesnesi ve dizi biçimleri, panelin <code>metaFieldPayload</code> yapısı dahil, gönderildi.</li>
+<li>Hepsinde üye oluştu, özel veri alanları boş kaldı.</li>
+<li>REST1 <a href="/rest/customer/">Customer</a> modülünde meta alanı yok. <a href="/developer/uygulama/">Uygulama platformu</a> kapsamlarında da meta kapsamı listelenmiyor.</li>
+</ul>
+<p>Vitrinden toplanan bir cevabın özel veri alanına yazılması için panel API&#39;sini sunucu tarafında çağıran bir köprü gerekir. Panel tokenının sürekli yenilenmesi gerektiğini hesaba katın.</p>
+<h2 id="storefront-api-kayıt-ucu"><a class="anchor" href="#storefront-api-kayıt-ucu" aria-hidden="true">#</a>Storefront API kayıt ucu</h2>
+<p><a href="/developer/storefront-api/#hesap">Storefront API</a> sayfasındaki <code>POST /api/v3/storefront/customer/register</code> ucu, mağaza sayfasından <code>Authorization</code> başlığı olmadan çağrıldığında da çalıştı.</p>
+<ul>
+<li><strong>Doğrulama hatası (422):</strong> Gövdesiz istek kural listesini döndürür: <code>name</code>, <code>surname</code>, <code>password</code> ve <code>device_name</code> zorunlu, <code>email</code> biçim kontrolü, <code>kvkk</code> true/false. Diğer anahtarlar için kural yok; bilinmeyen anahtarlar hata vermeden kabul edilir.</li>
+<li><strong>Başarılı kayıt:</strong> Cevapta müşteri tokenı döner (<code>access_token</code>, <code>token_type</code>, <code>expires_at</code>, <code>scope</code>, <code>customer</code>).</li>
+<li><strong><code>GET /storefront/account/2026-01/customers/me</code>:</strong> <code>attributes</code> içinde <code>name</code>, <code>surname</code>, <code>email</code>, <code>phone</code>, <code>customerGroupId</code>, <code>taxOffice</code>, <code>taxNumber</code>, <code>companyName</code>, <code>kvkk</code> döner. Ek alanlar ve özel veri alanları dönmez.</li>
+<li><strong><code>GET /storefront/account/2026-01/customer-form-fields</code>:</strong> Üye formu alanlarını <code>fieldKey</code> (<code>name</code>, <code>companyName</code>, <code>alan1</code>…), <code>fieldType</code>, <code>isRequired</code>, <code>options</code> ile listeler. Ek alanların kart tipi burada görülür.</li>
+<li><strong>Olmayan yollar:</strong> JSON:API biçiminde 404 döner (&quot;The route … could not be found&quot;). Örneğin <code>metafields</code>, <code>meta-fields</code>, <code>custom-fields</code> ve <code>profile/...</code> varyantları bu şekilde döndü. Yolun var olup olmadığı GET ile 404&#39;e bakılarak anlaşılabilir.</li>
+</ul>
+<h2 id="şablon-kaydı-ve-önbellek"><a class="anchor" href="#şablon-kaydı-ve-önbellek" aria-hidden="true">#</a>Şablon kaydı ve önbellek</h2>
+<p>Section şablonu panel kod düzenleyicisinde kaydedildikten sonra vitrine yansıması bir-üç dakika sürdü. Üst çubuktaki <strong>Ön Bellek Temizle</strong> bağlantısı süreyi kısaltır, ama sonuç hemen görünmeyebilir.</p>
+<p>Panel kod düzenleyicisi Monaco&#39;dur. Çok satırlı metni programla yazdırırken (örneğin <code>execCommand(&#39;insertText&#39;)</code>) her satıra otomatik girinti eklenir ve metin bozulur. Gerçek bir yapıştırma (Ctrl+V) girintiyi değiştirmez.</p>
+<h2 id="örnek-bayi-kayıt-sihirbazı"><a class="anchor" href="#örnek-bayi-kayıt-sihirbazı" aria-hidden="true">#</a>Örnek: bayi kayıt sihirbazı</h2>
+<p><a href="/examples/twig/bayi-kayit-wizard/">bayi-kayit-wizard.twig</a>, Bayi Kayıt section&#39;ı için dört adımlı bir form örneğidir:</p>
+<ol>
+<li><strong>Temel ve iletişim bilgileri:</strong> zorunlu. T.C. kimlik no ve vergi no istemci tarafında algoritmayla doğrulanır.</li>
+<li><strong>Satış kanalı:</strong> okul, internet ve mağaza kartları.</li>
+<li><strong>Mevcut bayilikler.</strong></li>
+<li><strong>Şifre, iletişim izinleri ve sözleşmeler:</strong> hepsi zorunlu.</li>
+</ol>
+<p>Sunucu bir alanı reddederse (örn. kayıtlı telefon) form o alanın adımına döner ve mesajı alanın altında gösterir. Alana bağlanamayan hatalar butonların üstünde bir uyarı kutusunda çıkar.</p>
+<p>Satış kanalları metin kutusu tipindeki ek alanlara yazılır: <code>field6</code>, <code>field7</code> ve <code>field5</code>, seçiliyken <code>Evet</code>. Mevcut bayilikler metin alanına (<code>field4</code>) yazılır. Eşleme şablonun başındaki <code>CHANNEL_MAP</code> dizisindedir; kendi mağazanızda forma eklediğiniz alan numaralarına göre değiştirin.</p>
+</article>
+<nav class="pager" aria-label="Sayfa geçişi"><a class="prev" href="/developer/tema/"><span>← Önceki</span>Tema motoru (Twig)</a><a class="next" href="/theme/"><span>Sonraki →</span>Eski tema (Smarty)</a></nav>
