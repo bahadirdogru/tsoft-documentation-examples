@@ -44,6 +44,10 @@ Tipler: Metin Kutusu, Metin Alanı, Seçenek Butonu, Açılır Kutu, Onay Kutusu
 - **Kart, Alan1 ve Alan3'ü her üyede işaretli gösterdi.** Buna formdan önce kayıt olmuş, bu alanlara hiç değer gönderilmemiş üyeler de dahil. Evet/hayır bilgisini onay kutusu tipindeki bir alanda tutmak bu yüzden yanıltıcıdır.
 - Seçenekleri tanımlı olmayan açılır kutu alanına yazılan değer kartta "Seç" olarak görünür.
 
+### Bildirim e-postaları
+
+Ek alanlar bildirim şablonlarına değişken olarak gelmez. Bayi başvurusu yönetici e-postasında `%ALAN6%`, `%FIELD6%` ve 12 başka yazım ham kaldı. Cevapları yöneticiye ulaştırmanın yolu, e-postaya üye kartına giden bir buton ve `AlanN` → anlam tablosu koymaktır. Ayrıntı: [Bildirim şablonları](../admin-api/bildirim-sablonlari.md#değişkenler).
+
 Evet/hayır bilgisi için en okunur yol, metin kutusu tipinde bir alana seçiliyken `Evet` yazmak, seçili değilken hiçbir şey göndermemektir. Kartta "Evet" ya da boş görünür.
 
 ### Kayıt JS'i
@@ -66,6 +70,42 @@ function syncChannel(cb) {
     else cb.removeAttribute('name');
 }
 ```
+
+#### Sunucu hataları
+
+Ucun cevabı HTTP 200'dür; hata gövdede döner:
+
+```json
+{ "status": 0, "statusText": "Bu telefon numarası başka bir üye tarafından kullanılmaktadır.", "key": "mobile_phone", "value": "" }
+```
+
+- `key` hatalı alanın `name` değeridir.
+- **Cep telefonu tekil olmalı.** Başka üyede kayıtlı bir numarayla kayıt reddedildi. Aynı T.C. kimlik ve vergi numarası ikinci kayıtta sorun çıkarmadı.
+- Denenen dört adımlı formda kullanıcı son adımdayken bu hata ekranda hiçbir iz bırakmadı: form gönderilmedi, mesaj görünmedi. Tema JS'inin mesajı nerede gösterdiği doğrulanmadı; hatalı alan gizli bir adımda kaldığı için görünmediği düşünülüyor.
+
+Çok adımlı formlarda kayıt isteğinin cevabını dinleyip hatalı alanın adımına dönmek gerekir. `customer-register.js`'e dokunmadan, `customer/save` adresine giden XHR ve `fetch` isteklerinin cevabı okunabilir:
+
+```js
+function serverError(res) {
+    if (!res || res.status !== 0 || !res.statusText) return;
+    var el = res.key ? form.querySelector('[name="' + res.key + '"]') : null;
+    var panel = el && el.closest('[data-dd-panel]');
+    if (!panel) { showBanner(res.statusText); return; }   // alana bağlanamayan hata
+    show(panels.indexOf(panel));                          // alanın adımına dön
+    setError(el, res.statusText);                         // mesajı alanın altına yaz
+}
+var xOpen = XMLHttpRequest.prototype.open, xSend = XMLHttpRequest.prototype.send;
+XMLHttpRequest.prototype.open = function (m, u) { this.__url = String(u || ''); return xOpen.apply(this, arguments); };
+XMLHttpRequest.prototype.send = function () {
+    if (String(this.__url || '').indexOf('customer/save') > -1) {
+        var xhr = this;
+        xhr.addEventListener('load', function () { try { serverError(JSON.parse(xhr.responseText)); } catch (e) {} });
+    }
+    return xSend.apply(this, arguments);
+};
+```
+
+Tam hali (fetch dahil, sayfada birden fazla form varsa tek kanca) [örnek şablonda](../examples/twig/bayi-kayit-wizard.twig).
 
 Diğer gözlemler:
 
@@ -127,5 +167,7 @@ Panel kod düzenleyicisi Monaco'dur. Çok satırlı metni programla yazdırırke
 2. **Satış kanalı:** okul, internet ve mağaza kartları.
 3. **Mevcut bayilikler.**
 4. **Şifre, iletişim izinleri ve sözleşmeler:** hepsi zorunlu.
+
+Sunucu bir alanı reddederse (örn. kayıtlı telefon) form o alanın adımına döner ve mesajı alanın altında gösterir. Alana bağlanamayan hatalar butonların üstünde bir uyarı kutusunda çıkar.
 
 Satış kanalları metin kutusu tipindeki ek alanlara yazılır: `field6`, `field7` ve `field5`, seçiliyken `Evet`. Mevcut bayilikler metin alanına (`field4`) yazılır. Eşleme şablonun başındaki `CHANNEL_MAP` dizisindedir; kendi mağazanızda forma eklediğiniz alan numaralarına göre değiştirin.

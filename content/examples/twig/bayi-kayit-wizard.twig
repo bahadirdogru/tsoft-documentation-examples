@@ -560,6 +560,73 @@
     }
     form.querySelectorAll('[data-dd-channel]').forEach(syncChannel);
 
+    // Sunucu hatası (ör. "Bu telefon numarası başka bir üye tarafından kullanılmaktadır"):
+    // ilgili alanın adımına dön ve mesajı alanın altında göster
+    var bannerHost = btnSubmit.parentNode;
+    function showBanner(msg) {
+        var b = root.querySelector('.dd-server-error');
+        if (!msg) { if (b) b.remove(); return; }
+        if (!b) {
+            b = document.createElement('div');
+            b.className = 'dd-server-error';
+            b.setAttribute('role', 'alert');
+            b.style.cssText = 'margin:0 0 12px;padding:10px 14px;border:1px solid #f5c2c0;background:#fdecea;color:#b42318;border-radius:8px;font-size:14px;line-height:20px;width:100%;';
+            bannerHost.parentNode.insertBefore(b, bannerHost);
+        }
+        b.textContent = msg;
+    }
+    function serverError(res) {
+        if (!res || typeof res !== 'object' || res.status !== 0 || !res.statusText) return;
+        var key = res.key || '';
+        var el = key ? form.querySelector('[name="' + key + '"]') : null;
+        if (el && el.type === 'hidden') {
+            var alt = form.querySelector('[name="' + key.replace(/_code$/, '') + '"]');
+            if (alt) el = alt;
+        }
+        var panel = el && el.closest('[data-dd-panel]');
+        var idx = panel ? panels.indexOf(panel) : -1;
+        if (idx < 0) { showBanner(res.statusText); return; }
+        showBanner('');
+        if (idx !== current) show(idx);
+        setError(el, res.statusText);
+        setTimeout(function () {
+            (fieldBox(el) || el).scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (el.focus && el.type !== 'checkbox') el.focus({ preventScroll: true });
+        }, 350);
+    }
+    function handleSave(text) {
+        try { serverError(JSON.parse(text)); } catch (e) {}
+    }
+    if (!window.__ddSaveHook) {
+        window.__ddSaveHook = [];
+        var xOpen = XMLHttpRequest.prototype.open, xSend = XMLHttpRequest.prototype.send;
+        XMLHttpRequest.prototype.open = function (m, u) { this.__ddUrl = String(u || ''); return xOpen.apply(this, arguments); };
+        XMLHttpRequest.prototype.send = function () {
+            if (String(this.__ddUrl || '').indexOf('customer/save') > -1) {
+                var xhr = this;
+                xhr.addEventListener('load', function () {
+                    window.__ddSaveHook.forEach(function (fn) { fn(xhr.responseText); });
+                });
+            }
+            return xSend.apply(this, arguments);
+        };
+        if (window.fetch) {
+            var f0 = window.fetch;
+            window.fetch = function (u) {
+                var p = f0.apply(this, arguments);
+                var url = String((u && u.url) || u || '');
+                if (url.indexOf('customer/save') > -1) {
+                    p.then(function (r) { return r.clone().text(); })
+                     .then(function (t) { window.__ddSaveHook.forEach(function (fn) { fn(t); }); })
+                     .catch(function () {});
+                }
+                return p;
+            };
+        }
+    }
+    window.__ddSaveHook.push(handleSave);
+    btnSubmit.addEventListener('click', function () { showBanner(''); });
+
     form.addEventListener('change', function (e) {
         var el = e.target;
         if (el.hasAttribute && el.hasAttribute('data-dd-channel')) syncChannel(el);

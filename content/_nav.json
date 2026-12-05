@@ -82,7 +82,8 @@
       "admin-api/oturum.md",
       "admin-api/uclar.md",
       "admin-api/ziyaretci-raporlari.md",
-      "admin-api/odeme-bildirimi.md"
+      "admin-api/odeme-bildirimi.md",
+      "admin-api/bildirim-sablonlari.md"
     ]
   },
   {
