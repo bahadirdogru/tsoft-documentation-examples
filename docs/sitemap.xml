@@ -8,6 +8,7 @@
 <url><loc>https://tsoft.bahadirdogru.com/developer/uygulama/</loc></url>
 <url><loc>https://tsoft.bahadirdogru.com/developer/storefront-api/</loc></url>
 <url><loc>https://tsoft.bahadirdogru.com/developer/tema/</loc></url>
+<url><loc>https://tsoft.bahadirdogru.com/developer/uye-ek-alanlari/</loc></url>
 <url><loc>https://tsoft.bahadirdogru.com/theme/</loc></url>
 <url><loc>https://tsoft.bahadirdogru.com/rest/</loc></url>
 <url><loc>https://tsoft.bahadirdogru.com/rest/hatalar/</loc></url>
@@ -54,12 +55,14 @@
 <url><loc>https://tsoft.bahadirdogru.com/admin-api/uclar/</loc></url>
 <url><loc>https://tsoft.bahadirdogru.com/admin-api/ziyaretci-raporlari/</loc></url>
 <url><loc>https://tsoft.bahadirdogru.com/admin-api/odeme-bildirimi/</loc></url>
+<url><loc>https://tsoft.bahadirdogru.com/admin-api/bildirim-sablonlari/</loc></url>
 <url><loc>https://tsoft.bahadirdogru.com/examples/python/tsoft_client/</loc></url>
 <url><loc>https://tsoft.bahadirdogru.com/examples/python/panel_login/</loc></url>
 <url><loc>https://tsoft.bahadirdogru.com/examples/python/add_customer/</loc></url>
 <url><loc>https://tsoft.bahadirdogru.com/examples/python/check_group_price/</loc></url>
 <url><loc>https://tsoft.bahadirdogru.com/examples/python/env/</loc></url>
 <url><loc>https://tsoft.bahadirdogru.com/examples/apps-script/code/</loc></url>
+<url><loc>https://tsoft.bahadirdogru.com/examples/twig/bayi-kayit-wizard/</loc></url>
 <url><loc>https://tsoft.bahadirdogru.com/theme/bloklar/ust/</loc></url>
 <url><loc>https://tsoft.bahadirdogru.com/theme/bloklar/alt/</loc></url>
 <url><loc>https://tsoft.bahadirdogru.com/theme/bloklar/yeni-urunler/</loc></url>

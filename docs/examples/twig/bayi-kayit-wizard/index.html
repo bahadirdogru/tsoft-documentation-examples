@@ -1,0 +1,663 @@
+---
+layout: "docs"
+raw: true
+title: "Bayi kayıt sihirbazı (Twig)"
+edit_url: "https://github.com/bahadirdogru/tsoft-documentation-examples/edit/main/content/examples/twig/bayi-kayit-wizard.twig"
+---
+<nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> <span>/</span> <span class="grp">Örnek kod</span></nav>
+<article class="prose">
+<h1 id="bayi-kayıt-sihirbazı-twig"><a class="anchor" href="#bayi-kayıt-sihirbazı-twig" aria-hidden="true">#</a>Bayi kayıt sihirbazı (Twig)</h1>
+<p>Dosya: <code>examples/twig/bayi-kayit-wizard.twig</code> · <a href="/examples/twig/bayi-kayit-wizard.twig">Ham dosya</a> · Twig</p>
+<pre><code class="hljs language-twig"><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">from</span> <span class="hljs-string">&#x27;layout/components/macros.twig&#x27;</span> import register_input_attributes <span class="hljs-template-tag">%}</span><span class="language-xml">
+
+</span><span class="hljs-comment">{#
+    Bayilik Başvuru Formu (Wizard) — Bayi Kayıt section örneği
+    Adım 1: Temel ve iletişim bilgileri (tümü zorunlu)
+    Adım 2: Satış kanalı (Okul / İnternet / Mağaza)
+    Adım 3: Mevcut bayilikler
+    Adım 4: Şifre, iletişim izinleri ve sözleşmeler (tümü zorunlu)
+
+    Satış kanalı ve mevcut bayilikler, panelde Ayarlar &gt; Üye Hesapları &gt;
+    Üye Bilgi Alan Yönetimi &gt; Bayi Kayıt formuna eklenen Ek Alanlara yazılır:
+      field6 = Okula Satış Yapar      (Metin Kutusu) seçilirse &quot;Evet&quot;
+      field7 = İnternette Satış Yapar (Metin Kutusu) seçilirse &quot;Evet&quot;
+      field5 = Mağazadan Satış Yapar  (Metin Kutusu) seçilirse &quot;Evet&quot;
+      field4 = Diğer Bayilikleri      (Metin Alanı)
+    Kanallar metin alanıdır: panel kartı onay kutusu tipindeki Ek Alanları
+    değer boş olsa da işaretli gösterdiği için. Seçilmeyen kanal gönderilmez.
+    REST1&#x27;de Field6, Field7, Field5, Field4.
+    Panel üye kartında başlıklar Alan6/Alan7/Alan5/Alan4 olarak görünür.
+#}</span><span class="language-xml">
+
+</span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> STEP<span class="hljs-number">1</span>_KEYS = [
+    {<span class="hljs-string">&#x27;KEY&#x27;</span>: <span class="hljs-string">&#x27;name&#x27;</span>,            <span class="hljs-string">&#x27;SIZE&#x27;</span>: <span class="hljs-number">6</span>,  <span class="hljs-string">&#x27;GROUP&#x27;</span>: <span class="hljs-string">&#x27;basic&#x27;</span>},
+    {<span class="hljs-string">&#x27;KEY&#x27;</span>: <span class="hljs-string">&#x27;surname&#x27;</span>,         <span class="hljs-string">&#x27;SIZE&#x27;</span>: <span class="hljs-number">6</span>,  <span class="hljs-string">&#x27;GROUP&#x27;</span>: <span class="hljs-string">&#x27;basic&#x27;</span>},
+    {<span class="hljs-string">&#x27;KEY&#x27;</span>: <span class="hljs-string">&#x27;company&#x27;</span>,         <span class="hljs-string">&#x27;SIZE&#x27;</span>: <span class="hljs-number">12</span>, <span class="hljs-string">&#x27;GROUP&#x27;</span>: <span class="hljs-string">&#x27;basic&#x27;</span>},
+    {<span class="hljs-string">&#x27;KEY&#x27;</span>: <span class="hljs-string">&#x27;tax_office&#x27;</span>,      <span class="hljs-string">&#x27;SIZE&#x27;</span>: <span class="hljs-number">6</span>,  <span class="hljs-string">&#x27;GROUP&#x27;</span>: <span class="hljs-string">&#x27;basic&#x27;</span>},
+    {<span class="hljs-string">&#x27;KEY&#x27;</span>: <span class="hljs-string">&#x27;tax_number&#x27;</span>,      <span class="hljs-string">&#x27;SIZE&#x27;</span>: <span class="hljs-number">6</span>,  <span class="hljs-string">&#x27;GROUP&#x27;</span>: <span class="hljs-string">&#x27;basic&#x27;</span>},
+    {<span class="hljs-string">&#x27;KEY&#x27;</span>: <span class="hljs-string">&#x27;identity_number&#x27;</span>, <span class="hljs-string">&#x27;SIZE&#x27;</span>: <span class="hljs-number">12</span>, <span class="hljs-string">&#x27;GROUP&#x27;</span>: <span class="hljs-string">&#x27;basic&#x27;</span>},
+    {<span class="hljs-string">&#x27;KEY&#x27;</span>: <span class="hljs-string">&#x27;mobile_phone&#x27;</span>,    <span class="hljs-string">&#x27;SIZE&#x27;</span>: <span class="hljs-number">6</span>,  <span class="hljs-string">&#x27;GROUP&#x27;</span>: <span class="hljs-string">&#x27;contact&#x27;</span>},
+    {<span class="hljs-string">&#x27;KEY&#x27;</span>: <span class="hljs-string">&#x27;office_phone&#x27;</span>,    <span class="hljs-string">&#x27;SIZE&#x27;</span>: <span class="hljs-number">6</span>,  <span class="hljs-string">&#x27;GROUP&#x27;</span>: <span class="hljs-string">&#x27;contact&#x27;</span>},
+    {<span class="hljs-string">&#x27;KEY&#x27;</span>: <span class="hljs-string">&#x27;email&#x27;</span>,           <span class="hljs-string">&#x27;SIZE&#x27;</span>: <span class="hljs-number">12</span>, <span class="hljs-string">&#x27;GROUP&#x27;</span>: <span class="hljs-string">&#x27;contact&#x27;</span>},
+    {<span class="hljs-string">&#x27;KEY&#x27;</span>: <span class="hljs-string">&#x27;city_code&#x27;</span>,       <span class="hljs-string">&#x27;SIZE&#x27;</span>: <span class="hljs-number">4</span>,  <span class="hljs-string">&#x27;GROUP&#x27;</span>: <span class="hljs-string">&#x27;contact&#x27;</span>},
+    {<span class="hljs-string">&#x27;KEY&#x27;</span>: <span class="hljs-string">&#x27;town_code&#x27;</span>,       <span class="hljs-string">&#x27;SIZE&#x27;</span>: <span class="hljs-number">4</span>,  <span class="hljs-string">&#x27;GROUP&#x27;</span>: <span class="hljs-string">&#x27;contact&#x27;</span>},
+    {<span class="hljs-string">&#x27;KEY&#x27;</span>: <span class="hljs-string">&#x27;post_code&#x27;</span>,       <span class="hljs-string">&#x27;SIZE&#x27;</span>: <span class="hljs-number">4</span>,  <span class="hljs-string">&#x27;GROUP&#x27;</span>: <span class="hljs-string">&#x27;contact&#x27;</span>},
+    {<span class="hljs-string">&#x27;KEY&#x27;</span>: <span class="hljs-string">&#x27;address&#x27;</span>,         <span class="hljs-string">&#x27;SIZE&#x27;</span>: <span class="hljs-number">12</span>, <span class="hljs-string">&#x27;GROUP&#x27;</span>: <span class="hljs-string">&#x27;contact&#x27;</span>}
+] <span class="hljs-template-tag">%}</span><span class="language-xml">
+</span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> KNOWN_KEYS = [<span class="hljs-string">&#x27;name&#x27;</span>,<span class="hljs-string">&#x27;surname&#x27;</span>,<span class="hljs-string">&#x27;company&#x27;</span>,<span class="hljs-string">&#x27;tax_office&#x27;</span>,<span class="hljs-string">&#x27;tax_number&#x27;</span>,<span class="hljs-string">&#x27;identity_number&#x27;</span>,<span class="hljs-string">&#x27;mobile_phone&#x27;</span>,<span class="hljs-string">&#x27;office_phone&#x27;</span>,<span class="hljs-string">&#x27;email&#x27;</span>,<span class="hljs-string">&#x27;city_code&#x27;</span>,<span class="hljs-string">&#x27;town_code&#x27;</span>,<span class="hljs-string">&#x27;address&#x27;</span>,<span class="hljs-string">&#x27;password&#x27;</span>,<span class="hljs-string">&#x27;nationality&#x27;</span>,<span class="hljs-string">&#x27;birthdate&#x27;</span>,<span class="hljs-string">&#x27;gender&#x27;</span>,<span class="hljs-string">&#x27;home_phone&#x27;</span>,<span class="hljs-string">&#x27;post_code&#x27;</span>,<span class="hljs-string">&#x27;representative&#x27;</span>,<span class="hljs-string">&#x27;mail_notify&#x27;</span>,<span class="hljs-string">&#x27;sms_notify&#x27;</span>,<span class="hljs-string">&#x27;phone_notify&#x27;</span>] <span class="hljs-template-tag">%}</span><span class="language-xml">
+
+</span><span class="hljs-comment">{# Satış kanalı alanları: anahtar → kart (sıra bu listeye göre) #}</span><span class="language-xml">
+</span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> CHANNEL_MAP = [
+    {<span class="hljs-string">&#x27;KEY&#x27;</span>: <span class="hljs-string">&#x27;field6&#x27;</span>, <span class="hljs-string">&#x27;CH&#x27;</span>: 0, <span class="hljs-string">&#x27;VAL&#x27;</span>: <span class="hljs-string">&#x27;Evet&#x27;</span>},
+    {<span class="hljs-string">&#x27;KEY&#x27;</span>: <span class="hljs-string">&#x27;field7&#x27;</span>, <span class="hljs-string">&#x27;CH&#x27;</span>: <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;VAL&#x27;</span>: <span class="hljs-string">&#x27;Evet&#x27;</span>},
+    {<span class="hljs-string">&#x27;KEY&#x27;</span>: <span class="hljs-string">&#x27;field5&#x27;</span>, <span class="hljs-string">&#x27;CH&#x27;</span>: <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;VAL&#x27;</span>: <span class="hljs-string">&#x27;Evet&#x27;</span>}
+] <span class="hljs-template-tag">%}</span><span class="language-xml">
+</span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> CHANNEL_KEYS = [<span class="hljs-string">&#x27;field6&#x27;</span>, <span class="hljs-string">&#x27;field7&#x27;</span>, <span class="hljs-string">&#x27;field5&#x27;</span>] <span class="hljs-template-tag">%}</span><span class="language-xml">
+
+</span><span class="hljs-comment">{# Ek alanları adımlara ayır #}</span><span class="language-xml">
+</span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> CHANNEL_FIELDS = [] <span class="hljs-template-tag">%}</span><span class="language-xml">
+</span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> EXTRA_FIELDS = [] <span class="hljs-template-tag">%}</span><span class="language-xml">
+</span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> NOTIFY_FIELDS = [] <span class="hljs-template-tag">%}</span><span class="language-xml">
+</span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> PASSWORD_FIELD = null <span class="hljs-template-tag">%}</span><span class="language-xml">
+</span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">for</span> LIST <span class="hljs-keyword">in</span> CUSTOMER_FIELDS <span class="hljs-template-tag">%}</span><span class="language-xml">
+    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> TITLE = t[LIST.KEY]<span class="hljs-punctuation">|</span><span class="hljs-keyword">default</span>(LIST.TITLE) <span class="hljs-template-tag">%}</span><span class="language-xml">
+    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> LIST.KEY == <span class="hljs-string">&#x27;mail_notify&#x27;</span> or LIST.KEY == <span class="hljs-string">&#x27;sms_notify&#x27;</span> or LIST.KEY == <span class="hljs-string">&#x27;phone_notify&#x27;</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> LIST = LIST<span class="hljs-punctuation">|</span><span class="hljs-keyword">merge</span>({<span class="hljs-string">&#x27;CONTRACT_URL&#x27;</span>: LIST.KEY == <span class="hljs-string">&#x27;mail_notify&#x27;</span> ? EMAIL_CONTRACT_URL : LIST.KEY == <span class="hljs-string">&#x27;sms_notify&#x27;</span> ? SMS_CONTRACT_URL : PHONE_CONTRACT_URL }) <span class="hljs-template-tag">%}</span><span class="language-xml">
+        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> NOTIFY_FIELDS = NOTIFY_FIELDS<span class="hljs-punctuation">|</span><span class="hljs-keyword">merge</span>([LIST]) <span class="hljs-template-tag">%}</span><span class="language-xml">
+    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">elseif</span> LIST.INPUT_TYPE == <span class="hljs-string">&#x27;password&#x27;</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> PASSWORD_FIELD = LIST <span class="hljs-template-tag">%}</span><span class="language-xml">
+    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">elseif</span> LIST.KEY not <span class="hljs-keyword">in</span> KNOWN_KEYS and LIST.INPUT_TYPE not <span class="hljs-keyword">in</span> [<span class="hljs-string">&#x27;label&#x27;</span>, <span class="hljs-string">&#x27;title&#x27;</span>] <span class="hljs-template-tag">%}</span><span class="language-xml">
+        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> LIST.KEY <span class="hljs-keyword">in</span> CHANNEL_KEYS <span class="hljs-template-tag">%}</span><span class="language-xml">
+            </span><span class="hljs-comment">{# 2. adımda CHANNEL_MAP sırasıyla basılır #}</span><span class="language-xml">
+        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">else</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+            </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> EXTRA_FIELDS = EXTRA_FIELDS<span class="hljs-punctuation">|</span><span class="hljs-keyword">merge</span>([LIST]) <span class="hljs-template-tag">%}</span><span class="language-xml">
+        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+</span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endfor</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+
+</span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> CHANNEL_OPTIONS = [
+    {<span class="hljs-string">&#x27;TEXT&#x27;</span>: <span class="hljs-string">&#x27;Okul&#x27;</span>,     <span class="hljs-string">&#x27;DESC&#x27;</span>: <span class="hljs-string">&#x27;Okullara doğrudan satış&#x27;</span>, <span class="hljs-string">&#x27;ICON&#x27;</span>: <span class="hljs-string">&#x27;&lt;path d=&quot;M12 3 1 9l11 6 9-4.91V17h2V9L12 3z&quot;/&gt;&lt;path d=&quot;M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z&quot;/&gt;&#x27;</span>},
+    {<span class="hljs-string">&#x27;TEXT&#x27;</span>: <span class="hljs-string">&#x27;İnternet&#x27;</span>, <span class="hljs-string">&#x27;DESC&#x27;</span>: <span class="hljs-string">&#x27;Web sitesi ve pazaryerleri&#x27;</span>, <span class="hljs-string">&#x27;ICON&#x27;</span>: <span class="hljs-string">&#x27;&lt;path d=&quot;M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16zm2.95-8H5.07a7.99 7.99 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z&quot;/&gt;&#x27;</span>},
+    {<span class="hljs-string">&#x27;TEXT&#x27;</span>: <span class="hljs-string">&#x27;Mağaza&#x27;</span>,   <span class="hljs-string">&#x27;DESC&#x27;</span>: <span class="hljs-string">&#x27;Fiziksel mağaza&#x27;</span>, <span class="hljs-string">&#x27;ICON&#x27;</span>: <span class="hljs-string">&#x27;&lt;path d=&quot;M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z&quot;/&gt;&#x27;</span>}
+] <span class="hljs-template-tag">%}</span><span class="language-xml">
+
+</span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> IS_MEMBER_LOGGED_IN <span class="hljs-template-tag">%}</span><span class="language-xml">
+</span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">else</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+<span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+    <span class="hljs-selector-class">.dd-wizard</span> { <span class="hljs-attr">--dd-c</span>: <span class="hljs-built_in">var</span>(--primary, <span class="hljs-number">#ff6000</span>); <span class="hljs-attribute">max-width</span>: <span class="hljs-number">42rem</span>; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-steps</span> { <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">align-items</span>: flex-start; <span class="hljs-attribute">gap</span>: <span class="hljs-number">0</span>; <span class="hljs-attribute">counter-reset</span>: ddstep; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-step</span> { <span class="hljs-attribute">flex</span>: <span class="hljs-number">1</span> <span class="hljs-number">1</span> <span class="hljs-number">0</span>; <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">flex-direction</span>: column; <span class="hljs-attribute">align-items</span>: center; <span class="hljs-attribute">gap</span>: .<span class="hljs-number">4rem</span>; <span class="hljs-attribute">position</span>: relative; <span class="hljs-attribute">text-align</span>: center; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-step</span><span class="hljs-selector-pseudo">:not</span>(<span class="hljs-selector-pseudo">:last-child</span>)<span class="hljs-selector-pseudo">::after</span> { <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot;&quot;</span>; <span class="hljs-attribute">position</span>: absolute; <span class="hljs-attribute">top</span>: <span class="hljs-number">17px</span>; <span class="hljs-attribute">left</span>: <span class="hljs-built_in">calc</span>(<span class="hljs-number">50%</span> + <span class="hljs-number">22px</span>); <span class="hljs-attribute">right</span>: <span class="hljs-built_in">calc</span>(-<span class="hljs-number">50%</span> + <span class="hljs-number">22px</span>); <span class="hljs-attribute">height</span>: <span class="hljs-number">2px</span>; <span class="hljs-attribute">background</span>: <span class="hljs-number">#e5e7eb</span>; <span class="hljs-attribute">transition</span>: background .<span class="hljs-number">3s</span>; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-step</span><span class="hljs-selector-class">.is-done</span><span class="hljs-selector-pseudo">:not</span>(<span class="hljs-selector-pseudo">:last-child</span>)<span class="hljs-selector-pseudo">::after</span> { <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--dd-c); }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-step-dot</span> { <span class="hljs-attribute">width</span>: <span class="hljs-number">36px</span>; <span class="hljs-attribute">height</span>: <span class="hljs-number">36px</span>; <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">9999px</span>; <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">align-items</span>: center; <span class="hljs-attribute">justify-content</span>: center; <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">600</span>; <span class="hljs-attribute">font-size</span>: .<span class="hljs-number">875rem</span>; <span class="hljs-attribute">background</span>: <span class="hljs-number">#f3f4f6</span>; <span class="hljs-attribute">color</span>: <span class="hljs-number">#9ca3af</span>; <span class="hljs-attribute">border</span>: <span class="hljs-number">2px</span> solid <span class="hljs-number">#e5e7eb</span>; <span class="hljs-attribute">transition</span>: all .<span class="hljs-number">3s</span>; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-step</span><span class="hljs-selector-class">.is-active</span> <span class="hljs-selector-class">.dd-step-dot</span> { <span class="hljs-attribute">background</span>: <span class="hljs-number">#fff</span>; <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--dd-c); <span class="hljs-attribute">border-color</span>: <span class="hljs-built_in">var</span>(--dd-c); <span class="hljs-attribute">box-shadow</span>: <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">4px</span> <span class="hljs-built_in">color-mix</span>(in srgb, <span class="hljs-built_in">var</span>(--dd-c) <span class="hljs-number">15%</span>, transparent); }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-step</span><span class="hljs-selector-class">.is-done</span> <span class="hljs-selector-class">.dd-step-dot</span> { <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--dd-c); <span class="hljs-attribute">border-color</span>: <span class="hljs-built_in">var</span>(--dd-c); <span class="hljs-attribute">color</span>: <span class="hljs-number">#fff</span>; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-step-label</span> { <span class="hljs-attribute">font-size</span>: .<span class="hljs-number">75rem</span>; <span class="hljs-attribute">color</span>: <span class="hljs-number">#9ca3af</span>; <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.2</span>; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-step</span><span class="hljs-selector-class">.is-active</span> <span class="hljs-selector-class">.dd-step-label</span>, <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-step</span><span class="hljs-selector-class">.is-done</span> <span class="hljs-selector-class">.dd-step-label</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--body, <span class="hljs-number">#404040</span>); <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">600</span>; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-panel</span> { <span class="hljs-attribute">display</span>: none; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-panel</span><span class="hljs-selector-class">.is-active</span> { <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">animation</span>: ddFade .<span class="hljs-number">25s</span> ease; }
+    <span class="hljs-keyword">@keyframes</span> ddFade { <span class="hljs-selector-tag">from</span> { <span class="hljs-attribute">opacity</span>: <span class="hljs-number">0</span>; <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translateY</span>(<span class="hljs-number">6px</span>); } <span class="hljs-selector-tag">to</span> { <span class="hljs-attribute">opacity</span>: <span class="hljs-number">1</span>; <span class="hljs-attribute">transform</span>: none; } }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-section-title</span> { <span class="hljs-attribute">font-size</span>: .<span class="hljs-number">875rem</span>; <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">600</span>; <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">align-items</span>: center; <span class="hljs-attribute">gap</span>: .<span class="hljs-number">5rem</span>; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-section-title</span><span class="hljs-selector-pseudo">::before</span> { <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot;&quot;</span>; <span class="hljs-attribute">width</span>: <span class="hljs-number">4px</span>; <span class="hljs-attribute">height</span>: <span class="hljs-number">14px</span>; <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">2px</span>; <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--dd-c); }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-invalid</span> <span class="hljs-selector-class">.form-control</span> { <span class="hljs-attribute">border-color</span>: <span class="hljs-number">#dc2626</span> <span class="hljs-meta">!important</span>; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-error</span> { <span class="hljs-attribute">color</span>: <span class="hljs-number">#dc2626</span>; <span class="hljs-attribute">font-size</span>: .<span class="hljs-number">75rem</span>; <span class="hljs-attribute">margin-top</span>: .<span class="hljs-number">25rem</span>; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-channel</span> { <span class="hljs-attribute">position</span>: relative; <span class="hljs-attribute">display</span>: block; <span class="hljs-attribute">cursor</span>: pointer; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-channel</span> <span class="hljs-selector-tag">input</span> { <span class="hljs-attribute">position</span>: absolute; <span class="hljs-attribute">opacity</span>: <span class="hljs-number">0</span>; <span class="hljs-attribute">pointer-events</span>: none; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-channel-card</span> { <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">flex-direction</span>: column; <span class="hljs-attribute">align-items</span>: center; <span class="hljs-attribute">gap</span>: .<span class="hljs-number">5rem</span>; <span class="hljs-attribute">padding</span>: <span class="hljs-number">1.25rem</span> .<span class="hljs-number">75rem</span>; <span class="hljs-attribute">border</span>: <span class="hljs-number">2px</span> solid <span class="hljs-number">#e5e7eb</span>; <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--radius, <span class="hljs-number">14px</span>); <span class="hljs-attribute">text-align</span>: center; <span class="hljs-attribute">transition</span>: all .<span class="hljs-number">2s</span>; <span class="hljs-attribute">height</span>: <span class="hljs-number">100%</span>; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-channel-card</span> svg { <span class="hljs-attribute">width</span>: <span class="hljs-number">34px</span>; <span class="hljs-attribute">height</span>: <span class="hljs-number">34px</span>; fill: <span class="hljs-number">#9ca3af</span>; <span class="hljs-attribute">transition</span>: fill .<span class="hljs-number">2s</span>; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-channel</span><span class="hljs-selector-pseudo">:hover</span> <span class="hljs-selector-class">.dd-channel-card</span> { <span class="hljs-attribute">border-color</span>: <span class="hljs-built_in">color-mix</span>(in srgb, <span class="hljs-built_in">var</span>(--dd-c) <span class="hljs-number">50%</span>, <span class="hljs-number">#e5e7eb</span>); }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-channel</span> <span class="hljs-selector-tag">input</span><span class="hljs-selector-pseudo">:checked</span> + <span class="hljs-selector-class">.dd-channel-card</span> { <span class="hljs-attribute">border-color</span>: <span class="hljs-built_in">var</span>(--dd-c); <span class="hljs-attribute">background</span>: <span class="hljs-built_in">color-mix</span>(in srgb, <span class="hljs-built_in">var</span>(--dd-c) <span class="hljs-number">6%</span>, <span class="hljs-number">#fff</span>); }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-channel</span> <span class="hljs-selector-tag">input</span><span class="hljs-selector-pseudo">:checked</span> + <span class="hljs-selector-class">.dd-channel-card</span> svg { fill: <span class="hljs-built_in">var</span>(--dd-c); }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-channel</span> <span class="hljs-selector-tag">input</span><span class="hljs-selector-pseudo">:focus</span>-visible + <span class="hljs-selector-class">.dd-channel-card</span> { <span class="hljs-attribute">outline</span>: <span class="hljs-number">2px</span> solid <span class="hljs-built_in">var</span>(--dd-c); <span class="hljs-attribute">outline-offset</span>: <span class="hljs-number">2px</span>; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-channel-check</span> { <span class="hljs-attribute">position</span>: absolute; <span class="hljs-attribute">top</span>: <span class="hljs-number">8px</span>; <span class="hljs-attribute">right</span>: <span class="hljs-number">8px</span>; <span class="hljs-attribute">width</span>: <span class="hljs-number">20px</span>; <span class="hljs-attribute">height</span>: <span class="hljs-number">20px</span>; <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">9999px</span>; <span class="hljs-attribute">border</span>: <span class="hljs-number">2px</span> solid <span class="hljs-number">#d1d5db</span>; <span class="hljs-attribute">background</span>: <span class="hljs-number">#fff</span>; <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">align-items</span>: center; <span class="hljs-attribute">justify-content</span>: center; <span class="hljs-attribute">transition</span>: all .<span class="hljs-number">2s</span>; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-channel</span> <span class="hljs-selector-tag">input</span><span class="hljs-selector-pseudo">:checked</span> ~ <span class="hljs-selector-class">.dd-channel-check</span> { <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--dd-c); <span class="hljs-attribute">border-color</span>: <span class="hljs-built_in">var</span>(--dd-c); }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-channel-check</span> svg { <span class="hljs-attribute">width</span>: <span class="hljs-number">12px</span>; <span class="hljs-attribute">height</span>: <span class="hljs-number">12px</span>; fill: <span class="hljs-number">#fff</span>; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-nav</span> { <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">gap</span>: .<span class="hljs-number">75rem</span>; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-nav</span> <span class="hljs-selector-class">.btn</span> { <span class="hljs-attribute">flex</span>: <span class="hljs-number">1</span> <span class="hljs-number">1</span> <span class="hljs-number">0</span>; }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-btn-back</span> { <span class="hljs-attribute">background</span>: <span class="hljs-number">#fff</span>; <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#e5e7eb</span>; <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--body, <span class="hljs-number">#404040</span>); }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-btn-back</span><span class="hljs-selector-pseudo">:hover</span> { <span class="hljs-attribute">border-color</span>: <span class="hljs-built_in">var</span>(--dd-c); <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--dd-c); }
+    <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-note</span> { <span class="hljs-attribute">background</span>: <span class="hljs-built_in">color-mix</span>(in srgb, <span class="hljs-built_in">var</span>(--dd-c) <span class="hljs-number">6%</span>, <span class="hljs-number">#fff</span>); <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--radius, <span class="hljs-number">14px</span>); <span class="hljs-attribute">padding</span>: .<span class="hljs-number">75rem</span> <span class="hljs-number">1rem</span>; <span class="hljs-attribute">font-size</span>: .<span class="hljs-number">75rem</span>; <span class="hljs-attribute">color</span>: <span class="hljs-number">#6b7280</span>; }
+    <span class="hljs-keyword">@media</span> (<span class="hljs-attribute">max-width</span>: <span class="hljs-number">480px</span>) { <span class="hljs-selector-class">.dd-wizard</span> <span class="hljs-selector-class">.dd-step-label</span> { <span class="hljs-attribute">font-size</span>: .<span class="hljs-number">65rem</span>; } }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-full mb-4 lg:mb-6 md:max-w-2xl mx-auto text-sm dd-wizard&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;dd-wizard-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-full flex flex-wrap justify-center p-4 lg:p-8 bg-white rounded-custom gap-8&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-full text-center flex flex-col gap-2&quot;</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">h4</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-center text-2xl font-semibold&quot;</span>&gt;</span>Bayilik Başvuru Formu<span class="hljs-tag">&lt;/<span class="hljs-name">h4</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-gray-500 text-sm&quot;</span>&gt;</span>Bayilik ağımıza katılmak için başvurunuzu adım adım tamamlayın.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+        </span><span class="hljs-comment">{# Adım göstergesi #}</span><span class="language-xml">
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-full dd-steps&quot;</span> <span class="hljs-attr">data-dd</span>=<span class="hljs-string">&quot;steps&quot;</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-step is-active&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-step-dot&quot;</span>&gt;</span>1<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-step-label&quot;</span>&gt;</span>Temel Bilgiler<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-step&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-step-dot&quot;</span>&gt;</span>2<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-step-label&quot;</span>&gt;</span>Satış Kanalı<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-step&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-step-dot&quot;</span>&gt;</span>3<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-step-label&quot;</span>&gt;</span>Mevcut Bayilikler<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-step&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-step-dot&quot;</span>&gt;</span>4<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-step-label&quot;</span>&gt;</span>Şifre ve Onay<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+        <span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-full flex flex-col gap-6 bg-white rounded-custom&quot;</span> <span class="hljs-attr">action</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">method</span>=<span class="hljs-string">&quot;POST&quot;</span> <span class="hljs-attr">novalidate</span> <span class="hljs-attr">autocomplete</span>=<span class="hljs-string">&quot;off&quot;</span> <span class="hljs-attr">data-toggle</span>=<span class="hljs-string">&quot;register&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;dd-form-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;hidden&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;UyeGrupId&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;-1&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;UyeGrupId&quot;</span>&gt;</span>
+
+            </span><span class="hljs-comment">{# ───────── ADIM 1: Temel ve iletişim bilgileri ───────── #}</span><span class="language-xml">
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-panel is-active flex-col gap-6&quot;</span> <span class="hljs-attr">data-dd-panel</span>=<span class="hljs-string">&quot;1&quot;</span>&gt;</span>
+                </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">for</span> GROUP <span class="hljs-keyword">in</span> [<span class="hljs-string">&#x27;basic&#x27;</span>, <span class="hljs-string">&#x27;contact&#x27;</span>] <span class="hljs-template-tag">%}</span><span class="language-xml">
+                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;flex flex-col gap-4&quot;</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-section-title&quot;</span>&gt;</span></span><span class="hljs-template-variable">&#123;{ GROUP == <span class="hljs-string">&#x27;basic&#x27;</span> ? <span class="hljs-string">&#x27;Temel Bilgiler&#x27;</span> : <span class="hljs-string">&#x27;İletişim Bilgileri&#x27;</span> }}</span><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-full grid grid-cols-12 gap-4&quot;</span>&gt;</span>
+                            </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">for</span> ITEM <span class="hljs-keyword">in</span> STEP<span class="hljs-number">1</span>_KEYS <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> ITEM.GROUP == GROUP <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">for</span> FIELD <span class="hljs-keyword">in</span> CUSTOMER_FIELDS <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> FIELD.KEY == ITEM.KEY <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                            </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> LIST = FIELD<span class="hljs-punctuation">|</span><span class="hljs-keyword">merge</span>({<span class="hljs-string">&#x27;IS_REQUIRED&#x27;</span>: true}) <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                            </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> TITLE = t[LIST.KEY]<span class="hljs-punctuation">|</span><span class="hljs-keyword">default</span>(LIST.TITLE) <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                            </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> VALIDATE = LIST.KEY == <span class="hljs-string">&#x27;identity_number&#x27;</span> ? <span class="hljs-string">&#x27;tckn&#x27;</span> : LIST.KEY == <span class="hljs-string">&#x27;tax_number&#x27;</span> ? <span class="hljs-string">&#x27;vkn&#x27;</span> : LIST.KEY == <span class="hljs-string">&#x27;post_code&#x27;</span> ? <span class="hljs-string">&#x27;postcode&#x27;</span> : LIST.INPUT_TYPE == <span class="hljs-string">&#x27;tel&#x27;</span> ? <span class="hljs-string">&#x27;phone&#x27;</span> : LIST.INPUT_TYPE == <span class="hljs-string">&#x27;email&#x27;</span> ? <span class="hljs-string">&#x27;email&#x27;</span> : <span class="hljs-string">&#x27;&#x27;</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-span-12 sm:col-span-</span></span></span><span class="hljs-template-variable">&#123;{ ITEM.SIZE }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string"> form-item&quot;</span> <span class="hljs-attr">data-dd-field</span>&gt;</span>
+                                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;relative&quot;</span>&gt;</span>
+                                                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> LIST.INPUT_TYPE == <span class="hljs-string">&#x27;textarea&#x27;</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                                        <span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ LIST.KEY }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>
+                                                            <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-control required&quot;</span>
+                                                            <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ TITLE }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">data-placeholder</span>
+                                                            <span class="hljs-attr">data-dd-required</span> <span class="hljs-attr">data-dd-label</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ TITLE }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>
+                                                            </span></span><span class="hljs-template-variable">&#123;{ register_input_attributes(LIST) }}</span><span class="language-xml"><span class="hljs-tag">&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span>
+                                                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">else</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ LIST.KEY }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>
+                                                            <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-control required&quot;</span>
+                                                            <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ TITLE }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">data-placeholder</span>
+                                                            <span class="hljs-attr">data-dd-required</span> <span class="hljs-attr">data-dd-label</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ TITLE }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>
+                                                            </span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> VALIDATE <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-attr">data-dd-validate</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ VALIDATE }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span></span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag">
+                                                            </span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> LIST.KEY == <span class="hljs-string">&#x27;tax_number&#x27;</span> <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-attr">inputmode</span>=<span class="hljs-string">&quot;numeric&quot;</span> <span class="hljs-attr">maxlength</span>=<span class="hljs-string">&quot;11&quot;</span></span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag">
+                                                            </span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> LIST.KEY == <span class="hljs-string">&#x27;identity_number&#x27;</span> <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-attr">inputmode</span>=<span class="hljs-string">&quot;numeric&quot;</span></span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag">
+                                                            </span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> LIST.KEY == <span class="hljs-string">&#x27;post_code&#x27;</span> <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-attr">inputmode</span>=<span class="hljs-string">&quot;numeric&quot;</span> <span class="hljs-attr">maxlength</span>=<span class="hljs-string">&quot;5&quot;</span></span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag">
+                                                            </span></span><span class="hljs-template-variable">&#123;{ register_input_attributes(LIST) }}</span><span class="language-xml"><span class="hljs-tag">&gt;</span>
+                                                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                                    <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ LIST.KEY }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-label&quot;</span>&gt;</span>
+                                                        </span><span class="hljs-template-variable">&#123;{ TITLE }}</span><span class="language-xml">
+                                                    <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+                                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endfor</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                            </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endfor</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endfor</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-note&quot;</span>&gt;</span>Bayilik başvurusu yalnızca T.C. vatandaşları tarafından yapılabilir. Şahıs şirketlerinde vergi numarası alanına T.C. kimlik numaranızı yazabilirsiniz.<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+            </span><span class="hljs-comment">{# ───────── ADIM 2: Satış kanalı ───────── #}</span><span class="language-xml">
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-panel flex-col gap-4&quot;</span> <span class="hljs-attr">data-dd-panel</span>=<span class="hljs-string">&quot;2&quot;</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;flex flex-col gap-1&quot;</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-section-title&quot;</span>&gt;</span>Satış Kanalınız<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-xs text-gray-500&quot;</span>&gt;</span>Ürünleri hangi kanallardan satıyorsunuz? Birden fazla seçebilirsiniz.<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;grid grid-cols-1 sm:grid-cols-3 gap-3&quot;</span> <span class="hljs-attr">data-dd-group</span>=<span class="hljs-string">&quot;channel&quot;</span> <span class="hljs-attr">data-dd-label</span>=<span class="hljs-string">&quot;Satış kanalı&quot;</span>&gt;</span>
+                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> CH_FOUND = 0 <span class="hljs-template-tag">%}</span><span class="language-xml">
+                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">for</span> MAP <span class="hljs-keyword">in</span> CHANNEL_MAP <span class="hljs-template-tag">%}</span><span class="language-xml">
+                        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">for</span> LIST <span class="hljs-keyword">in</span> CUSTOMER_FIELDS <span class="hljs-template-tag">%}</span><span class="language-xml">
+                            </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> LIST.KEY == MAP.KEY <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> CH_FOUND = CH_FOUND + <span class="hljs-number">1</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> CH = CHANNEL_OPTIONS[MAP.CH] <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> TITLE = t[LIST.KEY]<span class="hljs-punctuation">|</span><span class="hljs-keyword">default</span>(LIST.TITLE) <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-channel&quot;</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ LIST.KEY }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ LIST.KEY }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ MAP.VAL }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">data-dd-channel</span> </span></span><span class="hljs-template-variable">&#123;{ register_input_attributes(LIST) }}</span><span class="language-xml"><span class="hljs-tag">&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-channel-card&quot;</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">svg</span> <span class="hljs-attr">viewBox</span>=<span class="hljs-string">&quot;0 0 24 24&quot;</span>&gt;</span></span><span class="hljs-template-variable">&#123;{ CH.ICON<span class="hljs-punctuation">|</span><span class="hljs-keyword">raw</span> }}</span><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">svg</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;font-semibold&quot;</span>&gt;</span></span><span class="hljs-template-variable">&#123;{ CH.TEXT }}</span><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-xs text-gray-500&quot;</span>&gt;</span></span><span class="hljs-template-variable">&#123;{ CH.DESC }}</span><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-channel-check&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">svg</span> <span class="hljs-attr">viewBox</span>=<span class="hljs-string">&quot;0 0 24 24&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">path</span> <span class="hljs-attr">d</span>=<span class="hljs-string">&quot;M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z&quot;</span>/&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">svg</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+                            </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endfor</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endfor</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> CH_FOUND == 0 <span class="hljs-template-tag">%}</span><span class="language-xml">
+                        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-note sm:col-span-3&quot;</span>&gt;</span>Satış kanalı alanları bayi kayıt formuna eklenmemiş (panel: Üye Bilgi Alan Yönetimi <span class="hljs-symbol">&amp;gt;</span> Bayi Kayıt).<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-error hidden&quot;</span> <span class="hljs-attr">data-dd-group-error</span>=<span class="hljs-string">&quot;channel&quot;</span>&gt;</span>Lütfen en az bir satış kanalı seçin.<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+            </span><span class="hljs-comment">{# ───────── ADIM 3: Mevcut bayilikler ───────── #}</span><span class="language-xml">
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-panel flex-col gap-4&quot;</span> <span class="hljs-attr">data-dd-panel</span>=<span class="hljs-string">&quot;3&quot;</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;flex flex-col gap-1&quot;</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-section-title&quot;</span>&gt;</span>Mevcut Bayilikleriniz<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-xs text-gray-500&quot;</span>&gt;</span>Bayiliğini yaptığınız firmaları ve markaları yazın. Yoksa boş bırakabilirsiniz.<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-full grid grid-cols-12 gap-4&quot;</span>&gt;</span>
+                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> EXTRA_FIELDS<span class="hljs-punctuation">|</span><span class="hljs-keyword">length</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">for</span> LIST <span class="hljs-keyword">in</span> EXTRA_FIELDS <span class="hljs-template-tag">%}</span><span class="language-xml">
+                            </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> TITLE = t[LIST.KEY]<span class="hljs-punctuation">|</span><span class="hljs-keyword">default</span>(LIST.TITLE) <span class="hljs-template-tag">%}</span><span class="language-xml">
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-span-12 form-item&quot;</span> <span class="hljs-attr">data-dd-field</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;relative&quot;</span>&gt;</span>
+                                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> LIST.INPUT_TYPE == <span class="hljs-string">&#x27;textarea&#x27;</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ LIST.KEY }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-control </span></span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> LIST.IS_REQUIRED <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">required</span></span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">rows</span>=<span class="hljs-string">&quot;5&quot;</span>
+                                            <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ TITLE }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">data-placeholder</span> <span class="hljs-attr">data-dd-label</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ TITLE }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> </span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> LIST.IS_REQUIRED <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-attr">data-dd-required</span></span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag">
+                                            </span></span><span class="hljs-template-variable">&#123;{ register_input_attributes(LIST) }}</span><span class="language-xml"><span class="hljs-tag">&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span>
+                                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">elseif</span> LIST.INPUT_TYPE == <span class="hljs-string">&#x27;select&#x27;</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">select</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ LIST.KEY }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-control </span></span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> LIST.IS_REQUIRED <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">required</span></span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">data-placeholder</span> <span class="hljs-attr">data-dd-label</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ TITLE }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> </span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> LIST.IS_REQUIRED <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-attr">data-dd-required</span></span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag">
+                                            </span></span><span class="hljs-template-variable">&#123;{ register_input_attributes(LIST) }}</span><span class="language-xml"><span class="hljs-tag">&gt;</span>
+                                            <span class="hljs-tag">&lt;<span class="hljs-name">option</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;&quot;</span>&gt;</span></span><span class="hljs-template-variable">&#123;{ t.choose }}</span><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">option</span>&gt;</span>
+                                            </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">for</span> OPTION <span class="hljs-keyword">in</span> LIST.OPTIONS <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">option</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ OPTION }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span></span><span class="hljs-template-variable">&#123;{ OPTION }}</span><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">option</span>&gt;</span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endfor</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                        <span class="hljs-tag">&lt;/<span class="hljs-name">select</span>&gt;</span>
+                                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">else</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ LIST.KEY }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-control </span></span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> LIST.IS_REQUIRED <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">required</span></span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>
+                                            <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ TITLE }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">data-placeholder</span> <span class="hljs-attr">data-dd-label</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ TITLE }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> </span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> LIST.IS_REQUIRED <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-attr">data-dd-required</span></span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag">
+                                            </span></span><span class="hljs-template-variable">&#123;{ register_input_attributes(LIST) }}</span><span class="language-xml"><span class="hljs-tag">&gt;</span>
+                                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ LIST.KEY }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-label&quot;</span>&gt;</span></span><span class="hljs-template-variable">&#123;{ TITLE }}</span><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endfor</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+            </span><span class="hljs-comment">{# ───────── ADIM 4: Şifre, izinler ve sözleşmeler ───────── #}</span><span class="language-xml">
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-panel flex-col gap-6&quot;</span> <span class="hljs-attr">data-dd-panel</span>=<span class="hljs-string">&quot;4&quot;</span>&gt;</span>
+                </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> PASSWORD_FIELD <span class="hljs-template-tag">%}</span><span class="language-xml">
+                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> LIST = PASSWORD_FIELD<span class="hljs-punctuation">|</span><span class="hljs-keyword">merge</span>({<span class="hljs-string">&#x27;IS_REQUIRED&#x27;</span>: true}) <span class="hljs-template-tag">%}</span><span class="language-xml">
+                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> TITLE = t[LIST.KEY]<span class="hljs-punctuation">|</span><span class="hljs-keyword">default</span>(LIST.TITLE) <span class="hljs-template-tag">%}</span><span class="language-xml">
+                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;flex flex-col gap-4&quot;</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-section-title&quot;</span>&gt;</span>Şifre Oluşturun<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;flex flex-col gap-2&quot;</span> <span class="hljs-attr">data-dd-field</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-group&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-item&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;relative&quot;</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;password-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>
+                                            <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-control required&quot;</span>
+                                            <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ TITLE }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">data-placeholder</span>
+                                            <span class="hljs-attr">data-dd-required</span> <span class="hljs-attr">data-dd-validate</span>=<span class="hljs-string">&quot;password&quot;</span> <span class="hljs-attr">data-dd-label</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ TITLE }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>
+                                            <span class="hljs-attr">data-selector</span>=<span class="hljs-string">&quot;#pass-difficulty-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>
+                                            </span></span><span class="hljs-template-variable">&#123;{ register_input_attributes(LIST) }}</span><span class="language-xml"><span class="hljs-tag">&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;password-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-label&quot;</span>&gt;</span></span><span class="hljs-template-variable">&#123;{ TITLE }}</span><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;password-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-toggle&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-append cursor-pointer&quot;</span>
+                                    <span class="hljs-attr">data-selector</span>=<span class="hljs-string">&quot;#password-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>
+                                    <span class="hljs-attr">data-toggle</span>=<span class="hljs-string">&quot;password-toggle&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">svg</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://www.w3.org/2000/svg&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;16&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;16&quot;</span> <span class="hljs-attr">fill</span>=<span class="hljs-string">&quot;currentColor&quot;</span> <span class="hljs-attr">viewBox</span>=<span class="hljs-string">&quot;0 0 16 16&quot;</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">path</span> <span class="hljs-attr">d</span>=<span class="hljs-string">&quot;M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z&quot;</span>/&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">path</span> <span class="hljs-attr">d</span>=<span class="hljs-string">&quot;M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0&quot;</span>/&gt;</span>
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">svg</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;pass-difficulty-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;flex items-center gap-4 hidden&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;shrink-0 text-xs font-semibold&quot;</span> <span class="hljs-attr">data-toggle</span>=<span class="hljs-string">&quot;password-difficulty-title&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;flex flex-1 h-1.5 bg-slate-100 rounded-md overflow-hidden&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h-full w-0 transition-all ease-in-out delay-150 duration-300&quot;</span> <span class="hljs-attr">data-toggle</span>=<span class="hljs-string">&quot;password-difficulty-progressbar&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-xs text-gray-500&quot;</span>&gt;</span></span><span class="hljs-template-variable">&#123;{ t.password_difficulty_desc<span class="hljs-punctuation">|</span><span class="hljs-keyword">raw</span> }}</span><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;flex flex-col gap-3&quot;</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-section-title&quot;</span>&gt;</span>İzinler ve Sözleşmeler<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-xs text-gray-500&quot;</span>&gt;</span>Bayilik süreçlerinin yürütülebilmesi için aşağıdaki izin ve onayların tamamı zorunludur.<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> NOTIFY_FIELDS<span class="hljs-punctuation">|</span><span class="hljs-keyword">length</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> UNIFY_APPROVAL_PERMISSIONS <span class="hljs-template-tag">%}</span><span class="language-xml">
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-item&quot;</span> <span class="hljs-attr">data-dd-field</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;relative flex&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;notifys-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;notifys&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;1&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-control required&quot;</span> <span class="hljs-attr">data-dd-required</span> <span class="hljs-attr">data-dd-label</span>=<span class="hljs-string">&quot;İletişim izinleri&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;notifys-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;notifys-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-label&quot;</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;input-checkbox&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-xs text-gray-500&quot;</span>&gt;</span>
+                                            </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> UNIFIED_FIELD <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                                </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">for</span> LIST <span class="hljs-keyword">in</span> NOTIFY_FIELDS <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                                    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;hidden&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ LIST.KEY }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span>
+                                                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-body hover:underline&quot;</span> <span class="hljs-attr">data-url</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ LIST.CONTRACT_URL }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">data-toggle</span>=<span class="hljs-string">&quot;popup&quot;</span>&gt;</span></span><span class="hljs-template-variable">&#123;{ t[LIST.KEY] }}</span><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> not loop.last <span class="hljs-template-tag">%}</span><span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>, <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span></span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                                </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endfor</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                            </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endset</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                            </span><span class="hljs-template-variable">&#123;{ t.unified_notifiy_desc<span class="hljs-punctuation">|</span><span class="hljs-keyword">replace</span>({<span class="hljs-string">&quot;%UNIFIED_FIELD%&quot;</span>: UNIFIED_FIELD})<span class="hljs-punctuation">|</span><span class="hljs-keyword">raw</span> }}</span><span class="language-xml">
+                                        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">else</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;grid grid-cols-3 gap-2&quot;</span>&gt;</span>
+                                </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">for</span> LIST <span class="hljs-keyword">in</span> NOTIFY_FIELDS <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-item&quot;</span> <span class="hljs-attr">data-dd-field</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;relative flex&quot;</span>&gt;</span>
+                                            <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ LIST.KEY }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ LIST.KEY }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;1&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-control required&quot;</span> <span class="hljs-attr">data-dd-required</span> <span class="hljs-attr">data-dd-label</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ t[LIST.KEY] }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string"> izni&quot;</span>&gt;</span>
+                                            <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ LIST.KEY }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ LIST.KEY }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-label&quot;</span>&gt;</span>
+                                                <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;input-checkbox&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-xs&quot;</span>&gt;</span>
+                                                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-body hover:underline&quot;</span> <span class="hljs-attr">data-url</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ LIST.CONTRACT_URL }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">data-toggle</span>=<span class="hljs-string">&quot;popup&quot;</span>&gt;</span></span><span class="hljs-template-variable">&#123;{ t[LIST.KEY] }}</span><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                            <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+                                        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endfor</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+
+                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> DISPLAY_PRIVACY <span class="hljs-template-tag">%}</span><span class="language-xml">
+                        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-item&quot;</span> <span class="hljs-attr">data-dd-field</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;relative flex&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;privacy-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;privacy&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;1&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-control required&quot;</span> <span class="hljs-attr">data-dd-required</span> <span class="hljs-attr">data-dd-label</span>=<span class="hljs-string">&quot;Üyelik sözleşmesi&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;privacy-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;privacy-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-label&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;input-checkbox&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-xs text-gray-500&quot;</span>&gt;</span>
+                                        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> PRIVACY_LINK = <span class="hljs-string">&quot;&lt;span class=&#x27;text-body hover:underline&#x27; data-url=&#x27;#{ MEMBERSHIP_URL }&#x27; data-toggle=&#x27;popup&#x27;&gt;#{t.privacy_membership_link}&lt;/span&gt;&quot;</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                        </span><span class="hljs-template-variable">&#123;{ t.privacy_membership_desc<span class="hljs-punctuation">|</span><span class="hljs-keyword">replace</span>({<span class="hljs-string">&quot;%PRIVACY_LINK%&quot;</span>: PRIVACY_LINK})<span class="hljs-punctuation">|</span><span class="hljs-keyword">raw</span> }}</span><span class="language-xml">
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+
+                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">if</span> DISPLAY_KVKK <span class="hljs-template-tag">%}</span><span class="language-xml">
+                        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-item&quot;</span> <span class="hljs-attr">data-dd-field</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;relative flex&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;kvkk-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;kvkk&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;1&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-control required&quot;</span> <span class="hljs-attr">data-dd-required</span> <span class="hljs-attr">data-dd-label</span>=<span class="hljs-string">&quot;KVKK sözleşmesi&quot;</span>&gt;</span>
+                                <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;kvkk-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;kvkk-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">-label&quot;</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;input-checkbox&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                                    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-xs text-gray-500&quot;</span>&gt;</span>
+                                        </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">set</span> KVKK_LINK = <span class="hljs-string">&quot;&lt;span class=&#x27;text-body hover:underline&#x27; data-url=&#x27;#{ KVKK_URL }&#x27; data-toggle=&#x27;popup&#x27;&gt;#{t.kvkk_link}&lt;/span&gt;&quot;</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                                        </span><span class="hljs-template-variable">&#123;{ t.kvkk_desc<span class="hljs-punctuation">|</span><span class="hljs-keyword">replace</span>({<span class="hljs-string">&quot;%KVKK_LINK%&quot;</span>: KVKK_LINK})<span class="hljs-punctuation">|</span><span class="hljs-keyword">raw</span> }}</span><span class="language-xml">
+                                    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                                <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+                            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                    </span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span><span class="language-xml">
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+                <span class="hljs-tag">&lt;<span class="hljs-name">template</span> <span class="hljs-attr">data-toggle</span>=<span class="hljs-string">&quot;captcha&quot;</span> <span class="hljs-attr">data-key</span>=<span class="hljs-string">&quot;vendor_register&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">template</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+            </span><span class="hljs-comment">{# Gezinme #}</span><span class="language-xml">
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dd-nav&quot;</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn dd-btn-back font-bold hidden&quot;</span> <span class="hljs-attr">data-dd</span>=<span class="hljs-string">&quot;prev&quot;</span>&gt;</span>Geri<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-primary font-bold&quot;</span> <span class="hljs-attr">data-dd</span>=<span class="hljs-string">&quot;next&quot;</span>&gt;</span>Devam Et<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;vendor-register-btn-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;submit&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-primary font-bold hidden&quot;</span> <span class="hljs-attr">data-dd</span>=<span class="hljs-string">&quot;submit&quot;</span>&gt;</span>
+                    Başvuruyu Gönder
+                <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
+
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-full flex justify-center&quot;</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;[&amp;.active]:hidden&quot;</span>&gt;</span>
+                </span><span class="hljs-template-variable">&#123;{ t.vendor_login_desc_<span class="hljs-number">1</span> }}</span><span class="language-xml">
+                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;tab-login-btn-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>
+                    <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;inline-flex items-center gap-1 font-semibold text-primary hover:underline&quot;</span>
+                    <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-variable">&#123;{ <span class="hljs-name">url</span>(<span class="hljs-number">21</span>,<span class="hljs-string">&#x27;page&#x27;</span>) }}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span></span><span class="hljs-template-variable">&#123;{ t.vendor_login_desc_<span class="hljs-number">2</span> }}</span><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">svg</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://www.w3.org/2000/svg&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;10&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;10&quot;</span> <span class="hljs-attr">fill</span>=<span class="hljs-string">&quot;currentColor&quot;</span> <span class="hljs-attr">viewBox</span>=<span class="hljs-string">&quot;0 0 16 16&quot;</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">path</span> <span class="hljs-attr">fill-rule</span>=<span class="hljs-string">&quot;evenodd&quot;</span> <span class="hljs-attr">d</span>=<span class="hljs-string">&quot;M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708&quot;</span>/&gt;</span>
+                    <span class="hljs-tag">&lt;/<span class="hljs-name">svg</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+(<span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">var</span> root = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;dd-wizard-</span></span></span><span class="hljs-template-variable">&#123;{ BLOCK.ID }}</span><span class="language-xml"><span class="language-xml">&#x27;);
+    if (!root || root.dataset.ddReady) return;
+    root.dataset.ddReady = &#x27;1&#x27;;
+
+    var form = root.querySelector(&#x27;form&#x27;);
+    var panels = [].slice.call(root.querySelectorAll(&#x27;[data-dd-panel]&#x27;));
+    var steps = [].slice.call(root.querySelectorAll(&#x27;.dd-step&#x27;));
+    var btnPrev = root.querySelector(&#x27;[data-dd=&quot;prev&quot;]&#x27;);
+    var btnNext = root.querySelector(&#x27;[data-dd=&quot;next&quot;]&#x27;);
+    var btnSubmit = root.querySelector(&#x27;[data-dd=&quot;submit&quot;]&#x27;);
+    var current = 0;
+
+    function digits(v) { return (v || &#x27;&#x27;).replace(/\D/g, &#x27;&#x27;); }
+
+    function isTCKN(v) {
+        if (!/^[1-9][0-9]{10}$/.test(v)) return false;
+        var d = v.split(&#x27;&#x27;).map(Number);
+        var odd = d[0] + d[2] + d[4] + d[6] + d[8];
+        var even = d[1] + d[3] + d[5] + d[7];
+        var c10 = ((odd * 7 - even) % 10 + 10) % 10;
+        if (c10 !== d[9]) return false;
+        var sum = 0;
+        for (var i = 0; i &lt; 10; i++) sum += d[i];
+        return sum % 10 === d[10];
+    }
+
+    function isVKN(v) {
+        if (!/^[0-9]{10}$/.test(v)) return false;
+        var d = v.split(&#x27;&#x27;).map(Number), sum = 0;
+        for (var i = 0; i &lt; 9; i++) {
+            var tmp = (d[i] + (9 - i)) % 10;
+            var val = (tmp * Math.pow(2, 9 - i)) % 9;
+            if (tmp !== 0 &amp;&amp; val === 0) val = 9;
+            sum += val;
+        }
+        return (10 - (sum % 10)) % 10 === d[9];
+    }
+
+    var rules = {
+        tckn: function (v) { return isTCKN(digits(v)) ? &#x27;&#x27; : &#x27;Geçerli bir T.C. kimlik numarası girin.&#x27;; },
+        vkn: function (v) {
+            var n = digits(v);
+            if (n.length === 10) return isVKN(n) ? &#x27;&#x27; : &#x27;Geçerli bir vergi numarası girin.&#x27;;
+            if (n.length === 11) return isTCKN(n) ? &#x27;&#x27; : &#x27;Şahıs şirketleri için geçerli bir T.C. kimlik numarası girin.&#x27;;
+            return &#x27;Vergi numarası 10 haneli olmalıdır (şahıs şirketlerinde 11 haneli T.C. kimlik no).&#x27;;
+        },
+        postcode: function (v) { return /^[0-9]{5}$/.test(digits(v)) ? &#x27;&#x27; : &#x27;Posta kodu 5 haneli olmalıdır.&#x27;; },
+        phone: function (v) { return digits(v).length &gt;= 10 ? &#x27;&#x27; : &#x27;Geçerli bir telefon numarası girin.&#x27;; },
+        email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? &#x27;&#x27; : &#x27;Geçerli bir e-posta adresi girin.&#x27;; },
+        password: function (v) {
+            return (v.length &gt;= 8 &amp;&amp; /[A-ZÇĞİÖŞÜ]/.test(v) &amp;&amp; /[a-zçğıöşü]/.test(v) &amp;&amp; /[0-9]/.test(v) &amp;&amp; /[.#?!@$%^&amp;*\-]/.test(v))
+                ? &#x27;&#x27; : &#x27;Şifre en az 8 karakter olmalı; büyük harf, küçük harf, rakam ve özel karakter içermelidir.&#x27;;
+        }
+    };
+
+    function fieldBox(el) { return el.closest(&#x27;[data-dd-field]&#x27;) || el.closest(&#x27;.form-item&#x27;) || el.parentNode; }
+
+    function setError(el, msg) {
+        var box = fieldBox(el);
+        var err = box.querySelector(&#x27;:scope &gt; .dd-error&#x27;);
+        if (msg) {
+            box.classList.add(&#x27;dd-invalid&#x27;);
+            if (!err) { err = document.createElement(&#x27;div&#x27;); err.className = &#x27;dd-error&#x27;; box.appendChild(err); }
+            err.textContent = msg;
+        } else {
+            box.classList.remove(&#x27;dd-invalid&#x27;);
+            if (err) err.remove();
+        }
+        return !msg;
+    }
+
+    function checkField(el) {
+        var label = el.getAttribute(&#x27;data-dd-label&#x27;) || &#x27;Bu alan&#x27;;
+        if (el.type === &#x27;checkbox&#x27;) {
+            return setError(el, el.hasAttribute(&#x27;data-dd-required&#x27;) &amp;&amp; !el.checked ? label + &#x27; onayı zorunludur.&#x27; : &#x27;&#x27;);
+        }
+        var v = (el.value || &#x27;&#x27;).trim();
+        if (el.hasAttribute(&#x27;data-dd-required&#x27;) &amp;&amp; !v) {
+            // il/ilçe gibi alanlarda gizli kod alanını da kontrol et
+            return setError(el, label + &#x27; zorunludur.&#x27;);
+        }
+        var rule = rules[el.getAttribute(&#x27;data-dd-validate&#x27;)];
+        return setError(el, v &amp;&amp; rule ? rule(el.value) : &#x27;&#x27;);
+    }
+
+    function validateStep(i) {
+        var ok = true, first = null;
+        var panel = panels[i];
+        panel.querySelectorAll(&#x27;[data-dd-required], [data-dd-validate]&#x27;).forEach(function (el) {
+            if (!checkField(el)) { ok = false; first = first || el; }
+        });
+        panel.querySelectorAll(&#x27;[data-dd-group]&#x27;).forEach(function (g) {
+            var name = g.getAttribute(&#x27;data-dd-group&#x27;);
+            if (!g.querySelector(&#x27;input&#x27;)) return;
+            var any = g.querySelector(&#x27;input:checked&#x27;);
+            var err = panel.querySelector(&#x27;[data-dd-group-error=&quot;&#x27; + name + &#x27;&quot;]&#x27;);
+            if (err) err.classList.toggle(&#x27;hidden&#x27;, !!any);
+            if (!any) { ok = false; first = first || g.querySelector(&#x27;input&#x27;); }
+        });
+        if (first) {
+            var box = fieldBox(first);
+            (box || first).scrollIntoView({ behavior: &#x27;smooth&#x27;, block: &#x27;center&#x27; });
+            if (first.type !== &#x27;checkbox&#x27; &amp;&amp; first.focus) setTimeout(function () { first.focus({ preventScroll: true }); }, 250);
+        }
+        return ok;
+    }
+
+    function show(i) {
+        current = i;
+        panels.forEach(function (p, k) { p.classList.toggle(&#x27;is-active&#x27;, k === i); });
+        steps.forEach(function (s, k) {
+            s.classList.toggle(&#x27;is-active&#x27;, k === i);
+            s.classList.toggle(&#x27;is-done&#x27;, k &lt; i);
+            s.querySelector(&#x27;.dd-step-dot&#x27;).innerHTML = k &lt; i
+                ? &#x27;<span class="hljs-tag">&lt;<span class="hljs-name">svg</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;16&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;16&quot;</span> <span class="hljs-attr">viewBox</span>=<span class="hljs-string">&quot;0 0 24 24&quot;</span> <span class="hljs-attr">fill</span>=<span class="hljs-string">&quot;currentColor&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">path</span> <span class="hljs-attr">d</span>=<span class="hljs-string">&quot;M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z&quot;</span>/&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">svg</span>&gt;</span>&#x27;
+                : String(k + 1);
+        });
+        var last = i === panels.length - 1;
+        btnPrev.classList.toggle(&#x27;hidden&#x27;, i === 0);
+        btnNext.classList.toggle(&#x27;hidden&#x27;, last);
+        btnSubmit.classList.toggle(&#x27;hidden&#x27;, !last);
+        root.scrollIntoView({ behavior: &#x27;smooth&#x27;, block: &#x27;start&#x27; });
+    }
+
+    btnNext.addEventListener(&#x27;click&#x27;, function () {
+        if (validateStep(current)) show(current + 1);
+    });
+    btnPrev.addEventListener(&#x27;click&#x27;, function () { show(current - 1); });
+
+    // Tamamlanan adımlara göstergeden geri dönülebilir
+    steps.forEach(function (s, k) {
+        s.style.cursor = &#x27;pointer&#x27;;
+        s.addEventListener(&#x27;click&#x27;, function () {
+            if (k &lt; current) show(k);
+            else if (k === current + 1 &amp;&amp; validateStep(current)) show(k);
+        });
+    });
+
+    // Son adımdan önce Enter formu göndermesin, sonraki adıma geçsin
+    form.addEventListener(&#x27;keydown&#x27;, function (e) {
+        if (e.key === &#x27;Enter&#x27; &amp;&amp; e.target.tagName !== &#x27;TEXTAREA&#x27; &amp;&amp; current &lt; panels.length - 1) {
+            e.preventDefault();
+            btnNext.click();
+        }
+    });
+
+    // Gönderimden önce tüm adımları doğrula (temanın kayıt işleyicisinden önce çalışır)
+    function guard(e) {
+        if (current !== panels.length - 1) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+        for (var i = 0; i &lt; panels.length; i++) {
+            if (!validateStep(i)) {
+                e.preventDefault(); e.stopImmediatePropagation();
+                if (i !== current) { show(i); validateStep(i); }
+                return;
+            }
+        }
+    }
+    form.addEventListener(&#x27;submit&#x27;, guard, true);
+    btnSubmit.addEventListener(&#x27;click&#x27;, guard, true);
+
+    // Alan düzeltildikçe hatayı kaldır
+    form.addEventListener(&#x27;input&#x27;, function (e) {
+        if (fieldBox(e.target) &amp;&amp; fieldBox(e.target).classList.contains(&#x27;dd-invalid&#x27;)) checkField(e.target);
+    });
+    // Seçilmeyen kanal kartı hiç gönderilmesin: name yalnızca seçiliyken bulunur
+    function syncChannel(cb) {
+        if (cb.dataset.ddName === undefined) cb.dataset.ddName = cb.getAttribute(&#x27;name&#x27;) || &#x27;&#x27;;
+        if (cb.checked) cb.setAttribute(&#x27;name&#x27;, cb.dataset.ddName);
+        else cb.removeAttribute(&#x27;name&#x27;);
+    }
+    form.querySelectorAll(&#x27;[data-dd-channel]&#x27;).forEach(syncChannel);
+
+    // Sunucu hatası (ör. &quot;Bu telefon numarası başka bir üye tarafından kullanılmaktadır&quot;):
+    // ilgili alanın adımına dön ve mesajı alanın altında göster
+    var bannerHost = btnSubmit.parentNode;
+    function showBanner(msg) {
+        var b = root.querySelector(&#x27;.dd-server-error&#x27;);
+        if (!msg) { if (b) b.remove(); return; }
+        if (!b) {
+            b = document.createElement(&#x27;div&#x27;);
+            b.className = &#x27;dd-server-error&#x27;;
+            b.setAttribute(&#x27;role&#x27;, &#x27;alert&#x27;);
+            b.style.cssText = &#x27;margin:0 0 12px;padding:10px 14px;border:1px solid #f5c2c0;background:#fdecea;color:#b42318;border-radius:8px;font-size:14px;line-height:20px;width:100%;&#x27;;
+            bannerHost.parentNode.insertBefore(b, bannerHost);
+        }
+        b.textContent = msg;
+    }
+    function serverError(res) {
+        if (!res || typeof res !== &#x27;object&#x27; || res.status !== 0 || !res.statusText) return;
+        var key = res.key || &#x27;&#x27;;
+        var el = key ? form.querySelector(&#x27;[name=&quot;&#x27; + key + &#x27;&quot;]&#x27;) : null;
+        if (el &amp;&amp; el.type === &#x27;hidden&#x27;) {
+            var alt = form.querySelector(&#x27;[name=&quot;&#x27; + key.replace(/_code$/, &#x27;&#x27;) + &#x27;&quot;]&#x27;);
+            if (alt) el = alt;
+        }
+        var panel = el &amp;&amp; el.closest(&#x27;[data-dd-panel]&#x27;);
+        var idx = panel ? panels.indexOf(panel) : -1;
+        if (idx &lt; 0) { showBanner(res.statusText); return; }
+        showBanner(&#x27;&#x27;);
+        if (idx !== current) show(idx);
+        setError(el, res.statusText);
+        setTimeout(function () {
+            (fieldBox(el) || el).scrollIntoView({ behavior: &#x27;smooth&#x27;, block: &#x27;center&#x27; });
+            if (el.focus &amp;&amp; el.type !== &#x27;checkbox&#x27;) el.focus({ preventScroll: true });
+        }, 350);
+    }
+    function handleSave(text) {
+        try { serverError(JSON.parse(text)); } catch (e) {}
+    }
+    if (!window.__ddSaveHook) {
+        window.__ddSaveHook = [];
+        var xOpen = XMLHttpRequest.prototype.open, xSend = XMLHttpRequest.prototype.send;
+        XMLHttpRequest.prototype.open = function (m, u) { this.__ddUrl = String(u || &#x27;&#x27;); return xOpen.apply(this, arguments); };
+        XMLHttpRequest.prototype.send = function () {
+            if (String(this.__ddUrl || &#x27;&#x27;).indexOf(&#x27;customer/save&#x27;) &gt; -1) {
+                var xhr = this;
+                xhr.addEventListener(&#x27;load&#x27;, function () {
+                    window.__ddSaveHook.forEach(function (fn) { fn(xhr.responseText); });
+                });
+            }
+            return xSend.apply(this, arguments);
+        };
+        if (window.fetch) {
+            var f0 = window.fetch;
+            window.fetch = function (u) {
+                var p = f0.apply(this, arguments);
+                var url = String((u &amp;&amp; u.url) || u || &#x27;&#x27;);
+                if (url.indexOf(&#x27;customer/save&#x27;) &gt; -1) {
+                    p.then(function (r) { return r.clone().text(); })
+                     .then(function (t) { window.__ddSaveHook.forEach(function (fn) { fn(t); }); })
+                     .catch(function () {});
+                }
+                return p;
+            };
+        }
+    }
+    window.__ddSaveHook.push(handleSave);
+    btnSubmit.addEventListener(&#x27;click&#x27;, function () { showBanner(&#x27;&#x27;); });
+
+    form.addEventListener(&#x27;change&#x27;, function (e) {
+        var el = e.target;
+        if (el.hasAttribute &amp;&amp; el.hasAttribute(&#x27;data-dd-channel&#x27;)) syncChannel(el);
+        if (el.matches(&#x27;[data-dd-required], [data-dd-validate]&#x27;) &amp;&amp; fieldBox(el).classList.contains(&#x27;dd-invalid&#x27;)) checkField(el);
+        var g = el.closest(&#x27;[data-dd-group]&#x27;);
+        if (g &amp;&amp; g.querySelector(&#x27;input:checked&#x27;)) {
+            var err = form.querySelector(&#x27;[data-dd-group-error=&quot;&#x27; + g.getAttribute(&#x27;data-dd-group&#x27;) + &#x27;&quot;]&#x27;);
+            if (err) err.classList.add(&#x27;hidden&#x27;);
+        }
+    });
+
+    // Sadece rakam girilen alanlar
+    form.querySelectorAll(&#x27;[data-dd-validate=&quot;tckn&quot;], [data-dd-validate=&quot;vkn&quot;], [data-dd-validate=&quot;postcode&quot;]&#x27;).forEach(function (el) {
+        var max = el.getAttribute(&#x27;data-dd-validate&#x27;) === &#x27;postcode&#x27; ? 5 : 11;
+        el.addEventListener(&#x27;input&#x27;, function () {
+            var d = digits(el.value).slice(0, max);
+            if (el.value !== d) el.value = d;
+        });
+    });
+})();
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+</span><span class="hljs-template-tag">&#123;%</span> <span class="hljs-name">endif</span> <span class="hljs-template-tag">%}</span></code></pre>
+</article>
+<nav class="pager" aria-label="Sayfa geçişi"><a class="prev" href="/examples/apps-script/code/"><span>← Önceki</span>Apps Script</a><a class="next" href="/theme/bloklar/ust/"><span>Sonraki →</span>Üst blok</a></nav>

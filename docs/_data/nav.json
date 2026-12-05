@@ -48,6 +48,10 @@
     "url": "/developer/tema/"
    },
    {
+    "title": "Üye ek alanları ve bayi kaydı",
+    "url": "/developer/uye-ek-alanlari/"
+   },
+   {
     "title": "Eski tema (Smarty)",
     "url": "/theme/"
    }
@@ -248,6 +252,10 @@
    {
     "title": "Ödeme bildirimi",
     "url": "/admin-api/odeme-bildirimi/"
+   },
+   {
+    "title": "Bildirim şablonları",
+    "url": "/admin-api/bildirim-sablonlari/"
    }
   ]
  },
@@ -278,6 +286,10 @@
    {
     "title": "Apps Script",
     "url": "/examples/apps-script/code/"
+   },
+   {
+    "title": "Bayi kayıt sihirbazı (Twig)",
+    "url": "/examples/twig/bayi-kayit-wizard/"
    }
   ]
  },
