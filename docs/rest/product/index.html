@@ -2480,6 +2480,44 @@ edit_url: "https://github.com/bahadirdogru/tsoft-documentation-examples/edit/mai
     <span class="hljs-attr">&quot;Label1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
       <span class="hljs-attr">&quot;Value&quot;</span><span class="hljs-punctuation">:</span>
 …</code></pre>
+<h3 id="kısmi-güncelleme-canlı-deneme-28-aralık-2026"><a class="anchor" href="#kısmi-güncelleme-canlı-deneme-28-aralık-2026" aria-hidden="true">#</a>Kısmi güncelleme (canlı deneme, 28 Aralık 2026)</h3>
+<p>Kayıtta yalnız ürün kodu ve değişecek alanlar gönderilebilir; gönderilmeyen alanlar yerinde kalır. 25 üründe <code>VendorDisplayOnly</code> ve <code>IsDisplayProduct</code> bu yolla yazıldı. Öncesinde ve sonrasında <code>product/get</code> ile <code>product/getProductByCode</code> yanıtları alan alan karşılaştırıldı: fiyat, stok, açıklama, görsel, kategori ve SEO alanları aynı kaldı.</p>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;ProductCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ORNEK-001&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;VendorDisplayOnly&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;false&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;IsDisplayProduct&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;false&quot;</span> <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
+<ul>
+<li>Başarı kodu <code>PRI001</code>, metin <code>Ürün başarıyla güncellendi!</code>. <code>message.id</code> ürün kodudur; dizideki her kayıt için ayrı mesaj döner.</li>
+<li>Değişmeyecek anahtarı boş metinle (<code>&quot;&quot;</code>) göndermek yerine gövdeden çıkarın. Parametre açıklaması <code>Numeric1</code> için boş değerin veritabanındaki değeri sıfırladığını yazar; diğer alanların boş değerle davranışı denenmedi. Yukarıdaki örnek gövde birçok anahtarı boş taşır, olduğu gibi kopyalamayın.</li>
+<li>Toplu yazmadan önce ürünleri okuyup yedekleyin ve tek ürünle deneyin.</li>
+</ul>
+<h3 id="ürünü-ziyaretçiye-açma"><a class="anchor" href="#ürünü-ziyaretçiye-açma" aria-hidden="true">#</a>Ürünü ziyaretçiye açma</h3>
+<p>Vitrinde fiyatı ve sepet düğmesini belirleyen iki alan birbirinden bağımsızdır:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>VendorDisplayOnly</code></th>
+<th><code>IsDisplayProduct</code></th>
+<th>Ziyaretçi ne görür</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>true</code></td>
+<td><code>true</code></td>
+<td>Ürün sayfası açılır; fiyat ve sepet yerine bayi girişi istenir</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td><code>true</code></td>
+<td>Bayi uyarısı kalkar, fiyat ve sepet düğmesi yine görünmez</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td><code>false</code></td>
+<td>Fiyat ve sepet düğmesi görünür</td>
+</tr>
+</tbody></table></div>
+<p>Sayfanın açılması satışa açık olduğu anlamına gelmez; ilk satırda da yanıt <code>200</code> olur. Denenen ürünlerin hepsi aktif ve stokluydu, <code>CustomerGroupDisplay</code> alanları da <code>0</code> grubunu içeriyordu. Metinler mağazanın temasına göre değişebilir. <code>VendorDisplayOnly</code> <code>true</code>, <code>IsDisplayProduct</code> <code>false</code> birleşimi denenmedi.</p>
+<p>Vitrin sayfası önbellekten gelebilir. Yazmadan hemen önce açılmış bir sayfa eski hâlini yaklaşık 10 dakika korudu; bir süredir açılmamış sayfalar yeni hâliyle hemen geldi. API yeni değeri her durumda birkaç saniye içinde döndürdü. Ürün koduyla çağrılan <a href="/rest/setting/#setting-deletecache"><code>setting/deleteCache</code></a> başarı döndü ama eski sayfayı hemen yenilemedi. Sonucu API&#39;den okuyun, vitrini gerekirse 10 dakika sonra yeniden kontrol edin.</p>
 <h2 id="product-updateproductasonsale"><a class="anchor" href="#product-updateproductasonsale" aria-hidden="true">#</a><code>product/updateProductAsOnSale</code></h2>
 <p><code>POST https://magaza.example/rest1/product/updateProductAsOnSale/</code></p>
 <p>Ürün kodu gönderilen ürünü indirimli olarak işaretler veya üründen indirimli işaretini kaldırır. ResetAll parametresi true olarak gönderilirse, mevcut tüm ürünlerin indirimli işaretleri varsa kaldırılır.</p>
@@ -2787,6 +2825,7 @@ edit_url: "https://github.com/bahadirdogru/tsoft-documentation-examples/edit/mai
     <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span>
   <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">]</span></code></pre>
+<p>Kademeler vitrinde «Çok Al Az Öde» tablosu olarak görünür. <code>product/get</code> ürün kaydında kademeler dönmez. Resmi Admin API&#39;de karşılığı <a href="https://developer.tsoft.com.tr/api/miktar-ve-esnek-fiyatlar" rel="noopener" target="_blank"><code>catalog/quantity-discounts</code></a> kaynağıdır; okuma, ekleme, güncelleme ve silme orada vardır. Aralıkları çakışmayacak şekilde girin (<code>3–4</code>, <code>5–9</code>, <code>10–20</code> gibi); çakışan sınırda hangi indirimin uygulandığı denenmedi. REST1 metodu bu depoda canlı denenmedi.</p>
 <h2 id="product-removemultidiscount"><a class="anchor" href="#product-removemultidiscount" aria-hidden="true">#</a><code>product/removeMultiDiscount</code></h2>
 <p><code>POST https://magaza.example/rest1/product/removeMultiDiscount/</code></p>
 <div class="table-wrap"><table>

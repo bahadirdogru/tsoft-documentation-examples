@@ -115,6 +115,8 @@ curl "https://magaza.example/api/v3/storefront/2026-01/products?page[size]=5" \
 | Üye ekle/güncelle | [`customer/setCustomers`](rest/customer.md) | `customers/customer` | `storefront:register` |
 | Üye grubu | [`customer/getCustomerGroups`](rest/customer.md) | `customers/group` | — |
 | Ürün listesi | [`product/getProducts`](rest/product.md) | `catalog/products` | `/products` |
+| Ürünü ziyaretçiye aç | [`product/updateProducts`](rest/product.md#product-updateproducts) | — | — |
+| Miktar indirimi (Çok Al Az Öde) | [`product/setMultiDiscount`](rest/product.md#product-setmultidiscount) | — ([resmi Admin API](https://developer.tsoft.com.tr/api/miktar-ve-esnek-fiyatlar): `catalog/quantity-discounts`) | — |
 | Grup fiyatı | [`product/updateCustomerGroupPrice`](rest/product.md) | `catalog/pricing/group-price` | `storefront:pricing` |
 | Sipariş listesi | [`order/get`](rest/order.md) | `orders/order` | `storefront:account` |
 | Sipariş durumu | [`order2/*`](rest/order2.md) | `orders/status-update` | — |
@@ -3426,6 +3428,34 @@ Postman örneği `ProductCode` `15201-ICA0001`, `CustomerGroupCode` `01`, `Disco
 …
 ```
 
+### Kısmi güncelleme (canlı deneme, 28 Aralık 2026)
+
+Kayıtta yalnız ürün kodu ve değişecek alanlar gönderilebilir; gönderilmeyen alanlar yerinde kalır. 25 üründe `VendorDisplayOnly` ve `IsDisplayProduct` bu yolla yazıldı. Öncesinde ve sonrasında `product/get` ile `product/getProductByCode` yanıtları alan alan karşılaştırıldı: fiyat, stok, açıklama, görsel, kategori ve SEO alanları aynı kaldı.
+
+```json
+[
+  { "ProductCode": "ORNEK-001", "VendorDisplayOnly": "false", "IsDisplayProduct": "false" }
+]
+```
+
+- Başarı kodu `PRI001`, metin `Ürün başarıyla güncellendi!`. `message.id` ürün kodudur; dizideki her kayıt için ayrı mesaj döner.
+- Değişmeyecek anahtarı boş metinle (`""`) göndermek yerine gövdeden çıkarın. Parametre açıklaması `Numeric1` için boş değerin veritabanındaki değeri sıfırladığını yazar; diğer alanların boş değerle davranışı denenmedi. Yukarıdaki örnek gövde birçok anahtarı boş taşır, olduğu gibi kopyalamayın.
+- Toplu yazmadan önce ürünleri okuyup yedekleyin ve tek ürünle deneyin.
+
+### Ürünü ziyaretçiye açma
+
+Vitrinde fiyatı ve sepet düğmesini belirleyen iki alan birbirinden bağımsızdır:
+
+| `VendorDisplayOnly` | `IsDisplayProduct` | Ziyaretçi ne görür |
+| --- | --- | --- |
+| `true` | `true` | Ürün sayfası açılır; fiyat ve sepet yerine bayi girişi istenir |
+| `false` | `true` | Bayi uyarısı kalkar, fiyat ve sepet düğmesi yine görünmez |
+| `false` | `false` | Fiyat ve sepet düğmesi görünür |
+
+Sayfanın açılması satışa açık olduğu anlamına gelmez; ilk satırda da yanıt `200` olur. Denenen ürünlerin hepsi aktif ve stokluydu, `CustomerGroupDisplay` alanları da `0` grubunu içeriyordu. Metinler mağazanın temasına göre değişebilir. `VendorDisplayOnly` `true`, `IsDisplayProduct` `false` birleşimi denenmedi.
+
+Vitrin sayfası önbellekten gelebilir. Yazmadan hemen önce açılmış bir sayfa eski hâlini yaklaşık 10 dakika korudu; bir süredir açılmamış sayfalar yeni hâliyle hemen geldi. API yeni değeri her durumda birkaç saniye içinde döndürdü. Ürün koduyla çağrılan [`setting/deleteCache`](setting.md#setting-deletecache) başarı döndü ama eski sayfayı hemen yenilemedi. Sonucu API'den okuyun, vitrini gerekirse 10 dakika sonra yeniden kontrol edin.
+
 ## `product/updateProductAsOnSale`
 
 `POST https://magaza.example/rest1/product/updateProductAsOnSale/`
@@ -3568,6 +3598,8 @@ Postman örneği `ProductCode` `15201-ICA0001`, `CustomerGroupCode` `01`, `Disco
   }
 ]
 ```
+
+Kademeler vitrinde «Çok Al Az Öde» tablosu olarak görünür. `product/get` ürün kaydında kademeler dönmez. Resmi Admin API'de karşılığı [`catalog/quantity-discounts`](https://developer.tsoft.com.tr/api/miktar-ve-esnek-fiyatlar) kaynağıdır; okuma, ekleme, güncelleme ve silme orada vardır. Aralıkları çakışmayacak şekilde girin (`3–4`, `5–9`, `10–20` gibi); çakışan sınırda hangi indirimin uygulandığı denenmedi. REST1 metodu bu depoda canlı denenmedi.
 
 ## `product/removeMultiDiscount`
 
@@ -8105,6 +8137,8 @@ Web servis işlemleri sonunda ön tanımlı olarak önbellek temizlenmemektedir.
 ```json
 "T548|T549|TA9"
 ```
+
+Canlı deneme (28 Aralık 2026): `setting/deleteCache/product/` adresine `ProductCodes` ile yapılan çağrı `GNI001` ve `Başarılı!` döndü. Ürün sayfası buna rağmen birkaç dakika eski hâliyle geldi; ayrıntı [`product/updateProducts`](product.md#product-updateproducts) bölümündedir.
 
 ## `setting/getLanguages`
 
