@@ -72,6 +72,8 @@ curl "https://magaza.example/api/v3/storefront/2026-01/products?page[size]=5" \
 | Üye ekle/güncelle | [`customer/setCustomers`](rest/customer.md) | `customers/customer` | `storefront:register` |
 | Üye grubu | [`customer/getCustomerGroups`](rest/customer.md) | `customers/group` | — |
 | Ürün listesi | [`product/getProducts`](rest/product.md) | `catalog/products` | `/products` |
+| Ürünü ziyaretçiye aç | [`product/updateProducts`](rest/product.md#product-updateproducts) | — | — |
+| Miktar indirimi (Çok Al Az Öde) | [`product/setMultiDiscount`](rest/product.md#product-setmultidiscount) | — ([resmi Admin API](https://developer.tsoft.com.tr/api/miktar-ve-esnek-fiyatlar): `catalog/quantity-discounts`) | — |
 | Grup fiyatı | [`product/updateCustomerGroupPrice`](rest/product.md) | `catalog/pricing/group-price` | `storefront:pricing` |
 | Sipariş listesi | [`order/get`](rest/order.md) | `orders/order` | `storefront:account` |
 | Sipariş durumu | [`order2/*`](rest/order2.md) | `orders/status-update` | — |

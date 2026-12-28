@@ -127,6 +127,8 @@ Web servis işlemleri sonunda ön tanımlı olarak önbellek temizlenmemektedir.
 "T548|T549|TA9"
 ```
 
+Canlı deneme (28 Aralık 2026): `setting/deleteCache/product/` adresine `ProductCodes` ile yapılan çağrı `GNI001` ve `Başarılı!` döndü. Ürün sayfası buna rağmen birkaç dakika eski hâliyle geldi; ayrıntı [`product/updateProducts`](product.md#product-updateproducts) bölümündedir.
+
 ## `setting/getLanguages`
 
 `POST https://magaza.example/rest1/setting/getLanguages/`

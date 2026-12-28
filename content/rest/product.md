@@ -1088,6 +1088,34 @@ Postman örneği `ProductCode` `15201-ICA0001`, `CustomerGroupCode` `01`, `Disco
 …
 ```
 
+### Kısmi güncelleme (canlı deneme, 28 Aralık 2026)
+
+Kayıtta yalnız ürün kodu ve değişecek alanlar gönderilebilir; gönderilmeyen alanlar yerinde kalır. 25 üründe `VendorDisplayOnly` ve `IsDisplayProduct` bu yolla yazıldı. Öncesinde ve sonrasında `product/get` ile `product/getProductByCode` yanıtları alan alan karşılaştırıldı: fiyat, stok, açıklama, görsel, kategori ve SEO alanları aynı kaldı.
+
+```json
+[
+  { "ProductCode": "ORNEK-001", "VendorDisplayOnly": "false", "IsDisplayProduct": "false" }
+]
+```
+
+- Başarı kodu `PRI001`, metin `Ürün başarıyla güncellendi!`. `message.id` ürün kodudur; dizideki her kayıt için ayrı mesaj döner.
+- Değişmeyecek anahtarı boş metinle (`""`) göndermek yerine gövdeden çıkarın. Parametre açıklaması `Numeric1` için boş değerin veritabanındaki değeri sıfırladığını yazar; diğer alanların boş değerle davranışı denenmedi. Yukarıdaki örnek gövde birçok anahtarı boş taşır, olduğu gibi kopyalamayın.
+- Toplu yazmadan önce ürünleri okuyup yedekleyin ve tek ürünle deneyin.
+
+### Ürünü ziyaretçiye açma
+
+Vitrinde fiyatı ve sepet düğmesini belirleyen iki alan birbirinden bağımsızdır:
+
+| `VendorDisplayOnly` | `IsDisplayProduct` | Ziyaretçi ne görür |
+| --- | --- | --- |
+| `true` | `true` | Ürün sayfası açılır; fiyat ve sepet yerine bayi girişi istenir |
+| `false` | `true` | Bayi uyarısı kalkar, fiyat ve sepet düğmesi yine görünmez |
+| `false` | `false` | Fiyat ve sepet düğmesi görünür |
+
+Sayfanın açılması satışa açık olduğu anlamına gelmez; ilk satırda da yanıt `200` olur. Denenen ürünlerin hepsi aktif ve stokluydu, `CustomerGroupDisplay` alanları da `0` grubunu içeriyordu. Metinler mağazanın temasına göre değişebilir. `VendorDisplayOnly` `true`, `IsDisplayProduct` `false` birleşimi denenmedi.
+
+Vitrin sayfası önbellekten gelebilir. Yazmadan hemen önce açılmış bir sayfa eski hâlini yaklaşık 10 dakika korudu; bir süredir açılmamış sayfalar yeni hâliyle hemen geldi. API yeni değeri her durumda birkaç saniye içinde döndürdü. Ürün koduyla çağrılan [`setting/deleteCache`](setting.md#setting-deletecache) başarı döndü ama eski sayfayı hemen yenilemedi. Sonucu API'den okuyun, vitrini gerekirse 10 dakika sonra yeniden kontrol edin.
+
 ## `product/updateProductAsOnSale`
 
 `POST https://magaza.example/rest1/product/updateProductAsOnSale/`
@@ -1230,6 +1258,15 @@ Postman örneği `ProductCode` `15201-ICA0001`, `CustomerGroupCode` `01`, `Disco
   }
 ]
 ```
+
+Kademeler vitrinde «Çok Al Az Öde» tablosu olarak görünür. `product/get` ürün kaydında kademeler dönmez. Resmi Admin API'de karşılığı [`catalog/quantity-discounts`](https://developer.tsoft.com.tr/api/miktar-ve-esnek-fiyatlar) kaynağıdır; okuma, ekleme, güncelleme ve silme orada vardır. REST1 yazma metodu bu depoda canlı denenmedi.
+
+Kademelerin sepetteki davranışı (28 Aralık 2026; misafir sepeti ve geçmiş siparişler, kademeler `3–5` %5, `5–10` %10, `10–20` %15):
+
+- İki kademenin ortak sınırında alt kademe uygulandı: 5 adette %5, 10 adette %10. Aralıkları çakıştırmadan girin (`3–4`, `5–9`, `10–20` gibi).
+- Son kademenin bitişini aşan adette indirim tümüyle kalkar: 21 adet indirimsiz fiyattan hesaplandı. Üst sınırı olmayan kademe için bitişi çok büyük verin.
+- Kademe, sepet kampanyasıyla üst üste biner. Kampanya kademeli fiyat üzerinden hesaplanır: %10 kademe ve %20 kampanya birlikte %28 eder. `campaign/getCampaigns` kaydındaki `NotUsedWithMultiDiscount` alanı adına göre bunu engeller; etkisi denenmedi.
+- Kademe bayi grubunun fiyatına da eklenir: %50 indirimli bayi fiyatında 10 adet, liste fiyatından %55 indirimle kaydedildi. `setMultiDiscount` ve resmi `quantity-discounts` kaydında müşteri grubu alanı yoktur. Kampanyalarda grup süzgeci vardır (`CustomerFilterType`, `CustomerFilterIds`).
 
 ## `product/removeMultiDiscount`
 
